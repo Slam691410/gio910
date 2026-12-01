@@ -1,5 +1,7 @@
 "use strict";
 
+const { applyZeroTrustCors } = require("../lib/zero-trust");
+
 const SUPABASE_HUB_URL = (
   process.env.KAI_SUPABASE_HUB_URL ||
   "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-hub"
@@ -8,6 +10,31 @@ const SUPABASE_HUB_URL = (
 const SUPABASE_COMMERCE_URL = (
   process.env.KAI_SUPABASE_COMMERCE_URL ||
   "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-commerce-ops"
+).replace(/\/+$/, "");
+
+const SUPABASE_CAREER_URL = (
+  process.env.KAI_SUPABASE_CAREER_URL ||
+  "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-career"
+).replace(/\/+$/, "");
+
+const SUPABASE_GERAI_TRUST_URL = (
+  process.env.KAI_SUPABASE_GERAI_TRUST_URL ||
+  "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-gerai-trust"
+).replace(/\/+$/, "");
+
+const SUPABASE_SUSU_URL = (
+  process.env.KAI_SUPABASE_SUSU_URL ||
+  "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-susu"
+).replace(/\/+$/, "");
+
+const SUPABASE_AUTOPILOT_URL = (
+  process.env.KAI_SUPABASE_AUTOPILOT_URL ||
+  "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-autopilot"
+).replace(/\/+$/, "");
+
+const SUPABASE_GOVERNANCE_URL = (
+  process.env.KAI_SUPABASE_GOVERNANCE_URL ||
+  "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-governance"
 ).replace(/\/+$/, "");
 
 const SUPABASE_ANON =
@@ -27,15 +54,31 @@ function buildUpstreamUrl(req) {
   if (scope === "commerce") {
     return `${SUPABASE_COMMERCE_URL}${rawPath ? "/" + rawPath : ""}${qs}`;
   }
-  const prefix = ["store", "career", "params"].includes(scope) ? `/${scope}` : "";
+  if (scope === "career") {
+    return `${SUPABASE_CAREER_URL}${rawPath ? "/" + rawPath : ""}${qs}`;
+  }
+  if (scope === "gerai-trust") {
+    return `${SUPABASE_GERAI_TRUST_URL}${rawPath ? "/" + rawPath : ""}${qs}`;
+  }
+  if (scope === "susu") {
+    return `${SUPABASE_SUSU_URL}${rawPath ? "/" + rawPath : ""}${qs}`;
+  }
+  if (scope === "autopilot") {
+    return `${SUPABASE_AUTOPILOT_URL}${rawPath ? "/" + rawPath : ""}${qs}`;
+  }
+  if (scope === "governance") {
+    return `${SUPABASE_GOVERNANCE_URL}${rawPath ? "/" + rawPath : ""}${qs}`;
+  }
+  const prefix = ["store", "params"].includes(scope) ? `/${scope}` : "";
   const suffix = rawPath ? `/${rawPath}` : "";
   return `${SUPABASE_HUB_URL}${prefix}${suffix}${qs}`;
 }
 
 module.exports = async function handler(req, res) {
-  res.setHeader("X-GIO910-Proxy", "vercel-hub-v8.5.3");
+  applyZeroTrustCors(req, res, "GET, POST, PUT, PATCH, DELETE, OPTIONS");
+  res.setHeader("X-GIO910-Proxy", "vercel-hub-v8.5.3-zero-trust");
   res.setHeader("Cache-Control", "no-store, must-revalidate");
-  if (req.method === "OPTIONS") return res.status(200).send("ok");
+  if (req.method === "OPTIONS") return res.status(204).end();
 
   try {
     const headers = {

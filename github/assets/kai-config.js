@@ -122,15 +122,74 @@ window.__KAI_UNIFIED_MODULES__ = [
 window.__KAI_MEDIA_CONFIG__ = window.__KAI_MEDIA_CONFIG__ || {
   appVersion: 'v2026.12.01-v853-full-integrated',
   appName: 'Portal Kantor AI — Holding Investasi GIO910 (RCOS v8.5.3 Unified Ecosystem)',
-  youtubeVideos: [{ title: 'Panduan Portal Kantor AI & RCOS v8.5.3 + Investment OS', url: 'https://www.youtube.com/watch?v=x_rG50E2b2Y' }],
-  socialLinks: [
-    { label: 'Domain Utama (gio910.biz.id)', url: 'https://gio910.biz.id/' },
-    { label: 'RCOS Command Center', url: 'https://gio910.biz.id/rcos.html' },
-    { label: 'Investment OS (160 Aset)', url: 'https://gio910.biz.id/investasi.html' },
-    { label: 'Toko Publik PT Gerai', url: 'https://gio910.biz.id/gerai.html' },
-    { label: 'WordPress PT Gerai (SALIM-SLAMET.IN)', url: 'https://gio910gerai.wordpress.com/' },
-    { label: 'WordPress Blog Holding', url: 'https://gio910blog.wordpress.com/' },
-    { label: 'GitHub Repo GIO910', url: 'https://github.com/Slam691410/gio910' },
-    { label: 'Instagram (@geraiinovasiolahan)', url: 'https://www.instagram.com/geraiinovasiolahan/' }
-  ]
+  youtubeVideos: [{ title: 'Panduan Portal Kantor AI & RCOS v8.5.3 Unified Ecosystem', url: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ', desc: 'Tur operasional Kantor AI 4 Lantai, RCOS v8.5.3, Investment OS 160 Aset, Multi-Outlet POS, PT Gerai Store & Parameter 1-Pintu.' }],
+  installers: {
+    android: { label: 'Android (APK / PWA)', note: 'Install langsung via Chrome -> Tambahkan ke Layar Utama (PWA Offline v8.5.3)' },
+    ios: { label: 'iOS / iPadOS (PWA)', note: 'Safari -> Bagikan -> Tambah ke Layar Utama' },
+    windows: { label: 'Windows (PWA / Edge)', note: 'Edge / Chrome -> Ikon Install App di address bar' },
+    macos: { label: 'macOS (Safari / Chrome PWA)', note: 'File -> Add to Dock atau Install PWA' },
+    linux: { label: 'Linux (PWA / Desktop)', note: 'Chromium / Chrome -> Install GIO910 Portal' }
+  }
 };
+;(function gioV853PortalShellSync(){
+  function patchShell(){
+    try {
+      if (document.title && /v[45678]\.[0-5]|Holding Investasi/i.test(document.title)) {
+        document.title = 'Holding Investasi — Portal & Kantor AI (GIO910 · RCOS v8.5.3 Unified Ecosystem)';
+      }
+      var walker = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_TEXT);
+      var n;
+      while ((n = walker.nextNode())) {
+        if (!n.nodeValue) continue;
+        if (n.nodeValue.includes('45 COA')) n.nodeValue = n.nodeValue.replace(/45 COA/g, '51 COA');
+        if (n.nodeValue.includes('50 COA')) n.nodeValue = n.nodeValue.replace(/50 COA/g, '51 COA');
+        if (/RCOS v[78]\.[0-4](\.\d+)?/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/RCOS v[78]\.[0-4](\.\d+)?/g, 'RCOS v8.5.3');
+        if (/(93\/93|126\/126|127\/127)\s*RLS/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/(93\/93|126\/126|127\/127)\s*RLS/g, '128/128 FORCE RLS');
+        if (n.nodeValue.includes('36 Tabel CDC')) n.nodeValue = n.nodeValue.replace(/36 Tabel CDC/g, '128 Tabel (57 Realtime CDC)');
+        if (n.nodeValue.includes('36 Tabel Realtime')) n.nodeValue = n.nodeValue.replace(/36 Tabel Realtime/g, '128 Tabel (57 Realtime)');
+      }
+    } catch(_){}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', patchShell);
+  else patchShell();
+  setTimeout(patchShell, 1200);
+})();
+
+/* GIO910 v8.5.3 Ecosystem DAO Top Bar (Hybrid + Full DAO across 7 PT; excludes POS & iframes) */
+(function(){
+  try {
+    if (window.self !== window.top) return;
+    var p = (location.pathname || '/').toLowerCase();
+    if (/\/pos\.html$|\/dao\/(hybrid|full)\//.test(p)) return;
+    function mountDaoBar() {
+      if (!document.body || document.getElementById('gioDaoV851TopBar')) return;
+      var bar = document.createElement('div');
+      bar.id = 'gioDaoV851TopBar';
+      bar.setAttribute('role', 'navigation');
+      bar.setAttribute('aria-label', 'Navigasi Hybrid & Full DAO PT GIO910 v8.5.3');
+      bar.style.cssText = 'position:sticky;top:0;z-index:9400;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;padding:7px 14px;background:linear-gradient(90deg,#091224 0%,#1a1540 55%,#091224 100%);border-bottom:1px solid rgba(250,204,21,.4);color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;font-size:12px;box-shadow:0 4px 16px rgba(0,0,0,.35)';
+      var hasDock = Boolean(document.getElementById('gioDaoEcosystemDock'));
+      var dockBtn = hasDock ? '<a href="#gioDaoEcosystemDock" style="padding:4px 9px;border-radius:8px;background:rgba(250,204,21,.18);color:#fde047;text-decoration:none;font-weight:700;border:1px solid rgba(250,204,21,.35)">\u2b07 Panel DAO Halaman Ini</a>' : '';
+      bar.innerHTML =
+        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
+          '<span style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:rgba(16,185,129,.18);border:1px solid rgba(52,211,153,.4);color:#6ee7b7;font-weight:700;font-size:11px">\u25cf LIVE v8.5.3 \u00b7 DAO 7 PT \u00b7 128/128 FORCE RLS</span>' +
+          '<a href="/dao/hybrid/dao-hybrid-widget.html" style="padding:4px 10px;border-radius:8px;background:#2563eb;color:#fff;text-decoration:none;font-weight:700">\ud83d\uddf3\ufe0f Hybrid DAO (Gratis)</a>' +
+          '<a href="/dao/full/dao-full-console.html" style="padding:4px 10px;border-radius:8px;background:linear-gradient(135deg,#7c3aed,#9333ea);color:#fff;text-decoration:none;font-weight:700">\u26d3\ufe0f Full DAO (Base)</a>' +
+          dockBtn +
+        '</div>' +
+        '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">' +
+          '<a href="/investasi.html#gioDaoEcosystemDock" style="padding:3px 8px;border-radius:7px;background:#1e293b;color:#e2e8f0;text-decoration:none">Investasi</a>' +
+          '<a href="/rcos.html#gioDaoEcosystemDock" style="padding:3px 8px;border-radius:7px;background:#1e293b;color:#e2e8f0;text-decoration:none">RCOS</a>' +
+          '<a href="/gerai.html" style="padding:3px 8px;border-radius:7px;background:#1e293b;color:#e2e8f0;text-decoration:none">Gerai (WP)</a>' +
+          '<a href="/parameter.html#gioDaoEcosystemDock" style="padding:3px 8px;border-radius:7px;background:#1e293b;color:#e2e8f0;text-decoration:none">Parameter</a>' +
+          '<a href="/karir.html#gioDaoEcosystemDock" style="padding:3px 8px;border-radius:7px;background:#1e293b;color:#a7f3d0;text-decoration:none">Karir (SSKAI)</a>' +
+          '<a href="/ekosistem.html" style="padding:3px 8px;border-radius:7px;background:#1e293b;color:#7dd3fc;text-decoration:none">Ekosistem</a>' +
+          '<a href="/pages/unduh.html#gioDaoEcosystemDock" style="padding:3px 8px;border-radius:7px;background:#1e293b;color:#c4b5fd;text-decoration:none">Kit DAO</a>' +
+        '</div>';
+      document.body.prepend(bar);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountDaoBar);
+    else mountDaoBar();
+    setTimeout(mountDaoBar, 600);
+  } catch (_) {}
+})();

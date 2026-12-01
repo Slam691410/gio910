@@ -1,12 +1,43 @@
 // =============================================================================
-// GIO910 Biometric e-KYC Auth Edge Function (gio910-auth v3.0.1 — RCOS v8.5.2 Remediated)
-// Live deployed version: v4 on Supabase project dttclgkjfiwcovvqrckw
+// GIO910 Biometric e-KYC Auth Edge Function (gio910-auth v3.1.0 — Gmail SMTP + Supabase Auth OTP)
+// Live deployed on Supabase project dttclgkjfiwcovvqrckw
+//
+// OTP Delivery Cascade (Zero-Trust — OTP is NEVER returned in HTTP response):
+//   1. Gmail SMTP TLS (smtp.gmail.com:465) via GMAIL_USER/GMAIL_SENDER + GMAIL_APP_PASSWORD/SMTP_PASS
+//   2. Resend API via RESEND_API_KEY (optional fallback)
+//   3. Supabase Auth Native Email OTP (/auth/v1/otp) for verified active public.users
 // =============================================================================
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") || "https://dttclgkjfiwcovvqrckw.supabase.co";
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
-const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY") || "";
-const RESEND_FROM = Deno.env.get("RESEND_FROM") || "GIO910 Auth <noreply@gio910.biz.id>";
+const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY") || "";
+
+function extractBareEmail(raw: string): string {
+  const m = raw.match(/<([^>]+)>/);
+  return (m ? m[1] : raw).trim();
+}
+
+const GMAIL_RAW = (
+  Deno.env.get("GMAIL_USER") ||
+  Deno.env.get("GMAIL_SENDER") ||
+  Deno.env.get("SMTP_USER") ||
+  ""
+).trim();
+const GMAIL_USER = extractBareEmail(GMAIL_RAW);
+const GMAIL_APP_PASSWORD = (
+  Deno.env.get("GMAIL_APP_PASSWORD") ||
+  Deno.env.get("SMTP_PASS") ||
+  ""
+).replace(/\s+/g, "").trim();
+const SMTP_HOST = (Deno.env.get("SMTP_HOST") || "smtp.gmail.com").trim();
+const SMTP_PORT = Number(Deno.env.get("SMTP_PORT") || "465") || 465;
+const SMTP_FROM = (
+  Deno.env.get("SMTP_FROM") ||
+  (GMAIL_RAW.includes("<") ? GMAIL_RAW : GMAIL_USER ? `GIO910 Auth <${GMAIL_USER}>` : "GIO910 Auth <noreply@gio910.biz.id>")
+).trim();
+
+const RESEND_API_KEY = (Deno.env.get("RESEND_API_KEY") || "").trim();
+const RESEND_FROM = (Deno.env.get("RESEND_FROM") || "GIO910 Auth <noreply@gio910.biz.id>").trim();
 
 const ALLOWED_ORIGINS = new Set([
   "https://gio910.biz.id",
@@ -25,7 +56,7 @@ function corsHeaders(req: Request): Record<string, string> {
     "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type,Authorization,apikey,X-Session-Token,X-Gio-Session,X-RCOS-Token",
     "Vary": "Origin",
-    "X-GIO910-Auth": "gio910-auth-v3.0.1-biometric-ekyc",
+    "X-GIO910-Auth": "gio910-auth-v3.1.0-biometric-ekyc-gmail-smtp",
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
   };
@@ -148,6 +179,200 @@ function hasEnrolledIdDoc(kyc: KycRow | null): boolean {
   return false;
 }
 
+// -----------------------------------------------------------------------------
+// Pure Deno Implicit-TLS SMTP Client (smtp.gmail.com:465) — zero external deps
+// -----------------------------------------------------------------------------
+function toBase64Utf8(str: string): string {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+
+async function sendViaGmailSmtp(toEmail: string, subject: string, textBody: string): Promise<{ ok: boolean; error?: string }> {
+  if (!GMAIL_USER || !GMAIL_APP_PASSWORD) {
+    return { ok: false, error: "GMAIL_APP_PASSWORD belum dikonfigurasi." };
+  }
+  const enc = new TextEncoder();
+  const dec = new TextDecoder();
+  let conn: Deno.TlsConn | null = null;
+  try {
+    conn = await Deno.connectTls({ hostname: SMTP_HOST, port: SMTP_PORT });
+    const buf = new Uint8Array(4096);
+    let pending = "";
+
+    const readReply = async (): Promise<{ code: number; raw: string }> => {
+      while (true) {
+        const lines = pending.split("\r\n");
+        for (let i = 0; i < lines.length - 1; i++) {
+          const line = lines[i];
+          if (/^\d{3} /.test(line)) {
+            const consumed = lines.slice(0, i + 1).join("\r\n");
+            pending = lines.slice(i + 1).join("\r\n");
+            return { code: Number(line.slice(0, 3)), raw: consumed };
+          }
+        }
+        const n = await conn!.read(buf);
+        if (n === null) throw new Error("Koneksi SMTP terputus.");
+        pending += dec.decode(buf.subarray(0, n));
+      }
+    };
+
+    const writeAll = async (s: string) => {
+      const data = enc.encode(s);
+      let off = 0;
+      while (off < data.length) {
+        off += await conn!.write(data.subarray(off));
+      }
+    };
+
+    const cmd = async (line: string, expectedCodes: number[]) => {
+      await writeAll(line + "\r\n");
+      const r = await readReply();
+      if (!expectedCodes.includes(r.code)) {
+        throw new Error(`SMTP ${r.code}: ${r.raw.slice(0, 180)}`);
+      }
+      return r;
+    };
+
+    const greet = await readReply();
+    if (greet.code !== 220) throw new Error(`SMTP greeting ${greet.code}`);
+
+    await cmd("EHLO gio910.biz.id", [250]);
+    await cmd("AUTH LOGIN", [334]);
+    await cmd(toBase64Utf8(GMAIL_USER), [334]);
+    await cmd(toBase64Utf8(GMAIL_APP_PASSWORD), [235]);
+    await cmd(`MAIL FROM:<${GMAIL_USER}>`, [250]);
+    await cmd(`RCPT TO:<${toEmail}>`, [250, 251]);
+    await cmd("DATA", [354]);
+
+    const dateHdr = new Date().toUTCString();
+    const safeBody = textBody.replace(/\r?\n/g, "\r\n").replace(/^\./gm, "..");
+    const msg = [
+      `From: ${SMTP_FROM}`,
+      `To: <${toEmail}>`,
+      `Subject: =?UTF-8?B?${toBase64Utf8(subject)}?=`,
+      `Date: ${dateHdr}`,
+      "MIME-Version: 1.0",
+      "Content-Type: text/plain; charset=UTF-8",
+      "Content-Transfer-Encoding: 8bit",
+      "",
+      safeBody,
+      ".",
+      "",
+    ].join("\r\n");
+
+    await writeAll(msg);
+    const dataRes = await readReply();
+    if (dataRes.code !== 250) throw new Error(`SMTP DATA ${dataRes.code}: ${dataRes.raw.slice(0, 180)}`);
+
+    await writeAll("QUIT\r\n").catch(() => {});
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: err instanceof Error ? err.message : String(err) };
+  } finally {
+    try { conn?.close(); } catch { /* ignore */ }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Supabase Auth Native Email OTP Fallback (for verified active public.users ONLY)
+// -----------------------------------------------------------------------------
+async function ensureSupabaseAuthUser(email: string, name: string): Promise<boolean> {
+  if (!SERVICE_KEY) return false;
+  try {
+    // Check existing auth user by email
+    const listRes = await fetch(
+      `${SUPABASE_URL}/auth/v1/admin/users?filter=${encodeURIComponent(email)}&per_page=100`,
+      { headers: { apikey: SERVICE_KEY, Authorization: `Bearer ${SERVICE_KEY}` } }
+    );
+    if (listRes.ok) {
+      const data = await listRes.json().catch(() => ({})) as { users?: Array<{ id: string; email?: string; email_confirmed_at?: string | null }> };
+      const existing = (data.users || []).find((x) => String(x.email || "").toLowerCase() === email.toLowerCase());
+      if (existing) {
+        if (!existing.email_confirmed_at) {
+          await fetch(`${SUPABASE_URL}/auth/v1/admin/users/${existing.id}`, {
+            method: "PUT",
+            headers: {
+              apikey: SERVICE_KEY,
+              Authorization: `Bearer ${SERVICE_KEY}`,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ email_confirm: true }),
+          }).catch(() => {});
+        }
+        return true;
+      }
+    }
+    // Create confirmed auth user for this already-verified public.users employee
+    const createRes = await fetch(`${SUPABASE_URL}/auth/v1/admin/users`, {
+      method: "POST",
+      headers: {
+        apikey: SERVICE_KEY,
+        Authorization: `Bearer ${SERVICE_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        email,
+        email_confirm: true,
+        user_metadata: { name, source: "gio910-auth-ekyc" },
+      }),
+    });
+    return createRes.ok;
+  } catch {
+    return false;
+  }
+}
+
+async function sendViaSupabaseAuthOtp(email: string, name: string): Promise<{ ok: boolean; error?: string }> {
+  const apiKey = ANON_KEY || SERVICE_KEY;
+  if (!apiKey) return { ok: false, error: "Supabase Auth key tidak tersedia." };
+  await ensureSupabaseAuthUser(email, name);
+  try {
+    const r = await fetch(`${SUPABASE_URL}/auth/v1/otp`, {
+      method: "POST",
+      headers: {
+        apikey: apiKey,
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        email,
+        create_user: false,
+      }),
+    });
+    if (r.ok) return { ok: true };
+    const txt = await r.text().catch(() => "");
+    return { ok: false, error: `Supabase Auth OTP HTTP ${r.status}: ${txt.slice(0, 180)}` };
+  } catch (err) {
+    return { ok: false, error: err instanceof Error ? err.message : String(err) };
+  }
+}
+
+async function verifyViaSupabaseAuthOtp(email: string, token: string): Promise<boolean> {
+  const apiKey = ANON_KEY || SERVICE_KEY;
+  if (!apiKey || !token) return false;
+  for (const verifyType of ["email", "magiclink", "signup"]) {
+    try {
+      const r = await fetch(`${SUPABASE_URL}/auth/v1/verify`, {
+        method: "POST",
+        headers: {
+          apikey: apiKey,
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email,
+          token,
+          type: verifyType,
+        }),
+      });
+      if (r.ok) return true;
+    } catch { /* try next type */ }
+  }
+  return false;
+}
+
 async function issueSession(req: Request, u: UserRow, authMethod: string, ttlMs = 8 * 3600 * 1000) {
   const token = crypto.randomUUID();
   const refreshToken = crypto.randomUUID();
@@ -162,7 +387,7 @@ async function issueSession(req: Request, u: UserRow, authMethod: string, ttlMs 
       expires_at: expiresAt,
       ip_address: req.headers.get("x-forwarded-for") || "",
       user_agent: (req.headers.get("user-agent") || "").slice(0, 240),
-      device_info: { authMethod, source: "gio910-auth-v3.0.1-biometric-ekyc" },
+      device_info: { authMethod, source: "gio910-auth-v3.1.0-biometric-ekyc-gmail-smtp" },
     }),
   });
   await sbRest(`users?id=eq.${encodeURIComponent(u.id)}`, {
@@ -199,19 +424,65 @@ Deno.serve(async (req: Request) => {
 
   try {
     if (route === "/health" && req.method === "GET") {
+      const gmailSmtpReady = Boolean(GMAIL_USER && GMAIL_APP_PASSWORD);
+      const resendReady = Boolean(RESEND_API_KEY);
+      const activeChannel = gmailSmtpReady
+        ? "gmail_smtp"
+        : resendReady
+        ? "resend"
+        : "supabase_auth_email";
       return jsonRes(req, {
         ok: true,
         service: "gio910-auth",
-        version: "3.0.1-biometric-ekyc-zero-downgrade",
-        engine: "rcos-v8.5.2-remediated",
+        version: "3.1.0-biometric-ekyc-gmail-smtp",
+        engine: "rcos-v8.5.3-zero-trust",
         methods: ["biometric-login", "send-otp", "verify-otp (onboarding-only)", "me", "logout"],
         password_login_blocked: true,
-        resend_email_ready: Boolean(RESEND_API_KEY),
+        gmail_sender_configured: Boolean(GMAIL_USER),
+        gmail_smtp_ready: gmailSmtpReady,
+        resend_email_ready: resendReady,
+        supabase_auth_email_fallback: true,
+        active_otp_channel: activeChannel,
       });
     }
 
     if (route === "/biometric-login" && req.method === "POST") {
       const rawBody = await req.text();
+      // If Jalur 2 (Muka + OTP + ZIP + Maps) supplied an OTP issued via Supabase Auth Native Email,
+      // cryptographically verify it against /auth/v1/verify first and bridge a single-use row into otp_codes
+      // so gio910-api can verify Face + Maps + ZIP + OTP atomically.
+      try {
+        const parsedReq = rawBody ? JSON.parse(rawBody) as Record<string, unknown> : {};
+        const suppliedOtp = String(parsedReq.otp || parsedReq.otpCode || parsedReq.code || "").trim();
+        const identifier = String(parsedReq.id || parsedReq.email || parsedReq.identifier || "").trim();
+        if (suppliedOtp && identifier) {
+          const u = await resolveUser(identifier);
+          if (u && u.is_active) {
+            const emailLower = u.email.toLowerCase();
+            const nowIso = new Date().toISOString();
+            const localRows = await sbRest(
+              `otp_codes?select=id&email=eq.${encodeURIComponent(emailLower)}&code=eq.${encodeURIComponent(suppliedOtp)}&status=eq.pending&expires_at=gte.${encodeURIComponent(nowIso)}&limit=1`
+            ) as Array<{ id: string }>;
+            if (!localRows || !localRows.length) {
+              const sbOk = await verifyViaSupabaseAuthOtp(emailLower, suppliedOtp);
+              if (sbOk) {
+                await sbRest("otp_codes", {
+                  method: "POST",
+                  body: JSON.stringify({
+                    user_id: u.id,
+                    email: emailLower,
+                    code: suppliedOtp,
+                    type: "email",
+                    status: "pending",
+                    expires_at: new Date(Date.now() + 60 * 1000).toISOString(),
+                  }),
+                }).catch(() => {});
+              }
+            }
+          }
+        }
+      } catch { /* let gio910-api enforce full biometric validation */ }
+
       const fwdHeaders: Record<string, string> = { "Content-Type": "application/json" };
       const sessTok = req.headers.get("x-gio-session") || req.headers.get("x-session-token") || "";
       if (sessTok) fwdHeaders["x-gio-session"] = sessTok;
@@ -302,8 +573,32 @@ Deno.serve(async (req: Request) => {
         }),
       });
 
+      const otpSubject = "Kode OTP Biometrik e-KYC PT GIO910";
+      const otpBody = [
+        `Halo ${u.name || "Rekan GIO910"},`,
+        "",
+        `Kode OTP Verifikasi Biometrik e-KYC PT GIO910 Anda adalah: ${code}`,
+        "",
+        "Kode ini berlaku selama 5 menit dan hanya dapat digunakan satu kali.",
+        "Jangan bagikan kode OTP ini kepada siapa pun, termasuk pihak yang mengaku admin.",
+        "",
+        "— Sistem Keamanan Zero-Trust PT GIO910 (https://gio910.biz.id)",
+      ].join("\n");
+
       let delivery = "queued";
-      if (RESEND_API_KEY) {
+      let channelNote = "Antrean Internal";
+
+      // Tier 1: Direct Gmail SMTP (smtp.gmail.com:465 TLS)
+      if (GMAIL_USER && GMAIL_APP_PASSWORD) {
+        const smtpRes = await sendViaGmailSmtp(email, otpSubject, otpBody);
+        if (smtpRes.ok) {
+          delivery = "gmail_smtp";
+          channelNote = "Terkirim (Gmail SMTP)";
+        }
+      }
+
+      // Tier 2: Resend API (optional)
+      if (delivery === "queued" && RESEND_API_KEY) {
         try {
           const r = await fetch("https://api.resend.com/emails", {
             method: "POST",
@@ -311,12 +606,24 @@ Deno.serve(async (req: Request) => {
             body: JSON.stringify({
               from: RESEND_FROM,
               to: [email],
-              subject: "Kode OTP Biometrik e-KYC PT GIO910",
-              text: `Kode OTP Verifikasi e-KYC PT GIO910 Anda adalah: ${code} (berlaku 5 menit). Jangan bagikan kode ini kepada siapa pun.`,
+              subject: otpSubject,
+              text: otpBody,
             }),
           });
-          if (r.ok) delivery = "email";
-        } catch { /* fallback stays queued, NEVER expose OTP in HTTP response */ }
+          if (r.ok) {
+            delivery = "resend";
+            channelNote = "Terkirim (Resend)";
+          }
+        } catch { /* fall through */ }
+      }
+
+      // Tier 3: Supabase Auth Native Email OTP (/auth/v1/otp)
+      if (delivery === "queued") {
+        const sbRes = await sendViaSupabaseAuthOtp(email, u.name || email);
+        if (sbRes.ok) {
+          delivery = "supabase_auth_email";
+          channelNote = "Terkirim (Supabase Auth Email)";
+        }
       }
 
       await sbRest("notifications_queue", {
@@ -325,19 +632,20 @@ Deno.serve(async (req: Request) => {
           kanal: "OTP Biometrik e-KYC",
           penerima: email,
           pesan: `Permintaan OTP e-KYC diterbitkan (berlaku 5 menit, kanal: ${delivery})`,
-          status: delivery === "email" ? "Terkirim (Resend)" : "Antrean Internal",
+          status: channelNote,
         }),
       }).catch(() => {});
 
       const maskedEmail = email.replace(/^(..).+(@.*)$/, "$1***$2");
+      const sentToInbox = delivery === "gmail_smtp" || delivery === "resend" || delivery === "supabase_auth_email";
       return jsonRes(req, {
         ok: true,
         delivery,
         maskedEmail,
         expiresInSec: 300,
-        message: delivery === "email"
-          ? `Kode OTP 6 digit telah dikirim ke ${maskedEmail} (berlaku 5 menit) untuk Verifikasi Biometrik e-KYC.`
-          : `Permintaan OTP tercatat untuk ${maskedEmail}. Periksa email atau hubungi Pemilik/HR untuk status pengiriman OTP e-KYC.`,
+        message: sentToInbox
+          ? `Kode OTP telah dikirim ke Inbox ${maskedEmail} via ${delivery === "gmail_smtp" ? "Gmail SMTP" : delivery === "resend" ? "Resend" : "Supabase Auth Email"} (berlaku 5 menit). Cek folder Inbox / Spam.`
+          : `Permintaan OTP tercatat untuk ${maskedEmail}, namun pengiriman email gagal (periksa GMAIL_APP_PASSWORD atau kuota Supabase Auth Email).`,
       });
     }
 
@@ -345,7 +653,7 @@ Deno.serve(async (req: Request) => {
       const b = await readJson(req);
       const identifier = String(b.identifier || b.email || b.id || "").trim();
       const code = String(b.code || b.otp || "").trim();
-      if (!identifier || !code) return jsonRes(req, { ok: false, error: "Email/ID dan kode OTP 6 digit wajib diisi." }, 400);
+      if (!identifier || !code) return jsonRes(req, { ok: false, error: "Email/ID dan kode OTP wajib diisi." }, 400);
 
       const u = await resolveUser(identifier);
       if (!u || !u.is_active) return jsonRes(req, { ok: false, error: "Kredensial tidak valid." }, 401);
@@ -360,19 +668,27 @@ Deno.serve(async (req: Request) => {
         }, 403);
       }
 
+      const emailLower = u.email.toLowerCase();
       const nowIso = new Date().toISOString();
       const rows = await sbRest(
-        `otp_codes?select=id,code,expires_at,status&email=eq.${encodeURIComponent(u.email.toLowerCase())}&code=eq.${encodeURIComponent(code)}&status=eq.pending&expires_at=gte.${encodeURIComponent(nowIso)}&order=created_at.desc&limit=1`
+        `otp_codes?select=id,code,expires_at,status&email=eq.${encodeURIComponent(emailLower)}&code=eq.${encodeURIComponent(code)}&status=eq.pending&expires_at=gte.${encodeURIComponent(nowIso)}&order=created_at.desc&limit=1`
       ) as Array<{ id: string; code: string; expires_at: string; status: string }>;
 
-      if (!rows || !rows.length) {
-        return jsonRes(req, { ok: false, error: "Kode OTP tidak cocok atau sudah kedaluwarsa. Klik Kirim OTP ulang." }, 401);
+      let verified = false;
+      if (rows && rows.length) {
+        verified = true;
+        await sbRest(`otp_codes?id=eq.${encodeURIComponent(rows[0].id)}`, {
+          method: "PATCH",
+          body: JSON.stringify({ status: "used", used_at: nowIso }),
+        });
+      } else {
+        // Fallback verify against Supabase Auth Native Email OTP
+        verified = await verifyViaSupabaseAuthOtp(emailLower, code);
       }
 
-      await sbRest(`otp_codes?id=eq.${encodeURIComponent(rows[0].id)}`, {
-        method: "PATCH",
-        body: JSON.stringify({ status: "used", used_at: nowIso }),
-      });
+      if (!verified) {
+        return jsonRes(req, { ok: false, error: "Kode OTP tidak cocok atau sudah kedaluwarsa. Klik Kirim OTP ulang." }, 401);
+      }
 
       const sess = await issueSession(req, u, "onboarding-kyc-otp", 30 * 60 * 1000);
       return jsonRes(req, {

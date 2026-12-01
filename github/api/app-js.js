@@ -1,7 +1,11 @@
-const SRC_URL =
-  "https://cdn.jsdelivr.net/gh/Slam691410/gio910@aa5acfc327c478aa47c95f90cffa05eabe491cdf/github/assets/kai-app.js";
-const BACKEND_URL =
-  "https://cdn.jsdelivr.net/gh/Slam691410/gio910@aa5acfc327c478aa47c95f90cffa05eabe491cdf/github/assets/kai-backend.js";
+"use strict";
+
+const fs = require("fs");
+const path = require("path");
+const { applyZeroTrustCors } = require("../lib/zero-trust");
+
+const LOCAL_APP_PATH = path.join(__dirname, "..", "assets", "kai-app.js");
+const LOCAL_BACKEND_PATH = path.join(__dirname, "..", "assets", "kai-backend.js");
 
 const PATCHES_URL =
   (process.env.KAI_SUPABASE_URL || "https://dttclgkjfiwcovvqrckw.supabase.co").replace(/\/+$/, "") +
@@ -236,16 +240,17 @@ function buildLayoutV43(backendJs) {
 }
 
 module.exports = async function handler(req, res) {
+  applyZeroTrustCors(req, res, "GET, OPTIONS");
+  if (req.method === "OPTIONS") return res.status(204).end();
   try {
-    const [r, rb, rp] = await Promise.all([
-      fetch(SRC_URL),
-      fetch(BACKEND_URL),
-      fetch(PATCHES_URL, { headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON } })
+    const [jsRaw, backendJs, rp] = await Promise.all([
+      fs.promises.readFile(LOCAL_APP_PATH, "utf8"),
+      fs.promises.readFile(LOCAL_BACKEND_PATH, "utf8"),
+      fetch(PATCHES_URL, { headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON } }),
     ]);
-    if (!r.ok) return res.status(502).send("// Upstream kai-app error " + r.status);
-    if (!rb.ok) return res.status(502).send("// Upstream kai-backend error " + rb.status);
     if (!rp.ok) return res.status(502).send("// Upstream patches error " + rp.status);
-    let [js, backendJs, patchRows] = await Promise.all([r.text(), rb.text(), rp.json()]);
+    let js = jsRaw;
+    const patchRows = await rp.json();
     const sLay = js.indexOf("layout:{floors:[");
     const marker = "route:[[21,13],[12,8],[6,18]]}]}";
     const eLay = sLay >= 0 ? js.indexOf(marker, sLay) : -1;
@@ -258,7 +263,6 @@ module.exports = async function handler(req, res) {
       const pair = patches[i];
       if (js.includes(pair[0])) js = js.replace(pair[0], pair[1]);
     }
-    res.setHeader("Access-Control-Allow-Origin", "*");
     res.setHeader("Content-Type", "application/javascript; charset=utf-8");
     res.setHeader("Cache-Control", "no-store, must-revalidate");
     return res.status(200).send(js);

@@ -1,13 +1,35 @@
+"use strict";
+
+const fs = require("fs");
+const path = require("path");
+const { applyZeroTrustCors } = require("../lib/zero-trust");
+
+const SUPABASE_URL = (
+  process.env.KAI_SUPABASE_URL || "https://dttclgkjfiwcovvqrckw.supabase.co"
+).replace(/\/+$/, "");
+const SUPABASE_ANON =
+  process.env.KAI_SUPABASE_ANON_KEY ||
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR0dGNsZ2tqZml3Y292dnFyY2t3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2NTkzNzQsImV4cCI6MjExMTIzNTM3NH0.ozBfRkrgcVUBMfWTmOGhQprvoFLYcIzHr30-AGnlijE";
+const LOCAL_ENHANCEMENTS_PATH = path.join(__dirname, "..", "assets", "kai-enhancements.js");
+
 module.exports = async function handler(req, res) {
-  const SRC_URL =
-    "https://cdn.jsdelivr.net/gh/Slam691410/gio910@aa5acfc327c478aa47c95f90cffa05eabe491cdf/github/assets/kai-enhancements.js";
+  applyZeroTrustCors(req, res, "GET, OPTIONS");
+  if (req.method === "OPTIONS") return res.status(204).end();
   try {
-    const r = await fetch(SRC_URL);
-    if (!r.ok) {
-      res.status(502).send("// Upstream error " + r.status);
-      return;
+    let js = "";
+    try {
+      const assetUrl = `${SUPABASE_URL}/rest/v1/gio_web_assets?name=eq.kai-enhancements.js&select=body`;
+      const r = await fetch(assetUrl, {
+        headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON },
+      });
+      const rows = r.ok ? await r.json().catch(() => []) : [];
+      if (Array.isArray(rows) && rows.length && rows[0].body) {
+        js = String(rows[0].body);
+      }
+    } catch (_) {}
+    if (!js) {
+      js = await fs.promises.readFile(LOCAL_ENHANCEMENTS_PATH, "utf8");
     }
-    let js = await r.text();
     js = js.replace(
       'btn.setAttribute("aria-expanded", open ? "true" : "false");\n    if (open) {',
       'if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");\n    if (open && btn) {'
@@ -267,7 +289,6 @@ module.exports = async function handler(req, res) {
 })();
 `;
 
-    res.setHeader("Access-Control-Allow-Origin", "*");
     res.setHeader("Content-Type", "application/javascript; charset=utf-8");
     res.setHeader("Cache-Control", "no-store, must-revalidate");
     res.status(200).send(js + liveAddon);

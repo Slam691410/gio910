@@ -1,5 +1,8 @@
-# GIO910 — RCOS v8.5.3 Full Integrated Vercel Configuration
+# GIO910 — RCOS v8.5.3 Full Integrated Vercel Configuration (Zero-Trust Hardened)
 # 12/12 Serverless Lambdas + 7/7 Security Headers + Unified Asset Rewrites + Daily Cron
+
+buildCommand = "node build.cjs"
+outputDirectory = "dist-vercel"
 
 [[headers]]
 source = "/(.*)"
@@ -30,7 +33,18 @@ source = "/(.*)"
 
   [[headers.headers]]
   key = "X-GIO910-Engine"
-  value = "rcos-v8.5.3-full-integrated"
+  value = "rcos-v8.5.3-zero-trust-hardened"
+
+[[headers]]
+source = "/api/(.*)"
+
+  [[headers.headers]]
+  key = "X-Frame-Options"
+  value = "DENY"
+
+  [[headers.headers]]
+  key = "Cache-Control"
+  value = "no-store, must-revalidate"
 
 [[headers]]
 source = "/sw.js"
@@ -103,6 +117,22 @@ destination = "/api/hub?scope=commerce&path=:path*"
 [[rewrites]]
 source = "/api/store/:path*"
 destination = "/api/hub?scope=store&path=:path*"
+
+[[rewrites]]
+source = "/api/gerai-trust/:path*"
+destination = "/api/hub?scope=gerai-trust&path=:path*"
+
+[[rewrites]]
+source = "/api/susu/:path*"
+destination = "/api/hub?scope=susu&path=:path*"
+
+[[rewrites]]
+source = "/api/autopilot/:path*"
+destination = "/api/hub?scope=autopilot&path=:path*"
+
+[[rewrites]]
+source = "/api/governance/:path*"
+destination = "/api/hub?scope=governance&path=:path*"
 
 [[rewrites]]
 source = "/api/career/:path*"
@@ -267,6 +297,10 @@ source = "/assets/kai-config.js"
 destination = "/api/connectors?sub=asset&name=kai-config.js"
 
 [[rewrites]]
+source = "/assets/kai-access.js"
+destination = "/api/connectors?sub=asset&name=kai-access.js"
+
+[[rewrites]]
 source = "/assets/kai-enterprise-v49.js"
 destination = "/api/connectors?sub=asset&name=kai-enterprise-v49.js"
 
@@ -335,36 +369,12 @@ source = "/dao/hybrid/dao-hybrid-widget.html"
 destination = "/api/connectors?sub=asset&name=dao-hybrid-widget.html"
 
 [[rewrites]]
-source = "/dao/hybrid/dao-hybrid-sync.ts"
-destination = "/api/connectors?sub=asset&name=dao-hybrid-sync.ts"
-
-[[rewrites]]
 source = "/dao/full/dao-web3-adapter.js"
 destination = "/api/connectors?sub=asset&name=dao-web3-adapter.js"
 
 [[rewrites]]
-source = "/dao/PANDUAN_HYBRID_DAN_FULL_DAO.md"
-destination = "/api/connectors?sub=asset&name=dao-panduan.md"
-
-[[rewrites]]
 source = "/seo/widget-ig-freename-kontak.html"
 destination = "/api/connectors?sub=asset&name=seo-widget.html"
-
-[[rewrites]]
-source = "/seo/konten-seo-artikel.md"
-destination = "/api/connectors?sub=asset&name=seo-artikel.md"
-
-[[rewrites]]
-source = "/scripts/build-opsi.sh"
-destination = "/api/connectors?sub=asset&name=build-opsi.sh"
-
-[[rewrites]]
-source = "/vercel-opsi2/PANDUAN_DOMAIN_CITRAHOST_VERCEL.md"
-destination = "/api/connectors?sub=asset&name=vercel-opsi2-panduan.md"
-
-[[rewrites]]
-source = "/README.md"
-destination = "/api/connectors?sub=asset&name=readme-md"
 
 [[rewrites]]
 source = "/manifest.webmanifest"
