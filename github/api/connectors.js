@@ -19,14 +19,8 @@ const WP_SITES = [
   {
     id: "gerai",
     domain: "gio910gerai.wordpress.com",
-    role: "primary_gerai_dao_feed",
-    restUrl: "https://public-api.wordpress.com/wp/v2/sites/gio910gerai.wordpress.com/posts?per_page=5",
-  },
-  {
-    id: "blog",
-    domain: "gio910blog.wordpress.com",
-    role: "secondary_holding_blog",
-    restUrl: "https://public-api.wordpress.com/wp/v2/sites/gio910blog.wordpress.com/posts?per_page=5",
+    role: "primary_official_wordpress_site",
+    restUrl: "https://public-api.wordpress.com/wp/v2/sites/gio910gerai.wordpress.com/posts?per_page=10",
   },
 ];
 
@@ -61,7 +55,7 @@ async function probeWordPressSite(site) {
 
 function buildStackFiles(baseUrl) {
   const schemaSql = [
-    "-- GIO910 Core Schema (Supabase Postgres + Realtime + 128/128 FORCE RLS)",
+    "-- GIO910 Core Schema (Supabase Postgres + Realtime + 171/171 FORCE RLS)",
     "-- Jalankan pada Supabase SQL Editor (Project: dttclgkjfiwcovvqrckw)",
     "CREATE TABLE IF NOT EXISTS public.gio_attendance (",
     "  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),",
@@ -87,7 +81,7 @@ function buildStackFiles(baseUrl) {
   ].join("\n");
 
   const edgeTs = [
-    "// GIO910 Supabase Edge Function (gio910-api — RCOS v8.5.3)",
+    "// GIO910 Supabase Edge Function (gio910-api — RCOS v8.8.0)",
     "// Deploy: supabase functions deploy gio910-api --no-verify-jwt",
     'import { createClient } from "npm:@supabase/supabase-js@2";',
     "const cors = {",
@@ -102,7 +96,7 @@ function buildStackFiles(baseUrl) {
     '  const path = u.pathname.replace(/^\\/functions\\/v1\\/gio910-api/, "") || "/";',
     '  if (path === "/api/health") {',
     '    const { count: connCount } = await supabase.from("gio_connectors").select("*", { count: "exact", head: true }).eq("arena_status", "on");',
-    '    return new Response(JSON.stringify({ success: true, status: "healthy", version: "2026.12.01-v853-full-integrated", connectorsOn: connCount || 13, stack: "supabase+vercel" }), { headers: { ...cors, "Content-Type": "application/json" } });',
+    '    return new Response(JSON.stringify({ success: true, status: "healthy", version: "2026.12.01-v880-full-integrated", connectorsOn: connCount || 13, stack: "supabase+vercel" }), { headers: { ...cors, "Content-Type": "application/json" } });',
     "  }",
     '  return new Response(JSON.stringify({ ok: true, path, runtime: "supabase-edge" }), { headers: { ...cors, "Content-Type": "application/json" } });',
     "});",
@@ -130,14 +124,14 @@ function buildStackFiles(baseUrl) {
   ].join("\n");
 
   const deployMd = [
-    "# Panduan Deploy Resmi GIO910 · RCOS v8.5.3 (Supabase + Vercel + 14 Konektor)",
+    "# Panduan Deploy Resmi GIO910 · RCOS v8.8.0 (Supabase + Vercel + 14 Konektor)",
     "",
     `Portal Live: ${baseUrl}`,
     `Supabase API: ${SUPABASE_API}`,
     "",
     "## 1. Backend Supabase (`dttclgkjfiwcovvqrckw`)",
-    "1. Seluruh 128 tabel publik dilindungi RLS + FORCE ROW LEVEL SECURITY (56 migrasi).",
-    "2. 7 Edge Functions aktif: `gio910-api`, `gio910-auth`, `gio910-ops`, `gio910-investment`, `gio910-hub`, `gio910-commerce-ops`, `gio910-unified-entry`.",
+    "1. Seluruh 171 tabel publik dilindungi RLS + FORCE ROW LEVEL SECURITY (82 migrasi).",
+    "2. 16 Edge Functions aktif: `gio910-api`, `gio910-auth`, `gio910-ops`, `gio910-investment`, `gio910-hub`, `gio910-commerce-ops`, `gio910-unified-entry`, `gio910-career`, `gio910-gerai-trust`, `gio910-susu`, `gio910-autopilot`, `gio910-governance`, `gio910-enterprise`, `gio910-corp-functions`, `gio910-decision-engine`, `gio910-brand-engine`.",
     "3. Simpan secret server di Supabase Edge Secrets (`RESEND_API_KEY`, `WHATSAPP_WEBHOOK_URL`, `BITESHIP_API_KEY`, `GEMINI_API_KEY`).",
     "",
     "## 2. Frontend & Serverless Vercel (`rootDirectory: github`)",
@@ -145,7 +139,7 @@ function buildStackFiles(baseUrl) {
     "2. Domain kanonis terverifikasi: `https://gio910.biz.id` (`misconfigured: false`).",
     "",
     "## 3. Hub 14 Konektor Terpadu & WordPress REST v2",
-    "- **13 Aktif**: Supabase, Vercel, GitHub, Google Drive/Sheets/Docs/Slides/Calendar/Gmail, Figma, Notion, Linear, WordPress REST v2 (`gio910gerai.wordpress.com` & `gio910blog.wordpress.com`).",
+    "- **13 Aktif**: Supabase, Vercel, GitHub, Google Drive/Sheets/Docs/Slides/Calendar/Gmail, Figma, Notion, Linear, WordPress OAuth & REST v2 (`gio910gerai.wordpress.com`).",
     "- **1 Nonaktif / Dijeda**: Dropbox (aktifkan dari panel konektor Arena bila diperlukan).",
   ].join("\n");
 
@@ -159,7 +153,7 @@ function buildStackFiles(baseUrl) {
 
 module.exports = async function handler(req, res) {
   applyZeroTrustCors(req, res, "GET, POST, DELETE, OPTIONS");
-  res.setHeader("X-GIO910-Proxy", "vercel-connectors-v8.5.3-zero-trust");
+  res.setHeader("X-GIO910-Proxy", "vercel-connectors-v8.8.0-zero-trust");
 
   if (req.method === "OPTIONS") {
     return res.status(204).end();
@@ -181,11 +175,8 @@ module.exports = async function handler(req, res) {
       const anyLive = results.some((r) => r.ok);
       return res.status(200).json({
         ok: anyLive,
-        version: "2026.12.01-v853-full-integrated",
-        reservedSubdomain: {
-          domain: "gio910.wordpress.com",
-          status: "reserved_unavailable_on_wordpress_com",
-        },
+        version: "2026.12.01-v880-full-integrated",
+        primarySite: "gio910gerai.wordpress.com",
         sites: results,
       });
     }

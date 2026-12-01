@@ -45,7 +45,7 @@ function mockRes() {
   };
 }
 
-describe("RCOS v8.5.3 Vercel 12-Lambda Unified Gateway & Zero-Trust Regression Guard", () => {
+describe("RCOS v8.8.0 Vercel 12-Lambda Unified Gateway & Zero-Trust Regression Guard", () => {
   it("contains exactly 12 serverless lambdas in github/api/ (Vercel Hobby cap)", () => {
     const apiDir = path.join(__dirname, "..", "api");
     const jsFiles = fs.readdirSync(apiDir).filter((f) => f.endsWith(".js")).sort();
@@ -65,7 +65,7 @@ describe("RCOS v8.5.3 Vercel 12-Lambda Unified Gateway & Zero-Trust Regression G
     ]);
   });
 
-  it("enforces zero wildcard CORS (*) and zero stale jsDelivr @aa5acfc across all 12 lambdas", () => {
+  it("enforces zero wildcard CORS (*), zero stale jsDelivr @aa5acfc, and zero stale WP domains across all 12 lambdas", () => {
     const apiDir = path.join(__dirname, "..", "api");
     for (const file of fs.readdirSync(apiDir).filter((f) => f.endsWith(".js"))) {
       const src = fs.readFileSync(path.join(apiDir, file), "utf8");
@@ -79,10 +79,15 @@ describe("RCOS v8.5.3 Vercel 12-Lambda Unified Gateway & Zero-Trust Regression G
         false,
         `Stale jsDelivr commit found in github/api/${file}`
       );
+      assert.equal(
+        src.includes("gio910blog.wordpress.com") || src.includes("gio910.wordpress.com"),
+        false,
+        `Stale WordPress domain found in github/api/${file}`
+      );
     }
   });
 
-  it("GET /api/gateway returns v8.5.3 contract, strict CORS, 128/128 FORCE RLS, and WordPress map", async () => {
+  it("GET /api/gateway returns v8.8.0 contract, strict CORS, 171/171 FORCE RLS, 16 Edge Functions, and single WordPress site", async () => {
     const res = mockRes();
     await gatewayHandler(
       { method: "GET", headers: { host: "gio910.biz.id", origin: "https://evil.example", "x-forwarded-proto": "https" } },
@@ -92,13 +97,18 @@ describe("RCOS v8.5.3 Vercel 12-Lambda Unified Gateway & Zero-Trust Regression G
     assert.equal(res.headers["access-control-allow-origin"], "https://gio910.biz.id");
     assert.equal(res.headers["x-frame-options"], "DENY");
     assert.equal(res.body.ok, true);
-    assert.equal(res.body.engine, "rcos-v8.5.3-full-integrated");
+    assert.equal(res.body.engine, "rcos-v8.8.0-full-integrated");
     assert.equal(res.body.origin, "https://gio910.biz.id");
-    assert.equal(res.body.security_posture.force_rls_tables, "128/128");
-    assert.equal(res.body.security_posture.migrations_applied, 56);
+    assert.equal(res.body.security_posture.force_rls_tables, "171/171");
+    assert.equal(res.body.security_posture.migrations_applied, 82);
+    assert.equal(res.body.security_posture.edge_functions_active, 16);
     assert.equal(res.body.security_posture.non_web_assets_blocked, true);
+    assert.equal(res.body.single_gateway.decision, "/api/decision");
+    assert.equal(res.body.single_gateway.brand, "/api/brand");
+    assert.equal(res.body.wordpress_ecosystem.primary_site, "https://gio910gerai.wordpress.com");
     assert.equal(res.body.wordpress_ecosystem.primary_gerai_site, "https://gio910gerai.wordpress.com");
-    assert.equal(res.body.wordpress_ecosystem.reserved_domain, "https://gio910.wordpress.com");
+    assert.equal(res.body.wordpress_ecosystem.secondary_blog_site, undefined);
+    assert.equal(res.body.wordpress_ecosystem.reserved_domain, undefined);
   });
 
   it("POST /api/cron/daily rejects unauthenticated calls when RCOS_CRON_SECRET is set", async () => {
