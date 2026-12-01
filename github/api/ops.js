@@ -1,5 +1,7 @@
 "use strict";
 
+const { applyZeroTrustCors, hasSessionOrElevatedAuth } = require("../lib/zero-trust");
+
 const SUPABASE_OPS_URL = (
   process.env.KAI_SUPABASE_OPS_URL ||
   "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-ops"
@@ -21,9 +23,20 @@ function buildUpstreamUrl(req) {
 }
 
 module.exports = async function handler(req, res) {
-  res.setHeader("X-GIO910-Proxy", "vercel-ops-v8.5.3");
+  applyZeroTrustCors(req, res, "GET, POST, PUT, PATCH, DELETE, OPTIONS");
+  res.setHeader("X-GIO910-Proxy", "vercel-ops-v8.5.3-zero-trust");
   res.setHeader("Cache-Control", "no-store, must-revalidate");
-  if (req.method === "OPTIONS") return res.status(200).send("ok");
+  if (req.method === "OPTIONS") return res.status(204).end();
+
+  const rawPath = String((req.query && req.query.path) || "").replace(/^\/+/, "").toLowerCase();
+  const isPublicOpsPath = rawPath === "health" || rawPath === "ping";
+  if (!isPublicOpsPath && !hasSessionOrElevatedAuth(req)) {
+    return res.status(401).json({
+      ok: false,
+      error: "Akses ditolak: konsol RCOS Ops & Scorecard memerlukan sesi SSO Biometrik e-KYC.",
+      public_scorecard: "redacted",
+    });
+  }
 
   try {
     const headers = {

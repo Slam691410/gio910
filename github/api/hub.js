@@ -1,5 +1,7 @@
 "use strict";
 
+const { applyZeroTrustCors } = require("../lib/zero-trust");
+
 const SUPABASE_HUB_URL = (
   process.env.KAI_SUPABASE_HUB_URL ||
   "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-hub"
@@ -33,9 +35,10 @@ function buildUpstreamUrl(req) {
 }
 
 module.exports = async function handler(req, res) {
-  res.setHeader("X-GIO910-Proxy", "vercel-hub-v8.5.3");
+  applyZeroTrustCors(req, res, "GET, POST, PUT, PATCH, DELETE, OPTIONS");
+  res.setHeader("X-GIO910-Proxy", "vercel-hub-v8.5.3-zero-trust");
   res.setHeader("Cache-Control", "no-store, must-revalidate");
-  if (req.method === "OPTIONS") return res.status(200).send("ok");
+  if (req.method === "OPTIONS") return res.status(204).end();
 
   try {
     const headers = {

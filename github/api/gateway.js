@@ -1,5 +1,7 @@
 "use strict";
 
+const { applyZeroTrustCors } = require("../lib/zero-trust");
+
 function nowWibIso() {
   const now = new Date();
   const wib = new Date(now.getTime() + 7 * 60 * 60 * 1000);
@@ -7,10 +9,11 @@ function nowWibIso() {
 }
 
 module.exports = async function handler(req, res) {
+  applyZeroTrustCors(req, res, "GET, OPTIONS");
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.setHeader("Cache-Control", "no-store, must-revalidate");
-  res.setHeader("X-GIO910-Gateway", "v8.5.3-full-integrated");
-  if (req.method === "OPTIONS") return res.status(200).send("ok");
+  res.setHeader("X-GIO910-Gateway", "v8.5.3-zero-trust-hardened");
+  if (req.method === "OPTIONS") return res.status(204).end();
 
   const proto = String((req.headers && req.headers["x-forwarded-proto"]) || "https").split(",")[0].trim();
   const host = String((req.headers && (req.headers["x-forwarded-host"] || req.headers.host)) || "gio910.biz.id").split(",")[0].trim();
@@ -95,6 +98,27 @@ module.exports = async function handler(req, res) {
         "sessionStorage.hi_session_v1",
       ],
       cross_domain_handoff: "#sso=",
+      sso_methods: [
+        "biometric-login",
+        "login-manual (id+password+zip)",
+        "set-password",
+        "zip-issue",
+        "send-otp",
+        "verify-otp (onboarding-only)",
+        "me",
+        "logout",
+      ],
+      biometric_kyc_attendance: [
+        "/api/kyc/me",
+        "/api/kyc/enroll-face",
+        "/api/kyc/enroll-voice",
+        "/api/kyc/submit-document",
+        "/api/kyc/list",
+        "/api/kyc/review",
+        "/api/absen/challenge",
+        "/api/absen",
+        "/api/attendance/checkin",
+      ],
     },
     shared_env_wired: {
       KAI_SUPABASE_URL: Boolean(process.env.KAI_SUPABASE_URL),

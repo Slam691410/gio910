@@ -1,5 +1,11 @@
 "use strict";
 
+const {
+  applyZeroTrustCors,
+  isAllowedWebAsset,
+  hasSessionOrElevatedAuth,
+} = require("../lib/zero-trust");
+
 const SUPABASE_API = (
   process.env.KAI_SUPABASE_API_URL ||
   "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-api"
@@ -152,16 +158,11 @@ function buildStackFiles(baseUrl) {
 }
 
 module.exports = async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader(
-    "Access-Control-Allow-Headers",
-    "authorization, apikey, content-type, x-session-token, x-gio-session, x-api-key"
-  );
-  res.setHeader("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS");
-  res.setHeader("X-GIO910-Proxy", "vercel-connectors-v8.5.3");
+  applyZeroTrustCors(req, res, "GET, POST, DELETE, OPTIONS");
+  res.setHeader("X-GIO910-Proxy", "vercel-connectors-v8.5.3-zero-trust");
 
   if (req.method === "OPTIONS") {
-    return res.status(200).send("ok");
+    return res.status(204).end();
   }
 
   try {
@@ -192,6 +193,13 @@ module.exports = async function handler(req, res) {
     if (sub === "asset") {
       const name = String(q.name || "").trim();
       if (!name) return res.status(400).send("Missing asset name");
+      if (!isAllowedWebAsset(name)) {
+        return res.status(403).json({
+          ok: false,
+          error: "Akses ditolak: aset non-web/internal diblokir (Zero-Trust).",
+          non_web_assets_blocked: true,
+        });
+      }
       const restBase = SUPABASE_API.replace(/\/functions\/v1\/gio910-api$/, "");
       const restUrl = `${restBase}/rest/v1/gio_web_assets?name=eq.${encodeURIComponent(name)}&select=content_type,body`;
       const assetRes = await fetch(restUrl, {
@@ -205,6 +213,12 @@ module.exports = async function handler(req, res) {
     }
 
     if (sub === "stack-status") {
+      if (!hasSessionOrElevatedAuth(req)) {
+        return res.status(401).json({
+          ok: false,
+          error: "Akses ditolak: status stack internal memerlukan sesi SSO terverifikasi.",
+        });
+      }
       const map = buildStackFiles(baseUrl);
       const files = Object.keys(map).map((name) => ({
         name,
@@ -215,7 +229,13 @@ module.exports = async function handler(req, res) {
     }
 
     if (sub === "stack-file") {
-      const name = String(q.name || "").trim();
+      if (!hasSessionOrElevatedAuth(req)) {
+        return res.status(401).json({
+          ok: false,
+          error: "Akses ditolak: berkas stack internal memerlukan sesi SSO terverifikasi.",
+        });
+      }
+      const name = String(q.name || q.file || "").trim();
       const map = buildStackFiles(baseUrl);
       const item = map[name];
       if (!item) return res.status(404).send("Stack file not found: " + name);

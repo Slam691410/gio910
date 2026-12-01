@@ -1,5 +1,7 @@
 "use strict";
 
+const { applyZeroTrustCors, hasSessionOrElevatedAuth } = require("../lib/zero-trust");
+
 const SUPABASE_INVEST_URL = (
   process.env.KAI_SUPABASE_INVEST_URL ||
   "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-investment"
@@ -21,9 +23,21 @@ function buildUpstreamUrl(req) {
 }
 
 module.exports = async function handler(req, res) {
-  res.setHeader("X-GIO910-Proxy", "vercel-invest-v8.5.3");
+  applyZeroTrustCors(req, res, "GET, POST, PUT, PATCH, DELETE, OPTIONS");
+  res.setHeader("X-GIO910-Proxy", "vercel-invest-v8.5.3-zero-trust");
   res.setHeader("Cache-Control", "no-store, must-revalidate");
-  if (req.method === "OPTIONS") return res.status(200).send("ok");
+  if (req.method === "OPTIONS") return res.status(204).end();
+
+  const rawPath = String((req.query && req.query.path) || "").replace(/^\/+/, "").toLowerCase();
+  const isPublicInvestPath =
+    rawPath === "health" || rawPath.startsWith("public/") || rawPath === "public";
+  if (!isPublicInvestPath && !hasSessionOrElevatedAuth(req)) {
+    return res.status(401).json({
+      ok: false,
+      error: "Akses ditolak: Investment OS Holding memerlukan sesi SSO terverifikasi.",
+      invest_workspace_auth: "required",
+    });
+  }
 
   try {
     const headers = {
