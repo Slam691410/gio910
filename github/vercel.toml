@@ -127,6 +127,10 @@ source = "/api/susu/:path*"
 destination = "/api/hub?scope=susu&path=:path*"
 
 [[rewrites]]
+source = "/api/autopilot/:path*"
+destination = "/api/hub?scope=autopilot&path=:path*"
+
+[[rewrites]]
 source = "/api/career/:path*"
 destination = "/api/hub?scope=career&path=:path*"
 
