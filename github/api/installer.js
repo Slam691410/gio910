@@ -3,7 +3,7 @@ module.exports = async function handler(req, res) {
   const os = String(q.os || "web").toLowerCase().trim();
   const fmt = String(q.format || "").toLowerCase().trim();
   const proto = String(req.headers["x-forwarded-proto"] || "https").split(",")[0].trim();
-  const host = String(req.headers["x-forwarded-host"] || req.headers.host || "gio910-jv38.vercel.app").split(",")[0].trim();
+  const host = String(req.headers["x-forwarded-host"] || req.headers.host || "gio910.biz.id").split(",")[0].trim();
   const baseUrl = `${proto}://${host}`;
   const appUrl = `${baseUrl}/index.html`;
 

@@ -10,12 +10,12 @@
 ## 1. Pembenahan yang Sudah Dieksekusi & Terverifikasi Live
 
 ### A. Supabase Production (`dttclgkjfiwcovvqrckw`)
-1. **Migrasi `v852_total_audit_remediation` (Migrasi #54, `128/128` tabel RLS, `0` advisor defect):**
+1. **Migrasi `v852_total_audit_remediation` & `v852b_deep_rls_force_and_registry_sync` (55 Migrasi, `128/128` tabel RLS + `128/128` `FORCE ROW LEVEL SECURITY`, `0` advisor defect):**
    - Membuat tabel `public.trading_sim_runs` + index + RLS (`service_role` + `authenticated` admin/auditor read, `0` anon write), memperbaiki crash HTTP 500 pada `gio910-hub POST /career/trading-sim/submit`.
    - Menyelaraskan 5 alias konfigurasi `public.configurations` yang dibaca `gio910-hub` (`/params` & `/governance`): `CORPORATE_GOVERNANCE_STRUCTURE`, `FUNDING_CHANNEL_POLICY`, `RECRUITMENT_POLICY`, `AFFILIATE_POLICY`, `TRADING_SIM_POLICY`.
-   - Menyelaraskan nilai stale pada `configurations`: `custom_domain_dns_target` (`misconfigured: false`), `vercel_fleet`, `SDM_MODEL` (`259` akun), `rcos_version` (`rcos-v8.5.2-total-remediation`), dan `VER` (`2026.12.01-v852-total-remediation`).
+   - Mengaktifkan `FORCE ROW LEVEL SECURITY` pada seluruh 128 tabel publik, memperketat policy `public.configurations` dari `public` ke `authenticated`, dan mengkarantina 2 proposal DAO placeholder sebagai `sandbox_only`.
+   - Menyelaraskan nilai stale pada `configurations` (`UNIFIED_GATEWAY_REGISTRY`, `custom_domain_dns_target`, `vercel_fleet`, `SDM_MODEL=259`, `rcos_version`, `VER`) & tabel `public.gio_connectors`.
    - Menandai checklist Go-Live `GL-21` (`gio910.biz.id` DNS) menjadi **`completed`**.
-   - Memperbarui tabel `public.gio_connectors` (`supabase`, `vercel`, `github`, `wordpress`).
 2. **Edge Function `gio910-auth` v4 (`ACTIVE`):**
    - Memperbaiki typo CORS `https://slamet691410.github.io` -> `https://slam691410.github.io`.
    - Memperketat fallback `Access-Control-Allow-Origin` ke `https://gio910.biz.id` (bukan wildcard `*`) + header `X-Content-Type-Options: nosniff` & `X-Frame-Options: DENY`.
@@ -35,9 +35,11 @@
 4. **Aktivasi CI GitHub Actions di Root:** Menyiapkan workflow CI siap pakai di `ci/verify-builds.yml` (untuk diaktifkan ke `.github/workflows/verify-builds.yml` lewat GitHub Web UI / PAT ber-scope `workflow`, karena GitHub App memblokir push langsung ke `.github/workflows/`) agar berjalan otomatis pada `push`/`pull_request` (menjalankan secret-leak guard, `verify-v47.test.cjs`, `kyc-toolbar.test.cjs`, dan `build-opsi.sh all`).
 5. **Sinkronisasi Cloud -> Git:** Menambahkan `supabase/migrations/20261201_v852_total_audit_remediation.sql` dan `supabase/functions/gio910-auth/index.ts`.
 
-### D. Linear & Notion Hygiene
-- **Linear (`Holding — Sistem & Pembukuan`):** Menghapus 4 milestone duplikat (M1–M4 ganda; memindahkan `GIO-15` ke M1 kanonis sehingga tersisa tepat 4 milestone bersih), memperbarui `GIO-18` (DNS terverifikasi live + item rotasi API key), dan menerbitkan Project Update v8.5.2.
-- **Notion (`GIO 910 Hub`):** Mengarsipkan 2 baris duplikat di Service Registry (`Vercel Live Webhook Bus` & `PT Gerai POS & Storefront`), memperbarui baris `Supabase`, `Vercel`, `GitHub` (Full Access), `WordPress` (`404 invalid_site`), `Webhook Bus` (`103/104 OK`), serta menambahkan callout ringkasan v8.5.2 di halaman root.
+### D. Linear, Notion, Google Workspace & Figma Hygiene
+- **Linear (`Holding — Sistem & Pembukuan`):** Menghapus 4 milestone duplikat (M1–M4 ganda; tersisa tepat 4 milestone bersih), memperbarui `GIO-13` & `GIO-18`, dan menerbitkan Project Update v8.5.2.
+- **Notion (`GIO 910 Hub`):** Mengarsipkan 2 baris duplikat di Service Registry, memperbarui baris `Supabase`, `Vercel`, `GitHub` (Full Access), `WordPress` (`404 invalid_site`), `Webhook Bus`, serta menambahkan callout v8.5.2 di halaman root.
+- **Google Drive Security Lockdown:** Mencabut izin publik `anyoneWithLink` pada `GIO910 - Data Kantor AI` dan Apps Script `Gio Investasi` (kini `private` owner-only).
+- **Google Sheets / Docs / Slides / Gmail / Figma:** Memperbarui `Konektor_Web!A2:G17` (112 sel), menambahkan Adendum v8.5.2 pada 2 dokumen master Google Docs, memperbarui cover + menambah slide eksekutif v8.5.2 pada deck Google Slides, memperbarui Draft Gmail eksekutif (`r3377542680264730996`), dan memasang komentar handoff audit di Figma (`2029419801`).
 
 ---
 

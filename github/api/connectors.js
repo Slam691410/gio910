@@ -122,7 +122,7 @@ module.exports = async function handler(req, res) {
     const q = req.query || {};
     const sub = String(q.sub || "").trim().toLowerCase();
     const proto = String(req.headers["x-forwarded-proto"] || "https").split(",")[0].trim();
-    const host = String(req.headers["x-forwarded-host"] || req.headers.host || "gio910-jv38.vercel.app").split(",")[0].trim();
+    const host = String(req.headers["x-forwarded-host"] || req.headers.host || "gio910.biz.id").split(",")[0].trim();
     const baseUrl = `${proto}://${host}`;
 
     if (sub === "asset") {
