@@ -139,6 +139,10 @@ source = "/api/enterprise/:path*"
 destination = "/api/hub?scope=enterprise&path=:path*"
 
 [[rewrites]]
+source = "/api/corp/:path*"
+destination = "/api/hub?scope=corp&path=:path*"
+
+[[rewrites]]
 source = "/api/career/:path*"
 destination = "/api/hub?scope=career&path=:path*"
 
