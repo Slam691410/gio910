@@ -490,7 +490,7 @@
           <div>
             <span class="badge-free" style="margin-bottom:6px">GIO910.BLOG · Live Supabase + WordPress Sync</span>
             <h2 style="margin:4px 0 4px;font-size:20px;color:#f8fafc">Arsip Blog &amp; Publikasi Resmi Holding</h2>
-            <p style="margin:0;font-size:13px;color:#9fb0d0">Artikel terbaru tersimpan di Supabase Postgres dan tersinkron langsung ke WordPress <code>gio910blog.wordpress.com</code>.</p>
+            <p style="margin:0;font-size:13px;color:#9fb0d0">Artikel terbaru tersimpan di Supabase Postgres dan tersinkron langsung ke WordPress <code>gio910gerai.wordpress.com</code>.</p>
           </div>
           <div id="blog-admin-actions" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"></div>
         </div>
@@ -509,7 +509,7 @@
           <textarea id="blog-pub-content" rows="5" placeholder="Tulis konten lengkap artikel di sini (minimal 10 karakter)…" class="domain-inp" style="width:100%;margin-bottom:10px;font-family:inherit;resize:vertical"></textarea>
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
             <label style="font-size:12.5px;color:#cfe0ff;display:flex;align-items:center;gap:7px;cursor:pointer">
-              <input type="checkbox" id="blog-pub-wp" checked /> Sinkronkan otomatis ke WordPress (<code>gio910blog.wordpress.com</code>)
+              <input type="checkbox" id="blog-pub-wp" checked /> Sinkronkan otomatis ke WordPress (<code>gio910gerai.wordpress.com</code>)
             </label>
             <button type="button" id="blog-pub-submit" class="btn-copy" style="flex:0 0 auto;background:#38bdf8;border-color:#38bdf8;color:#06222f">🚀 Publikasikan Artikel Sekarang</button>
           </div>

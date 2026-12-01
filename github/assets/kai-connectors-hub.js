@@ -10,7 +10,7 @@
    - Gmail (Outbox queue + 1-click Gmail Compose URL)
    - Google Drive (register archive + Postgres snapshot backup)
    - Figma (Design Tokens + Work Sans global propagation)
-   - WordPress CMS (gio910blog.wordpress.com — publish/draft & sinkron artikel)
+   - WordPress CMS (gio910gerai.wordpress.com — publish/draft & sinkron artikel)
    - Supabase (53-table & SHA-256 chain live health)
    - Vercel (Live routes & proxy diagnostics)
    Plus mode standby terstruktur untuk 1 konektor OFF di Arena (Dropbox).
@@ -160,12 +160,12 @@
         ],
       },
       dokumen: {
-        title: "Google Docs · Notion · WordPress (gio910blog Live)",
-        desc: "Setiap dokumen baru otomatis tercatat ke Google Docs Hub, Notion, atau WordPress CMS (gio910blog.wordpress.com).",
+        title: "Google Docs · Notion · WordPress (gio910gerai Live)",
+        desc: "Setiap dokumen baru otomatis tercatat ke Google Docs Hub, Notion, atau WordPress CMS (gio910gerai.wordpress.com).",
         buttons: [
           { label: "Buat Memo Google Docs", cls: "prim", promptTitle: "Judul Memo Google Docs:", slug: "google_docs", action: "create_memo" },
           { label: "Simpan Entri Katalog Notion", cls: "", promptTitle: "Judul Entri Notion:", slug: "notion", action: "add_entry" },
-          { label: "Kirim Artikel/Draft WordPress", cls: "", promptTitle: "Judul Artikel WordPress (gio910blog):", slug: "wordpress", action: "publish_draft" },
+          { label: "Kirim Artikel/Draft WordPress", cls: "", promptTitle: "Judul Artikel WordPress (gio910gerai):", slug: "wordpress", action: "publish_draft" },
         ],
       },
       alur: {
@@ -417,10 +417,10 @@
           }).join("")}
         </div>
         <div class="gch-box" style="margin-top:14px;border-color:rgba(56,189,248,.38)">
-          <strong style="color:#7dd3fc">WordPress CMS (${wpIsOn ? "ON · gio910blog.wordpress.com" : "Standby OFF"}) &amp; Standby OFF (${esc(offNames)})</strong>
-          <p style="color:#9fb0d0;font-size:12px;margin:4px 0 8px">WordPress CMS aktif terhubung ke <code>gio910blog.wordpress.com</code> untuk menyimpan &amp; menyinkronkan artikel/draf ke Postgres, sedangkan <b>${esc(offNames)}</b> dijeda di Arena (antrean arsip tetap siap di Postgres).</p>
+          <strong style="color:#7dd3fc">WordPress CMS (${wpIsOn ? "ON · gio910gerai.wordpress.com" : "Standby OFF"}) &amp; Standby OFF (${esc(offNames)})</strong>
+          <p style="color:#9fb0d0;font-size:12px;margin:4px 0 8px">WordPress CMS aktif terhubung ke <code>gio910gerai.wordpress.com</code> untuk menyimpan &amp; menyinkronkan artikel/draf ke Postgres, sedangkan <b>${esc(offNames)}</b> dijeda di Arena (antrean arsip tetap siap di Postgres).</p>
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-            <input id="gch-wp-title" class="gch-inp" placeholder="Judul artikel / draf WordPress (gio910blog)…" style="flex:1 1 220px" />
+            <input id="gch-wp-title" class="gch-inp" placeholder="Judul artikel / draf WordPress (gio910gerai)…" style="flex:1 1 220px" />
             <input id="gch-wp-content" class="gch-inp" placeholder="Ringkasan isi artikel…" style="flex:1 1 220px" />
             <button type="button" class="gch-btn ${wpIsOn ? "prim" : ""}" id="gch-wp-draft">${wpIsOn ? "Kirim Draft WordPress Live" : "Simpan Draft WordPress (OFF)"}</button>
             <button type="button" class="gch-btn" id="gch-dbx-standby">Uji Antrean Dropbox (OFF)</button>

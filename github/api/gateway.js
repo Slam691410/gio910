@@ -12,7 +12,7 @@ module.exports = async function handler(req, res) {
   applyZeroTrustCors(req, res, "GET, OPTIONS");
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.setHeader("Cache-Control", "no-store, must-revalidate");
-  res.setHeader("X-GIO910-Gateway", "v8.5.3-zero-trust-hardened");
+  res.setHeader("X-GIO910-Gateway", "v8.8.0-zero-trust-hardened");
   if (req.method === "OPTIONS") return res.status(204).end();
 
   const proto = String((req.headers && req.headers["x-forwarded-proto"]) || "https").split(",")[0].trim();
@@ -21,15 +21,16 @@ module.exports = async function handler(req, res) {
 
   return res.status(200).json({
     ok: true,
-    engine: "rcos-v8.5.3-full-integrated",
-    version: process.env.KAI_APP_VERSION || "2026.12.01-v853-full-integrated",
+    engine: "rcos-v8.8.0-full-integrated",
+    version: process.env.KAI_APP_VERSION || "2026.12.01-v880-full-integrated",
     project_role: process.env.KAI_PROJECT_ROLE || "holding-primary",
     origin,
     security_posture: {
       zero_trust_rpc_lockdown: true,
-      rls_tables: "128/128",
-      force_rls_tables: "128/128",
-      migrations_applied: 56,
+      rls_tables: "171/171",
+      force_rls_tables: "171/171",
+      migrations_applied: 82,
+      edge_functions_active: 16,
       coa_accounts: 51,
       security_headers: "7/7",
       invest_workspace_auth: "required",
@@ -47,6 +48,14 @@ module.exports = async function handler(req, res) {
       params: "/api/params",
       store: "/api/store",
       career: "/api/career",
+      gerai_trust: "/api/gerai-trust",
+      susu: "/api/susu",
+      autopilot: "/api/autopilot",
+      governance: "/api/governance",
+      enterprise: "/api/enterprise",
+      corp: "/api/corp",
+      decision: "/api/decision",
+      brand: "/api/brand",
       connectors: "/api/connectors",
       wordpress_live: "/api/connectors?sub=wordpress-live",
       health: "/api/health",
@@ -56,11 +65,11 @@ module.exports = async function handler(req, res) {
       registry: "/api/gateway",
     },
     wordpress_ecosystem: {
+      primary_site: "https://gio910gerai.wordpress.com",
       primary_gerai_site: "https://gio910gerai.wordpress.com",
-      secondary_blog_site: "https://gio910blog.wordpress.com",
-      reserved_domain: "https://gio910.wordpress.com",
+      site_title: "Slamet Sugiono Studio",
       rest_v2_gerai: "https://public-api.wordpress.com/wp/v2/sites/gio910gerai.wordpress.com/posts",
-      rest_v2_blog: "https://public-api.wordpress.com/wp/v2/sites/gio910blog.wordpress.com/posts",
+      oauth_status: "synced-live-oauth-write-ready",
     },
     pages: {
       portal: "/portal.html",
@@ -132,7 +141,7 @@ module.exports = async function handler(req, res) {
       RCOS_CRON_SECRET: Boolean(process.env.RCOS_CRON_SECRET),
       GITHUB_TOKEN: Boolean(process.env.GITHUB_TOKEN),
     },
-    serverless_functions: "12/12 (Vercel Hobby Max — RCOS v8.5.3 Unified Hub)",
+    serverless_functions: "12/12 (Vercel Hobby Max — RCOS v8.8.0 Unified Hub · 16 Supabase Edge Functions)",
     fleet_domains: [
       "https://gio910.biz.id",
       "https://gio910gerai.vercel.app",

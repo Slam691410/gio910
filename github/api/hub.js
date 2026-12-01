@@ -46,6 +46,16 @@ const SUPABASE_CORP_URL = (
   process.env.KAI_SUPABASE_CORP_URL ||
   "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-corp-functions"
 ).replace(/\/+$/, "");
+
+const SUPABASE_DECISION_URL = (
+  process.env.KAI_SUPABASE_DECISION_URL ||
+  "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-decision-engine"
+).replace(/\/+$/, "");
+
+const SUPABASE_BRAND_URL = (
+  process.env.KAI_SUPABASE_BRAND_URL ||
+  "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-brand-engine"
+).replace(/\/+$/, "");
 const SUPABASE_ANON =
   process.env.KAI_SUPABASE_ANON_KEY ||
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR0dGNsZ2tqZml3Y292dnFyY2t3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2NTkzNzQsImV4cCI6MjExMTIzNTM3NH0.ozBfRkrgcVUBMfWTmOGhQprvoFLYcIzHr30-AGnlijE";
@@ -83,6 +93,12 @@ function buildUpstreamUrl(req) {
   }
   if (scope === "corp") {
     return `${SUPABASE_CORP_URL}${rawPath ? "/" + rawPath : ""}${qs}`;
+  }
+  if (scope === "decision") {
+    return `${SUPABASE_DECISION_URL}${rawPath ? "/" + rawPath : ""}${qs}`;
+  }
+  if (scope === "brand") {
+    return `${SUPABASE_BRAND_URL}${rawPath ? "/" + rawPath : ""}${qs}`;
   }
   const prefix = ["store", "params"].includes(scope) ? `/${scope}` : "";
   const suffix = rawPath ? `/${rawPath}` : "";
