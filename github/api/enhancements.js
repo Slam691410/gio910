@@ -15,7 +15,7 @@ module.exports = async function handler(req, res) {
 
     js = js.replace(
       '    b.className = "kai-mode-badge" + (IS_GAS ? " is-gas" : "");\n    b.innerHTML = IS_GAS\n      ? \'<span class="kai-mode-dot"></span> MODE APPS SCRIPT · data di server + Drive\'\n      : \'<span class="kai-mode-dot"></span> MODE DEMO LOKAL · data di browser ini\';',
-      '    b.className = "kai-mode-badge is-gas";\n    b.style.cursor = "pointer";\n    b.title = "Klik untuk membuka Diagnostik Supabase Live & Realtime 36 Tabel";\n    b.innerHTML = \'<span class="kai-mode-dot"></span> LIVE POSTGRES REALTIME · Supabase gio910-api v4.5\';\n    b.addEventListener("click", () => { if (window.__KAI_OPEN_DIAG_MODAL__) window.__KAI_OPEN_DIAG_MODAL__(); });'
+      '    b.className = "kai-mode-badge is-gas";\n    b.style.cursor = "pointer";\n    b.title = "Klik untuk membuka Diagnostik Supabase Live & 128 Tabel FORCE RLS + Realtime";\n    b.innerHTML = \'<span class="kai-mode-dot"></span> LIVE POSTGRES REALTIME · Supabase RCOS v8.5.3\';\n    b.addEventListener("click", () => { if (window.__KAI_OPEN_DIAG_MODAL__) window.__KAI_OPEN_DIAG_MODAL__(); });'
     );
 
     js = js.replace(
@@ -71,7 +71,7 @@ module.exports = async function handler(req, res) {
     wrap.innerHTML =
       '<div class="kai-modal-card"><div class="kai-modal-head"><h2>Arsitektur Aktif: Supabase + Vercel + 13 Konektor</h2><button type="button" class="kai-modal-close" aria-label="Tutup">✕</button></div>' +
       '<div class="kai-modal-body"><p class="kai-reg-note">Portal ini berjalan penuh di atas <b>Supabase Postgres + Edge Function (<code>gio910-api</code>)</b>, <b>Vercel Serverless (<code>/api/*</code>)</b>, dan <b>13 Konektor Ekosistem</b> (12 Aktif termasuk WordPress · 1 Dijeda: Dropbox) — tanpa Google Apps Script maupun Cloudflare.</p>' +
-      '<ol class="kai-steps"><li><b>Backend Database &amp; Edge:</b> Supabase <code>dttclgkjfiwcovvqrckw</code> (36 Tabel Realtime + <code>gio910-api</code>).</li><li><b>Hosting, CDN &amp; Serverless:</b> Vercel <code>/api/connectors</code>, <code>/api/copy-hub</code> &amp; custom domain via <code>vercel.toml</code>.</li><li><b>Konektor Live:</b> Google Drive, Sheets, Docs, Slides, Calendar, Gmail, Figma, Notion, Linear, WordPress, Supabase &amp; Vercel.</li><li><b>Copy Hub &amp; ZIP:</b> Kelola parameter 5 Mode, SQL, Edge Function &amp; Vercel bundle di halaman Copy Hub.</li></ol>' +
+      '<ol class="kai-steps"><li><b>Backend Database &amp; Edge:</b> Supabase <code>dttclgkjfiwcovvqrckw</code> (128 Tabel FORCE RLS + Realtime + <code>gio910-api</code>).</li><li><b>Hosting, CDN &amp; Serverless:</b> Vercel <code>/api/connectors</code>, <code>/api/copy-hub</code> &amp; custom domain via <code>vercel.toml</code>.</li><li><b>Konektor Live:</b> Google Drive, Sheets, Docs, Slides, Calendar, Gmail, Figma, Notion, Linear, WordPress, Supabase &amp; Vercel.</li><li><b>Copy Hub &amp; ZIP:</b> Kelola parameter 5 Mode, SQL, Edge Function &amp; Vercel bundle di halaman Copy Hub.</li></ol>' +
       '<div class="kai-codegs-actions">' +
       '<button type="button" class="kai-backup-btn" data-cg="schema"><b>⬇ schema.sql</b><span>Supabase SQL</span></button>' +
       '<button type="button" class="kai-backup-btn" data-cg="edge"><b>⬇ gio910-api.ts</b><span>Edge Function</span></button>' +
@@ -106,7 +106,7 @@ module.exports = async function handler(req, res) {
     }
 
     js = js.replace(
-      'LIVE POSTGRES REALTIME · Supabase gio910-api v4.5',
+      'LIVE POSTGRES REALTIME · Supabase RCOS v8.5.3',
       'LIVE POSTGRES REALTIME · Supabase gio910-api v4.7'
     );
 

@@ -1624,7 +1624,7 @@
       <div id="panduan-5-mode" class="guide-card" style="padding:12px 14px">
         <div style="font-weight:800;color:#7dd3fc;margin-bottom:6px">Ringkasan 5 Opsi Berjalan Bersamaan · 100% Supabase + Vercel + 13 Konektor</div>
         <div style="display:grid;gap:6px;font-size:12.5px;color:#cfe0ff">
-          <div>• <b>Fondasi Backend Tunggal (Supabase + 13 Konektor):</b> Seluruh 5 mode memakai 1 backend <b>Supabase (<code>dttclgkjfiwcovvqrckw</code> · Postgres 36 Tabel Realtime + Edge Function <code>gio910-api</code>)</b> dan <b>13 Konektor</b> (12 Aktif: Google Drive, Sheets, Docs, Slides, Calendar, Gmail, Figma, Notion, Linear, Supabase, Vercel, WordPress; 1 Dijeda: Dropbox) — tanpa GAS maupun Cloudflare.</div>
+          <div>• <b>Fondasi Backend Tunggal (Supabase + 13 Konektor):</b> Seluruh 5 mode memakai 1 backend <b>Supabase (<code>dttclgkjfiwcovvqrckw</code> · Postgres 128 Tabel FORCE RLS + Realtime + Edge Function <code>gio910-api</code>)</b> dan <b>13 Konektor</b> (12 Aktif: Google Drive, Sheets, Docs, Slides, Calendar, Gmail, Figma, Notion, Linear, Supabase, Vercel, WordPress; 1 Dijeda: Dropbox) — tanpa GAS maupun Cloudflare.</div>
           <div>• <b>Opsi 1 (Wrapper ENS · <code>gio910gerai.eth</code> / <code>.eth.limo</code>):</b> <code>wrappers/opsi1/index.html</code> di 4EVERLAND IPFS memanggil Portal Vercel + Supabase (sekaligus identitas Space Snapshot).</div>
           <div>• <b>Opsi 2 (Custom Domain · <code>gio910gerai.biz.id</code>):</b> Domain Citrahost (<code>A 76.76.21.21</code> / <code>CNAME cname.vercel-dns.com</code>) langsung ke <b>Vercel Domains &amp; Redirects</b> (tanpa Cloudflare!).</div>
           <div>• <b>Opsi 3 (Utama · <code>gio910gerai.io</code> / <code>gio910-jv38.vercel.app</code>):</b> <b>1 Repo GitHub</b> → <b>Vercel</b> (Edge CDN, Custom Domains, Serverless <code>/api/connectors</code>, <code>/api/copy-hub</code>, <code>/api/app-js</code>, <code>/api/enhancements</code>) + Email @gio910gerai.io.</div>
@@ -1763,7 +1763,7 @@
                 <td>Registrar (.io) + GitHub + Vercel (Edge + /api/*) + Supabase (gio910-api) + 13 Konektor</td>
                 <td><b>~$40–$45/thn</b> (~Rp650–720rb domain .io)<br/>GitHub, Vercel Hobby &amp; Supabase Free: <span class="badge-free">Rp0</span></td>
                 <td><b>~$40–$45 / thn</b><br/>Vercel &amp; Supabase Free: <span class="badge-free">Rp0</span></td>
-                <td>Full 4 Lantai, 160 Aset, 18 AI, Realtime WS 36 Tabel, &amp; 12/13 Konektor Aktif.</td>
+                <td>Full 4 Lantai, 160 Aset, 18 AI, 128 Tabel FORCE RLS + Realtime WS, &amp; 12/13 Konektor Aktif.</td>
               </tr>
               <tr>
                 <td><b>Opsi 4 (Hybrid DAO)</b><br/><code>gio910gerai.dao</code></td>
@@ -3630,7 +3630,7 @@
           };
 
           const LINKS = [
-            { modes: ["infra", "opsi1", "opsi2", "opsi3", "opsi4", "opsi5"], badge: "Alat Wajib · Backend Utama", bcls: "m3", title: "Supabase Dashboard (Postgres 36 Tabel & gio910-api)", desc: "Backend database realtime, Auth OTP/PIN, RLS, aset gio_web_assets, & Edge Function gio910-api (dttclgkjfiwcovvqrckw).", url: "https://supabase.com/dashboard/project/dttclgkjfiwcovvqrckw" },
+            { modes: ["infra", "opsi1", "opsi2", "opsi3", "opsi4", "opsi5"], badge: "Alat Wajib · Backend Utama", bcls: "m3", title: "Supabase Dashboard (Postgres 128 Tabel FORCE RLS & gio910-api)", desc: "Backend database realtime, Auth OTP/PIN, RLS, aset gio_web_assets, & Edge Function gio910-api (dttclgkjfiwcovvqrckw).", url: "https://supabase.com/dashboard/project/dttclgkjfiwcovvqrckw" },
             { modes: ["infra", "opsi1", "opsi2", "opsi3", "opsi4", "opsi5"], badge: "Alat Wajib · Endpoint Live", bcls: "m3", title: "Supabase Edge Function gio910-api", desc: "Endpoint produksi live (/api/health, /api/copyhub/params, /api/dao/proposals, 13 konektor).", url: getSupaApi(), isSupa: true },
             { modes: ["infra", "opsi2", "opsi3", "opsi5"], badge: "Alat Wajib · Hosting & Serverless", bcls: "m3", title: "Vercel Dashboard (Hosting, Edge CDN, Domains & /api/*)", desc: "Deploy otomatis dari 1 repo GitHub, custom domain .io/.biz.id/.blog (tanpa Cloudflare), SSL & proxy /api/connectors.", url: "https://vercel.com/dashboard" },
             { modes: ["infra", "opsi3", "opsi5"], badge: "Alat Wajib · Portal Live Vercel", bcls: "m3", title: "Portal Produksi Vercel + Hub 13 Konektor", desc: "Alamat aplikasi live pada Vercel (menggantikan /exec Apps Script & Cloudflare Pages).", url: getVercelUrl(), isVercel: true },
@@ -3646,7 +3646,7 @@
             { modes: ["opsi1"], badge: "Opsi 1 · ENS Native", bcls: "", title: "Domain ENS gio910gerai.eth", desc: "Wrapper Web3 menuju Portal Vercel + Supabase via Content Hash IPFS.", url: "https://gio910gerai.eth.limo/" },
             { modes: ["opsi1"], badge: "Opsi 1 · Gateway Cadangan", bcls: "", title: "Gateway ENS gio910gerai.eth.link", desc: "Akses publik ENS di seluruh browser reguler.", url: "https://gio910gerai.eth.link/" },
             { modes: ["opsi2"], badge: "Opsi 2 · Citrahost → Vercel", bcls: "", title: "Domain gio910gerai.biz.id", desc: "DNS Citrahost terhubung langsung ke Vercel Domains & Edge Network (tanpa Cloudflare).", url: "https://gio910gerai.biz.id/" },
-            { modes: ["opsi3"], badge: "Opsi 3 · Portal Utama", bcls: "m3", title: "Portal Utama Holding (Vercel / gio910gerai.io)", desc: "Portal 4 Lantai (42 Ruang · 277 Meja), Realtime 36 Tabel & 13 Konektor.", url: "/index.html" },
+            { modes: ["opsi3"], badge: "Opsi 3 · Portal Utama", bcls: "m3", title: "Portal Utama Holding (Vercel / gio910gerai.io)", desc: "Portal 4 Lantai (42 Ruang · 277 Meja), 128 Tabel FORCE RLS + Realtime & 13 Konektor.", url: "/index.html" },
             { modes: ["opsi3"], badge: "Opsi 3 · Halaman 10", bcls: "m3", title: "Halaman 10: Video YouTube & Unduh Semua OS", desc: "Video YouTube + installer 9 OS + paket developer Supabase & Vercel.", url: "/pages/unduh.html" },
             { modes: ["opsi3"], badge: "Opsi 3 · Sub-Halaman", bcls: "m3", title: "Portal · Pihak Ketiga & Biaya (vendor.html)", desc: "Audit biaya aktif Vercel, Supabase & 13 Konektor beserta arsip historis.", url: "/pages/vendor.html" },
             { modes: ["opsi3"], badge: "Opsi 3 · Ekosistem", bcls: "m3", title: "Pusat Ekosistem & Hub Konektor (ekosistem.html)", desc: "Diagnostik Supabase gio910-api & kontrol 12/13 Konektor Terpadu.", url: "/ekosistem.html" },

@@ -1,0 +1,68 @@
+"use strict";
+
+const SUPABASE_HUB_URL = (
+  process.env.KAI_SUPABASE_HUB_URL ||
+  "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-hub"
+).replace(/\/+$/, "");
+
+const SUPABASE_COMMERCE_URL = (
+  process.env.KAI_SUPABASE_COMMERCE_URL ||
+  "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-commerce-ops"
+).replace(/\/+$/, "");
+
+const SUPABASE_ANON =
+  process.env.KAI_SUPABASE_ANON_KEY ||
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR0dGNsZ2tqZml3Y292dnFyY2t3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2NTkzNzQsImV4cCI6MjExMTIzNTM3NH0.ozBfRkrgcVUBMfWTmOGhQprvoFLYcIzHr30-AGnlijE";
+
+function buildUpstreamUrl(req) {
+  const q = req.query || {};
+  const scope = String(q.scope || "hub").trim().toLowerCase();
+  const rawPath = String(q.path || "").replace(/^\/+/, "");
+  const params = new URLSearchParams();
+  for (const [k, v] of Object.entries(q)) {
+    if (k !== "path" && k !== "scope" && v !== undefined && v !== null) params.set(k, String(v));
+  }
+  const qs = params.toString() ? "?" + params.toString() : "";
+
+  if (scope === "commerce") {
+    return `${SUPABASE_COMMERCE_URL}${rawPath ? "/" + rawPath : ""}${qs}`;
+  }
+  const prefix = ["store", "career", "params"].includes(scope) ? `/${scope}` : "";
+  const suffix = rawPath ? `/${rawPath}` : "";
+  return `${SUPABASE_HUB_URL}${prefix}${suffix}${qs}`;
+}
+
+module.exports = async function handler(req, res) {
+  res.setHeader("X-GIO910-Proxy", "vercel-hub-v8.5.3");
+  res.setHeader("Cache-Control", "no-store, must-revalidate");
+  if (req.method === "OPTIONS") return res.status(200).send("ok");
+
+  try {
+    const headers = {
+      apikey: SUPABASE_ANON,
+      Authorization: req.headers.authorization || "Bearer " + SUPABASE_ANON,
+      "Content-Type": req.headers["content-type"] || "application/json",
+    };
+    for (const h of ["x-session-token", "x-gio-session", "x-api-key", "x-master-key"]) {
+      if (req.headers[h]) headers[h] = String(req.headers[h]);
+    }
+
+    const upstream = await fetch(buildUpstreamUrl(req), {
+      method: req.method,
+      headers,
+      body:
+        req.method !== "GET" && req.method !== "HEAD" && req.body !== undefined
+          ? typeof req.body === "string"
+            ? req.body
+            : JSON.stringify(req.body)
+          : undefined,
+    });
+
+    const ct = upstream.headers.get("content-type") || "application/json; charset=utf-8";
+    const text = await upstream.text();
+    res.setHeader("Content-Type", ct);
+    return res.status(upstream.status).send(text);
+  } catch (err) {
+    return res.status(502).json({ ok: false, error: err && err.message ? err.message : String(err) });
+  }
+};

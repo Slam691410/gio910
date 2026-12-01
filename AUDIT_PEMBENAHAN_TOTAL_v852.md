@@ -55,3 +55,26 @@
    - `gio910-commerce-ops`: tutup bypass autentikasi admin pada `POST /notifications/dispatch` untuk `pudo_claimed_bast`.
 4. **[P1 — Real Data Go-Live (`38/100` -> `100`)]** Input NPWP/NIB/rekening giro nyata untuk 7 PT, migrasi 258 akun seed menjadi karyawan asli, dan ganti 13 SKU sampel menjadi SKU nyata PT Gerai (`GIO-18`, `GIO-19`).
 5. **[P2 — Konektor Eksternal]:** Hubungkan ulang OAuth WordPress di Arena menggunakan akun Administrator situs `salimslamet0.wordpress.com` (`Site ID 235172244`); nyalakan toggle **Dropbox** di Arena bila dibutuhkan; dan review pembagian akses file Google Drive sensitif (`GIO910 - Data Kantor AI`).
+
+---
+
+## 9. Adendum Putaran 3 — RCOS v8.5.3 Full Integration Sync (1 Desember 2026)
+
+Pada Putaran 3 dilakukan pembenahan integrasi menyeluruh (*full end-to-end unification*) yang menutup seluruh selisih antara **GitHub ↔ Vercel ↔ Supabase ↔ WordPress ↔ Google Workspace ↔ Notion ↔ Linear**:
+
+1. **Penutupan Split-Brain GitHub ↔ Vercel (`gio910-jv38` · 12/12 Lambdas Sinkron):**
+   - Menambahkan 6 Serverless Lambda yang sebelumnya hanya ada di deployment live Vercel: `github/api/auth.js`, `github/api/ops.js`, `github/api/invest.js`, `github/api/hub.js`, `github/api/gateway.js`, `github/api/cron-daily.js`, serta `github/package.json` dan `github/vercel.toml` v8.5.3 (12/12 lambdas, 7/7 security headers, cron harian `0 1 * * *`, & rewrites penuh `gio_web_assets`).
+   - Menambahkan endpoint diagnostik live `/api/connectors?sub=wordpress-live` di `github/api/connectors.js` dan suite uji otomatis `github/tests/gateway-lambdas.test.cjs`.
+   - Memperbarui Vercel Shared Env `KAI_APP_VERSION` (`env_0xXB3lFY6aqw471q2yfIusaI`) menjadi `2026.12.01-v853-full-integrated` pada seluruh 3 proyek.
+2. **Supabase Production Migrasi #56 (`v853_full_system_integration_sync` — LIVE):**
+   - Memperbarui aset live `public.gio_web_assets` (`kai-config.js`, `sw.js` cache `gio910-rcos-v853-zero-trust-20261201`, `manifest.webmanifest`, `sitemap.xml` `2026-12-01`, serta pembersihan label usang `126/126 RLS` / `127 RLS` / `36 Tabel` / `salimslametin.vercel.app` pada 9 aset).
+   - Menyatukan seluruh `14/14` baris `public.gio_connectors` & seluruh `configurations` utama ke versi `2026.12.01-v853-full-integrated` dan domain kanonis `https://gio910.biz.id`.
+   - Menyimpan cerminan migrasi di `supabase/migrations/20261201_v853_full_system_integration_sync.sql`.
+3. **Verifikasi Total 4 Domain WordPress:**
+   - `gio910gerai.wordpress.com` (*SALIM-SLAMET.IN*): **REST API v2 LIVE** — 2 artikel DAO/Gerai terbit (`#19`, `#15`, `2026-12-01`) dan ditarik langsung oleh `https://gio910.biz.id/gerai.html`. Tampilan publik masih mode *Coming Soon*.
+   - `gio910blog.wordpress.com` (*gio910blog*): **REST API v2 LIVE** — 1 pos (`#3`). Tampilan publik masih mode *Coming Soon*.
+   - `gio910.wordpress.com`: **Reserved / tidak tersedia** di WordPress.com (dialihkan ke `wordpress.com/typo/?subdomain=gio910`).
+   - Konektor OAuth WordPress di Arena mengembalikan `404 invalid_site` — Pemilik perlu klik **Launch Site** di WordPress.com dan menghubungkan ulang OAuth WordPress Arena ke `gio910gerai.wordpress.com`.
+4. **Sinkronisasi Lintas-Platform:**
+   - **Google Calendar:** Kedua agenda eksekutif (2 Des & 3 Des 2026) diperbarui ke checklist RCOS v8.5.3 + tautan kanonis `https://gio910.biz.id`.
+   - **Notion Service Registry, Google Sheets `Konektor_Web`, Linear Project Update (`1d04e522`), & Gmail Draft (`r3377542680264730996`):** Seluruhnya diperbarui seragam ke RCOS v8.5.3.

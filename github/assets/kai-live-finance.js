@@ -107,7 +107,7 @@
       <div class="kfin-head">
         <div>
           <strong style="font-size:15px;color:#7dd3fc">Pusat Akuntansi Live, Pajak, Payroll &amp; Audit (GIO-5..11)</strong>
-          <div id="kfin-sub" style="font-size:12px;color:#9fb0d0">Terhubung langsung ke Supabase Postgres (gio910-api v4.0.0-realtime · 36 Tabel CDC) + Google Sheets, Slides, Docs, Gmail &amp; Drive</div>
+          <div id="kfin-sub" style="font-size:12px;color:#9fb0d0">Terhubung langsung ke Supabase Postgres (RCOS v8.5.3 Realtime · 128 Tabel FORCE RLS + CDC) + Google Sheets, Slides, Docs, Gmail &amp; Drive</div>
         </div>
         <div style="display:flex;gap:8px;align-items:center">
           <button type="button" class="kfin-btn" id="kfin-refresh">Segarkan</button>
