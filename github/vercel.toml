@@ -147,6 +147,10 @@ source = "/api/decision/:path*"
 destination = "/api/hub?scope=decision&path=:path*"
 
 [[rewrites]]
+source = "/api/brand/:path*"
+destination = "/api/hub?scope=brand&path=:path*"
+
+[[rewrites]]
 source = "/api/career/:path*"
 destination = "/api/hub?scope=career&path=:path*"
 
