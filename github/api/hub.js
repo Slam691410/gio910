@@ -17,6 +17,11 @@ const SUPABASE_CAREER_URL = (
   "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-career"
 ).replace(/\/+$/, "");
 
+const SUPABASE_GERAI_TRUST_URL = (
+  process.env.KAI_SUPABASE_GERAI_TRUST_URL ||
+  "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-gerai-trust"
+).replace(/\/+$/, "");
+
 const SUPABASE_ANON =
   process.env.KAI_SUPABASE_ANON_KEY ||
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR0dGNsZ2tqZml3Y292dnFyY2t3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2NTkzNzQsImV4cCI6MjExMTIzNTM3NH0.ozBfRkrgcVUBMfWTmOGhQprvoFLYcIzHr30-AGnlijE";
@@ -36,6 +41,9 @@ function buildUpstreamUrl(req) {
   }
   if (scope === "career") {
     return `${SUPABASE_CAREER_URL}${rawPath ? "/" + rawPath : ""}${qs}`;
+  }
+  if (scope === "gerai-trust") {
+    return `${SUPABASE_GERAI_TRUST_URL}${rawPath ? "/" + rawPath : ""}${qs}`;
   }
   const prefix = ["store", "params"].includes(scope) ? `/${scope}` : "";
   const suffix = rawPath ? `/${rawPath}` : "";

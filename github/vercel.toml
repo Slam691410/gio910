@@ -119,6 +119,10 @@ source = "/api/store/:path*"
 destination = "/api/hub?scope=store&path=:path*"
 
 [[rewrites]]
+source = "/api/gerai-trust/:path*"
+destination = "/api/hub?scope=gerai-trust&path=:path*"
+
+[[rewrites]]
 source = "/api/career/:path*"
 destination = "/api/hub?scope=career&path=:path*"
 
