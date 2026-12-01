@@ -1,0 +1,46 @@
+name: Verify GIO910 Builds, Tests & Secret Hygiene
+
+on:
+  push:
+    branches: ['main', 'arena/**']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run secret leak guard (block exposed Google/Firebase API keys)
+        run: |
+          if grep -rnE "AIza[0-9A-Za-z_-]{20,}" --exclude-dir=.git .; then
+            echo "ERROR: Exposed Google/Firebase API key detected!"
+            exit 1
+          fi
+          echo "OK: Zero exposed Google/Firebase API keys."
+
+      - name: Run unit & connector test suites
+        run: |
+          node --test github/tests/github-connector.test.cjs
+          node github/tests/kyc-toolbar.test.cjs
+
+      - name: Verify multi-target build script
+        working-directory: github
+        run: |
+          chmod +x scripts/build-opsi.sh
+          ./scripts/build-opsi.sh all
+          test -f dist-opsi1/index.html
+          test -f dist-opsi3/index.html
+          test -f dist-opsi3/vercel.toml
+          test -f dist-opsi4/index.html
+          test -f dist-opsi5/index.html
+          test -f dist-blog/index.html
+          rm -rf dist-opsi1 dist-opsi3 dist-opsi4 dist-opsi5 dist-blog
+          echo "OK: All 5 distribution targets verified."

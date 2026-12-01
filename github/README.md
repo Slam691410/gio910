@@ -6,7 +6,7 @@ Arsitektur produksi resmi berjalan **100% di atas Supabase + Vercel + 13 Konekto
 
 - **`index.html` + `pages/` + `assets/`** — **Portal Utama** (*Holding Investasi — Portal Terpadu Kantor AI & Sistem Kerja*, 4 Lantai · 42 Ruang · 277 Meja: 259 SDM + 18 Agent AI).
 - **`api/` + `vercel.toml`** — **Vercel Serverless & Edge Routing** (`/api/connectors`, `/api/copy-hub`, `/api/app-js`, `/api/enhancements`, `/api/installer`, plus rewrites & custom domain routing).
-- **Supabase (`dttclgkjfiwcovvqrckw` · Edge Function `gio910-api`)** — **Database Postgres (36 Tabel Realtime WS), Auth OTP/PIN, RLS, Storage, Audit Log SHA-256 & 13 Konektor Ekosistem** (`12 Aktif`: Google Drive, Sheets, Docs, Slides, Calendar, Gmail, Figma, Notion, Linear, Supabase, Vercel, WordPress; `1 Nonaktif/Dijeda`: Dropbox).
+- **Supabase (`dttclgkjfiwcovvqrckw` · Edge Function `gio910-api`)** — **Database Postgres (128 Tabel FORCE RLS + Realtime WS), Auth OTP/PIN, RLS, Storage, Audit Log SHA-256 & 13 Konektor Ekosistem** (`12 Aktif`: Google Drive, Sheets, Docs, Slides, Calendar, Gmail, Figma, Notion, Linear, Supabase, Vercel, WordPress; `1 Nonaktif/Dijeda`: Dropbox).
 - **`copy-hub.html`** — **Copy Hub Mandiri & Pusat Parameter Terpadu** (*Panduan 5 Mode Web2/Web3 berbasis Supabase + Vercel, Parameter Live tersinkron ke Supabase, Builder ZIP, Live Chat WIB, Formulir Member `MEMBER30`, & Modul SEO/AdSense*).
 - **`dao/`** — **Hybrid DAO (`dao-hybrid-widget.html` + `dao-hybrid-sync.ts`)** & modul opsional **Full DAO** (`Gio910Token.sol`, `Gio910Governor.sol`, `dao-full-console.html`, `dao-web3-adapter.js`).
 - **`seo/`** — **Materi SEO, artikel promosi, & widget embed** (`konten-seo-artikel.md`, `widget-ig-freename-kontak.html`).

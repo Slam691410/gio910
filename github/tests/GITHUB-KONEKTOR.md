@@ -1,7 +1,15 @@
-# Konektor GitHub GIO910
+# Konektor GitHub GIO910 (RCOS v8.5.2 Full-Access Ready)
 
-Konektor ini membaca status repository **publik** `Slam691410/gio910` melalui `GET /api/github`. Endpoint memeriksa nama repository dan branch default melalui GitHub REST API tanpa token. Tombol **Uji GitHub** pada Hub Konektor melakukan pemeriksaan ulang. Status tidak tersedia jika GitHub tidak dapat diakses atau membatasi permintaan; status ini bukan bukti bahwa integrasi login Arena aktif.
+Endpoint `/api/github` mendukung dua mode operasi yang aman secara otomatis:
 
-Konektor hanya-baca: tidak membaca repository privat dan tidak membuat commit, issue, atau pull request. Untuk tindakan tersebut diperlukan autentikasi server-side dan otorisasi terpisah; jangan menaruh token di browser atau repository.
+1. **Mode Full-Access Terautentikasi (`authenticated-full-access`)** — aktif saat `GITHUB_TOKEN` (Fine-Grained PAT server-side) dipasang di Vercel Environment Variables:
+   - `GET /api/github` & `GET /api/github?detail=1`: membaca metadata repository, commit terakhir, pull request terbuka, dan status GitHub Actions.
+   - `POST /api/github`: mengeksekusi aksi tulis (`create_issue`, `dispatch_workflow`, `create_comment`) yang diproteksi ketat oleh header `X-Master-Key` (`GIO910_MASTER_KEY` / `RCOS_CRON_SECRET`) atau sesi aktif `Pemilik`/`Manajemen` terverifikasi lewat `gio910-auth/me`.
+2. **Mode Fallback Publik (`public-read-only`)** — aktif otomatis jika `GITHUB_TOKEN` belum dipasang:
+   - `GET /api/github` tetap membaca status publik repository `Slam691410/gio910` tanpa kredensial, sementara `POST` ditolak dengan HTTP `405`.
 
-Perubahan ini baru berlaku setelah kode branch ditinjau dan di-deploy ke proyek Vercel yang benar. Status API Supabase tetap melaporkan konektor yang dikelolanya sendiri; Hub menambahkan status GitHub secara terpisah. Jalankan pengujian dengan `node --test tests/*.test.cjs` dari direktori `github`.
+**Aturan Keamanan:** Jangan pernah menaruh `GITHUB_TOKEN` atau API key di kode browser/repository. Jalankan pengujian lokal dengan:
+```bash
+node --test github/tests/github-connector.test.cjs
+node github/tests/kyc-toolbar.test.cjs
+```

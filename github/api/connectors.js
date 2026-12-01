@@ -1,3 +1,5 @@
+"use strict";
+
 const SUPABASE_API = (
   process.env.KAI_SUPABASE_API_URL ||
   "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-api"
@@ -7,9 +9,53 @@ const SUPABASE_ANON =
   process.env.KAI_SUPABASE_ANON_KEY ||
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR0dGNsZ2tqZml3Y292dnFyY2t3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2NTkzNzQsImV4cCI6MjExMTIzNTM3NH0.ozBfRkrgcVUBMfWTmOGhQprvoFLYcIzHr30-AGnlijE";
 
+const WP_SITES = [
+  {
+    id: "gerai",
+    domain: "gio910gerai.wordpress.com",
+    role: "primary_gerai_dao_feed",
+    restUrl: "https://public-api.wordpress.com/wp/v2/sites/gio910gerai.wordpress.com/posts?per_page=5",
+  },
+  {
+    id: "blog",
+    domain: "gio910blog.wordpress.com",
+    role: "secondary_holding_blog",
+    restUrl: "https://public-api.wordpress.com/wp/v2/sites/gio910blog.wordpress.com/posts?per_page=5",
+  },
+];
+
+async function probeWordPressSite(site) {
+  try {
+    const r = await fetch(site.restUrl, { headers: { Accept: "application/json" } });
+    if (!r.ok) {
+      return { ...site, ok: false, status: r.status, postCount: 0, posts: [] };
+    }
+    const items = await r.json().catch(() => []);
+    const posts = Array.isArray(items)
+      ? items.map((p) => ({
+          id: p.id,
+          date: p.date,
+          slug: p.slug,
+          link: p.link,
+          title: (p.title && p.title.rendered) || "",
+        }))
+      : [];
+    return { ...site, ok: true, status: r.status, postCount: posts.length, posts };
+  } catch (err) {
+    return {
+      ...site,
+      ok: false,
+      status: 0,
+      error: err && err.message ? err.message : String(err),
+      postCount: 0,
+      posts: [],
+    };
+  }
+}
+
 function buildStackFiles(baseUrl) {
   const schemaSql = [
-    "-- GIO910 Core Schema (Supabase Postgres + Realtime + RLS)",
+    "-- GIO910 Core Schema (Supabase Postgres + Realtime + 128/128 FORCE RLS)",
     "-- Jalankan pada Supabase SQL Editor (Project: dttclgkjfiwcovvqrckw)",
     "CREATE TABLE IF NOT EXISTS public.gio_attendance (",
     "  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),",
@@ -31,16 +77,16 @@ function buildStackFiles(baseUrl) {
     "CREATE TABLE IF NOT EXISTS public.gio_connectors (",
     "  slug text PRIMARY KEY, name text NOT NULL, category text,",
     "  arena_status text DEFAULT 'on', last_synced_at timestamptz, updated_at timestamptz DEFAULT now()",
-    ");"
+    ");",
   ].join("\n");
 
   const edgeTs = [
-    "// GIO910 Supabase Edge Function (gio910-api)",
+    "// GIO910 Supabase Edge Function (gio910-api — RCOS v8.5.3)",
     "// Deploy: supabase functions deploy gio910-api --no-verify-jwt",
     'import { createClient } from "npm:@supabase/supabase-js@2";',
     "const cors = {",
-    '  "Access-Control-Allow-Origin": "*",',
-    '  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-gio-session, x-api-key",',
+    '  "Access-Control-Allow-Origin": "https://gio910.biz.id",',
+    '  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-session-token, x-gio-session, x-api-key",',
     '  "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS"',
     "};",
     "Deno.serve(async (req) => {",
@@ -50,10 +96,10 @@ function buildStackFiles(baseUrl) {
     '  const path = u.pathname.replace(/^\\/functions\\/v1\\/gio910-api/, "") || "/";',
     '  if (path === "/api/health") {',
     '    const { count: connCount } = await supabase.from("gio_connectors").select("*", { count: "exact", head: true }).eq("arena_status", "on");',
-    '    return new Response(JSON.stringify({ success: true, status: "healthy", connectorsOn: connCount || 12, stack: "supabase+vercel" }), { headers: { ...cors, "Content-Type": "application/json" } });',
+    '    return new Response(JSON.stringify({ success: true, status: "healthy", version: "2026.12.01-v853-full-integrated", connectorsOn: connCount || 13, stack: "supabase+vercel" }), { headers: { ...cors, "Content-Type": "application/json" } });',
     "  }",
     '  return new Response(JSON.stringify({ ok: true, path, runtime: "supabase-edge" }), { headers: { ...cors, "Content-Type": "application/json" } });',
-    "});"
+    "});",
   ].join("\n");
 
   const vercelToml = [
@@ -64,40 +110,37 @@ function buildStackFiles(baseUrl) {
     '  value = "/"',
     "",
     "[[rewrites]]",
-    'source = "/api/connectors/action"',
-    'destination = "/api/connectors?sub=action"',
+    'source = "/api/gateway"',
+    'destination = "/api/gateway"',
     "[[rewrites]]",
-    'source = "/api/copyhub/params"',
-    'destination = "/api/connectors?sub=copyhub-params"',
+    'source = "/api/connectors/wordpress-live"',
+    'destination = "/api/connectors?sub=wordpress-live"',
     "[[rewrites]]",
     'source = "/api/health"',
     'destination = "/api/connectors?sub=health"',
     "[[rewrites]]",
     'source = "/copy-hub.html"',
-    'destination = "/api/copy-hub"'
+    'destination = "/api/copy-hub"',
   ].join("\n");
 
   const deployMd = [
-    "# Panduan Deploy Resmi GIO910 · Supabase + Vercel + 13 Konektor",
+    "# Panduan Deploy Resmi GIO910 · RCOS v8.5.3 (Supabase + Vercel + 14 Konektor)",
     "",
     `Portal Live: ${baseUrl}`,
     `Supabase API: ${SUPABASE_API}`,
     "",
-    "Kita **tidak lagi menggunakan Google Apps Script maupun Cloudflare**.",
-    "",
     "## 1. Backend Supabase (`dttclgkjfiwcovvqrckw`)",
-    "1. Jalankan `schema.sql` di Supabase Dashboard → SQL Editor.",
-    "2. Deploy Edge Function `gio910-api` dengan `--no-verify-jwt`.",
-    "3. Simpan secret server di Supabase Edge Secrets (`GOOGLE_SERVICE_ACCOUNT_*`, `LINEAR_API_KEY`, `NOTION_API_KEY`).",
+    "1. Seluruh 128 tabel publik dilindungi RLS + FORCE ROW LEVEL SECURITY (56 migrasi).",
+    "2. 7 Edge Functions aktif: `gio910-api`, `gio910-auth`, `gio910-ops`, `gio910-investment`, `gio910-hub`, `gio910-commerce-ops`, `gio910-unified-entry`.",
+    "3. Simpan secret server di Supabase Edge Secrets (`RESEND_API_KEY`, `WHATSAPP_WEBHOOK_URL`, `BITESHIP_API_KEY`, `GEMINI_API_KEY`).",
     "",
-    "## 2. Frontend & Serverless Vercel",
-    "1. Hubungkan repository GitHub ke Vercel (`rootDirectory: github`).",
-    "2. Rewrites `vercel.toml` otomatis meneruskan `/api/*` ke Serverless Functions dan `/copy-hub.html` ke Copy Hub Live.",
-    "3. Tambahkan custom domain (`.io` / `.biz.id` / `.blog`) langsung di Vercel → Settings → Domains.",
+    "## 2. Frontend & Serverless Vercel (`rootDirectory: github`)",
+    "1. 12/12 Serverless Functions aktif (auth, ops, invest, hub, gateway, cron-daily, connectors, github, installer, app-js, copy-hub, enhancements).",
+    "2. Domain kanonis terverifikasi: `https://gio910.biz.id` (`misconfigured: false`).",
     "",
-    "## 3. Hub 13 Konektor Terpadu",
-    "- **12 Aktif**: Google Drive, Sheets, Docs, Slides, Calendar, Gmail, Figma, Notion, Linear, WordPress, Supabase, Vercel.",
-    "- **1 Nonaktif / Dijeda**: Dropbox (aktifkan kapan saja dari Hub Konektor)."
+    "## 3. Hub 14 Konektor Terpadu & WordPress REST v2",
+    "- **13 Aktif**: Supabase, Vercel, GitHub, Google Drive/Sheets/Docs/Slides/Calendar/Gmail, Figma, Notion, Linear, WordPress REST v2 (`gio910gerai.wordpress.com` & `gio910blog.wordpress.com`).",
+    "- **1 Nonaktif / Dijeda**: Dropbox (aktifkan dari panel konektor Arena bila diperlukan).",
   ].join("\n");
 
   return {
@@ -110,9 +153,12 @@ function buildStackFiles(baseUrl) {
 
 module.exports = async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Headers", "authorization, apikey, content-type, x-gio-session, x-api-key");
+  res.setHeader(
+    "Access-Control-Allow-Headers",
+    "authorization, apikey, content-type, x-session-token, x-gio-session, x-api-key"
+  );
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS");
-  res.setHeader("X-GIO910-Proxy", "vercel-connectors-v4.7");
+  res.setHeader("X-GIO910-Proxy", "vercel-connectors-v8.5.3");
 
   if (req.method === "OPTIONS") {
     return res.status(200).send("ok");
@@ -121,9 +167,27 @@ module.exports = async function handler(req, res) {
   try {
     const q = req.query || {};
     const sub = String(q.sub || "").trim().toLowerCase();
-    const proto = String(req.headers["x-forwarded-proto"] || "https").split(",")[0].trim();
-    const host = String(req.headers["x-forwarded-host"] || req.headers.host || "gio910-jv38.vercel.app").split(",")[0].trim();
+    const proto = String((req.headers && req.headers["x-forwarded-proto"]) || "https").split(",")[0].trim();
+    const host = String(
+      (req.headers && (req.headers["x-forwarded-host"] || req.headers.host)) || "gio910.biz.id"
+    )
+      .split(",")[0]
+      .trim();
     const baseUrl = `${proto}://${host}`;
+
+    if (sub === "wordpress-live") {
+      const results = await Promise.all(WP_SITES.map(probeWordPressSite));
+      const anyLive = results.some((r) => r.ok);
+      return res.status(200).json({
+        ok: anyLive,
+        version: "2026.12.01-v853-full-integrated",
+        reservedSubdomain: {
+          domain: "gio910.wordpress.com",
+          status: "reserved_unavailable_on_wordpress_com",
+        },
+        sites: results,
+      });
+    }
 
     if (sub === "asset") {
       const name = String(q.name || "").trim();
@@ -206,6 +270,7 @@ module.exports = async function handler(req, res) {
       Authorization: "Bearer " + SUPABASE_ANON,
       "Content-Type": "application/json",
     };
+    if (req.headers["x-session-token"]) headers["x-session-token"] = String(req.headers["x-session-token"]);
     if (req.headers["x-gio-session"]) headers["x-gio-session"] = String(req.headers["x-gio-session"]);
     if (req.headers["x-api-key"]) headers["x-api-key"] = String(req.headers["x-api-key"]);
 

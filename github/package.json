@@ -1,0 +1,13 @@
+{
+  "name": "gio910-portal-unified",
+  "version": "8.5.3",
+  "private": true,
+  "description": "GIO910 Holding Investasi & Kantor AI — RCOS v8.5.3 Full Integrated Ecosystem (12 Vercel Serverless Lambdas + Supabase Postgres 128/128 FORCE RLS + WordPress REST v2)",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/github-connector.test.cjs tests/gateway-lambdas.test.cjs && node tests/kyc-toolbar.test.cjs",
+    "build:all": "bash scripts/build-opsi.sh all"
+  }
+}
