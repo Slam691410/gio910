@@ -1,46 +1,43 @@
-name: Verify GIO910 Builds, Tests & Secret Hygiene
+name: Verify GIO910 source and builds
 
 on:
   push:
-    branches: ['main', 'arena/**']
+    branches: [main, 'arena/**']
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - name: Checkout repository
+      - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      - name: Run secret leak guard (block exposed Google/Firebase API keys)
-        run: |
-          if grep -rnE "AIza[0-9A-Za-z_-]{20,}" --exclude-dir=.git .; then
-            echo "ERROR: Exposed Google/Firebase API key detected!"
-            exit 1
-          fi
-          echo "OK: Zero exposed Google/Firebase API keys."
-
-      - name: Run unit & connector test suites
-        run: |
-          node --test github/tests/github-connector.test.cjs
-          node github/tests/kyc-toolbar.test.cjs
-
-      - name: Verify multi-target build script
+      - name: Check embedded Copy Hub bundle is current
         working-directory: github
-        run: |
-          chmod +x scripts/build-opsi.sh
-          ./scripts/build-opsi.sh all
-          test -f dist-opsi1/index.html
-          test -f dist-opsi3/index.html
-          test -f dist-opsi3/vercel.toml
-          test -f dist-opsi4/index.html
-          test -f dist-opsi5/index.html
-          test -f dist-blog/index.html
-          rm -rf dist-opsi1 dist-opsi3 dist-opsi4 dist-opsi5 dist-blog
-          echo "OK: All 5 distribution targets verified."
+        run: node scripts/sync-copyhub-bundle.cjs --check
+
+      - name: Run security, regression, and UI checks
+        working-directory: github
+        run: npm test
+
+      - name: Build the Vercel package
+        working-directory: github
+        run: npm run build
+
+      - name: Build all distribution targets
+        working-directory: github
+        run: npm run build:all
