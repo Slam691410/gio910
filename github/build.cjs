@@ -20,6 +20,10 @@ const OUT = path.join(ROOT, "dist-vercel");
 // They MUST NOT be copied into dist-vercel/ so Vercel executes [[rewrites]].
 const REWRITE_MANAGED_PATHS = new Set([
   "index.html",
+  "iklan.html",
+  "zoom.html",
+  "member-buku.html",
+  "info.html",
   "copy-hub.html",
   "ekosistem.html",
   "manifest.webmanifest",

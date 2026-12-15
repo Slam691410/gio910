@@ -281,6 +281,22 @@ source = "/investasi.html"
 destination = "/api/connectors?sub=asset&name=investasi.html"
 
 [[rewrites]]
+source = "/iklan.html"
+destination = "/api/connectors?sub=asset&name=iklan.html"
+
+[[rewrites]]
+source = "/zoom.html"
+destination = "/api/connectors?sub=asset&name=zoom.html"
+
+[[rewrites]]
+source = "/member-buku.html"
+destination = "/api/connectors?sub=asset&name=member-buku.html"
+
+[[rewrites]]
+source = "/info.html"
+destination = "/api/connectors?sub=asset&name=info.html"
+
+[[rewrites]]
 source = "/gerai.html"
 destination = "/api/connectors?sub=asset&name=gerai.html"
 
