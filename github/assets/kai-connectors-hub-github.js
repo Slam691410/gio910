@@ -20,7 +20,7 @@
   if (window.__KAI_CONNECTORS_HUB_MOUNTED__) return;
   window.__KAI_CONNECTORS_HUB_MOUNTED__ = true;
 
-  const SUPA_BASE = String(window.__KAI_SUPABASE_API_URL__ || "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-api").replace(/\/+$/, "");
+  const SUPA_BASE = String(window.__KAI_SUPABASE_API_URL__ || "https://aaukdcbmlfuavavoyawj.supabase.co/functions/v1/gio910-api").replace(/\/+$/, "");
   const ANON_KEY = String(window.__KAI_SUPABASE_ANON_KEY__ || "").trim();
   const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   const IS_TOP = (() => { try { return window.self === window.top; } catch (_) { return false; } })();
@@ -116,6 +116,12 @@
   }
 
   async function loadHubData() {
+    if (!getActiveToken()) {
+      hubState.loading = false;
+      const badge = document.getElementById("gio-conn-badge");
+      if (badge) badge.textContent = "Konektor (Login SSO)";
+      return;
+    }
     hubState.loading = true;
     try {
       const data = await apiCall("GET", "/api/connectors");
@@ -303,7 +309,7 @@
 
   // Sync Figma tokens & mount contextual strip inside subpage iframes without building modal shell
   if (!IS_TOP) {
-    apiCall("GET", "/api/connectors?include_resources=0").then((d) => {
+    if (getActiveToken()) apiCall("GET", "/api/connectors?include_resources=0").then((d) => {
       if (d && d.figmaTokens) applyFigmaPreset(d.figmaTokens.activePreset || "default", d.figmaTokens);
     }).catch(() => {});
     mountContextualStrip();

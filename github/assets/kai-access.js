@@ -250,12 +250,12 @@
           gate.style.cssText = "position:fixed;inset:0;z-index:9998;background:rgba(8,14,26,.94);color:#e8eefc;display:flex;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,sans-serif;";
           gate.innerHTML =
             '<div style="max-width:440px;background:#111c33;border:1px solid #28406c;border-radius:16px;padding:24px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.55)">' +
-            '<div style="font-size:32px;margin-bottom:8px">\ud83d\udd10</div>' +
+            '<div style="font-size:32px;margin-bottom:8px">🔐</div>' +
             '<h2 style="margin:0 0 8px;font-size:18px;color:#fff">Verifikasi Biometrik e-KYC Diperlukan</h2>' +
             '<p style="margin:0 0 18px;font-size:13px;color:#9fb0d0;line-height:1.55">Halaman <b>' + String(embed).toUpperCase() + '</b> hanya tersedia setelah verifikasi Biometrik e-KYC (Muka KTP/KIA/Paspor + Suara + Maps ATAU Muka + OTP + ZIP Terenkripsi + Maps).</p>' +
             '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">' +
-            '<button type="button" id="kai-gate-login-btn" style="background:#38bdf8;color:#061e2e;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer">\ud83d\udee1\ufe0f Verifikasi Biometrik e-KYC</button>' +
-            '<a href="/index.html" style="background:#1c2d4f;color:#dbeafe;border:1px solid #2b4370;border-radius:10px;padding:10px 16px;font-weight:700;text-decoration:none">\u2190 Portal Utama</a>' +
+            '<button type="button" id="kai-gate-login-btn" style="background:#38bdf8;color:#061e2e;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer">🛡️ Verifikasi Biometrik e-KYC</button>' +
+            '<a href="/index.html" style="background:#1c2d4f;color:#dbeafe;border:1px solid #2b4370;border-radius:10px;padding:10px 16px;font-weight:700;text-decoration:none">← Portal Utama</a>' +
             '</div></div>';
           document.body.appendChild(gate);
           var btn = gate.querySelector("#kai-gate-login-btn");
@@ -273,6 +273,9 @@
     }
   }
 
+  window.__kaiAuthed = function () { return !!readCanonicalSession(); };
+  window.__kaiTier = function () { var s = readCanonicalSession(); return s && s.user ? normalizeRole(s.user.Tier || s.user.role) : ""; };
+  window.__kaiSessTouch = function () { try { applyAccessState(); } catch (_) {} try { window.dispatchEvent(new Event("kai-auth-changed")); } catch (_) {} };
   window.__KAI_APPLY_ACCESS__ = applyAccessState;
 
   if (document.readyState === "loading") {

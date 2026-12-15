@@ -998,16 +998,27 @@
 
   /* ---------------- boot ---------------- */
   async function boot() {
-    const ok = await waitFor(() => $("#konten-utama") && $$('nav[aria-label="Navigasi utama portal"] button').length === 9, 15000, 80);
-    if (!ok) return;
-    ensureSkipLink();
-    ensureBreadcrumb();
-    ensureDock();
-    wrapTables();
-    restoreDrafts();
-    startObserver();
-    syncRoute();
-    // Indeks pencarian dibangun saat pertama kali dibuka (agar tidak menambah beban awal).
+    let booted = false;
+    const tryMount = () => {
+      if (!$("#konten-utama") || $('nav[aria-label="Navigasi utama portal"] button').length < 9) return false;
+      ensureSkipLink();
+      ensureBreadcrumb();
+      ensureDock();
+      if (!booted) {
+        booted = true;
+        wrapTables();
+        restoreDrafts();
+        startObserver();
+        syncRoute();
+      }
+      return true;
+    };
+    tryMount();
+    if (document.body) {
+      const mountObs = new MutationObserver(() => tryMount());
+      mountObs.observe(document.body, { childList: true, subtree: true });
+    }
+    window.addEventListener("kai-session-change", () => { setTimeout(tryMount, 60); setTimeout(tryMount, 350); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
@@ -1525,9 +1536,9 @@
   ];
 
   const BIAYA = [
-    ["Payroll 26 FTE", "tidak ada di sistem", "input skenario 3 tingkat", "angka tunggal di semua halaman"],
+    ["Payroll 259 SDM", "tidak ada di sistem", "input skenario 3 tingkat", "angka tunggal di semua halaman"],
     ["BPJS + THR", "tidak ada", "hitung +11% & 1 bulan gaji", "masuk struktur biaya"],
-    ["Sewa 3 lantai", "tidak ada", "masukkan angka sewa nyata", "biaya per m2 tercatat"],
+    ["Sewa 4 lantai", "tidak ada", "masukkan angka sewa nyata", "biaya per m2 tercatat"],
     ["Utilitas & internet", "tidak ada", "rata-rata 3 bulan tagihan", "anggaran vs realisasi"],
     ["Alat inti (111 vendor)", "Rp5-15 jt/bln", "plafon per kategori", "realisasi <= plafon"],
     ["Jasa profesional", "tidak ada", "kontrak tahunan + plafon", "realisasi dilaporkan"],
@@ -1550,8 +1561,8 @@
     ["Rapat mingguan 30 menit", "tidak terjadwal", "agenda tetap + risalah", "risalah tiap minggu"],
     ["Review kinerja 6 bulan", "tidak ada", "form + kalibrasi", "semua FTE dinilai"],
     ["Dokumentasi pengetahuan", "di kepala orang", "wiki 1 halaman per proses", "pengganti <1 minggu"],
-    ["Saluran keluhan", "tidak ada", "kanal + kerahasiaan", "1 kasus ditangani"],
-    ["Umpan balik pengguna sistem", "tidak ada", "form + rilis bulanan", ">=5 masukan/bulan ditindaklanjuti"]
+    ["Saluran keluhan", "belum ada", "kanal + kerahasiaan", "1 kasus ditangani"],
+    ["Umpan balik pengguna sistem", "belum ada", "form + rilis bulanan", ">=5 masukan/bulan ditindaklanjuti"]
   ];
 
   const FIELD_BARU = [
@@ -1766,7 +1777,7 @@
               out.innerHTML =
                 '<p class="kai-backup-' + (rep && rep.ok ? "ok" : "bad") + '">' +
                 (rep && rep.ok ? "LULUS LIVE POSTGRES" : "PERIKSA") + " · " + ((rep && rep.tables && rep.tables.length) || 0) + " tabel diperiksa</p>" +
-                ((rep && rep.tables) || []).map((t) => "<p class='kai-backup-row'>" + esc(t.table) + ": live " + t.live + " · " + esc(t.status) + "</p>").join("") +
+                ((rep && rep.tables) || []).map((t) => "<p class=\'kai-backup-row\'>" + esc(t.table) + ": live " + t.live + " · " + esc(t.status) + "</p>").join("") +
                 '<p class="kai-reg-note">Rantai audit Postgres: ' + chain.rows + " baris · putus " + chain.broken + "</p>";
             })
             .withFailureHandler((err) => {
@@ -1799,7 +1810,7 @@
     wrap.innerHTML =
       '<div class="kai-modal-card"><div class="kai-modal-head"><h2>Arsitektur Aktif: Supabase + Vercel + 13 Konektor</h2><button type="button" class="kai-modal-close" aria-label="Tutup">✕</button></div>' +
       '<div class="kai-modal-body"><p class="kai-reg-note">Portal ini berjalan penuh di atas <b>Supabase Postgres + Edge Function (<code>gio910-api</code>)</b>, <b>Vercel Serverless (<code>/api/*</code>)</b>, dan <b>13 Konektor Ekosistem</b> (12 Aktif termasuk WordPress · 1 Dijeda: Dropbox) — tanpa Google Apps Script maupun Cloudflare.</p>' +
-      '<ol class="kai-steps"><li><b>Backend Database &amp; Edge:</b> Supabase <code>dttclgkjfiwcovvqrckw</code> (128 Tabel FORCE RLS + Realtime + <code>gio910-api</code>).</li><li><b>Hosting, CDN &amp; Serverless:</b> Vercel <code>/api/connectors</code>, <code>/api/copy-hub</code> &amp; custom domain via <code>vercel.toml</code>.</li><li><b>Konektor Live:</b> Google Drive, Sheets, Docs, Slides, Calendar, Gmail, Figma, Notion, Linear, WordPress, Supabase &amp; Vercel.</li><li><b>Copy Hub &amp; ZIP:</b> Kelola parameter 5 Mode, SQL, Edge Function &amp; Vercel bundle di halaman Copy Hub.</li></ol>' +
+      '<ol class="kai-steps"><li><b>Backend Database &amp; Edge:</b> Supabase <code>aaukdcbmlfuavavoyawj</code> (226 Tabel FORCE RLS + Realtime + <code>gio910-api</code>).</li><li><b>Hosting, CDN &amp; Serverless:</b> Vercel <code>/api/connectors</code>, <code>/api/copy-hub</code> &amp; custom domain via <code>vercel.toml</code>.</li><li><b>Konektor Live:</b> Google Drive, Sheets, Docs, Slides, Calendar, Gmail, Figma, Notion, Linear, WordPress, Supabase &amp; Vercel.</li><li><b>Copy Hub &amp; ZIP:</b> Kelola parameter 5 Mode, SQL, Edge Function &amp; Vercel bundle di halaman Copy Hub.</li></ol>' +
       '<div class="kai-codegs-actions">' +
       '<button type="button" class="kai-backup-btn" data-cg="schema"><b>⬇ schema.sql</b><span>Supabase SQL</span></button>' +
       '<button type="button" class="kai-backup-btn" data-cg="edge"><b>⬇ gio910-api.ts</b><span>Edge Function</span></button>' +
@@ -1828,6 +1839,7 @@
       }
     });
   }
+
   function ensureToolbarButtons() {
     const bar = $(".kai-toolbar");
     if (!bar || $("#kai-btn-reg")) return;
@@ -1844,7 +1856,9 @@
     };
     mk("kai-btn-backup", "◴", "Cadangan", "Cadangan, uji pemulihan, dan 3 salinan", openBackup);
     mk("kai-btn-reg", "▤", "Register", "Register kepatuhan: badan hukum, kalender, kontrol internal, PDP, biaya, adopsi", openRegister);
+    mk("kai-btn-sec-zip", "🔐", "Password & ZIP", "Atur Password Akun & Unduh File ZIP Login Terenkripsi (khusus Online)", () => { if (window.__KAI_SECURITY__) window.__KAI_SECURITY__.openPasswordZipModal(); });
     mk("kai-btn-codegs", "⚙", "Stack API", "Arsitektur Aktif: Supabase + Vercel & 13 Konektor (tanpa GAS/Cloudflare)", openCodegs);
+    if (window.__KAI_KYC__ && window.__KAI_KYC__.ensureToolbarButtons) window.__KAI_KYC__.ensureToolbarButtons();
   }
 
   function ensureModeBadge() {
@@ -1863,7 +1877,11 @@
   function boot() {
     installBridge();
     ensureActBox();
-    (function retryToolbar(n) { ensureToolbarButtons(); if (!$("#kai-btn-reg") && n < 120) setTimeout(() => retryToolbar(n + 1), 250); })(0);
+    ensureToolbarButtons();
+    if (document.body) {
+      new MutationObserver(() => { if ($(".kai-toolbar") && !$("#kai-btn-reg")) ensureToolbarButtons(); }).observe(document.body, { childList: true, subtree: true });
+    }
+    window.addEventListener("kai-session-change", () => { setTimeout(ensureToolbarButtons, 80); setTimeout(ensureToolbarButtons, 400); });
     ensureModeBadge();
     logAct("Sistem siap · Holding OS v4.0 Realtime", "ok");
 
@@ -1991,6 +2009,10 @@
   }
 
   async function generateCard() {
+    if (window.__KAI_SECURITY__ && window.__KAI_SECURITY__.openPasswordZipModal) {
+      await window.__KAI_SECURITY__.openPasswordZipModal();
+      return;
+    }
     const s = session();
     if (!s) { banner("Masuk dulu untuk membuat kartu akses darurat."); return; }
     const u = s.user;
@@ -2053,27 +2075,12 @@
     box.className = "kai-card-login";
     box.innerHTML =
       '<div class="kai-card-login-inner">' +
-      '<button type="button" id="kai-card-login" class="kai-card-btn">Gunakan Kartu Akses Darurat (berkas) →</button>' +
-      '<span class="kai-card-hint">Tanpa ID &amp; PIN. Untuk darurat luring: unggah berkas kartu (.txt) yang dibuat saat masih bisa masuk.</span>' +
-      '<input type="file" id="kai-card-file" accept=".txt,.kai,.json,application/json,text/plain" hidden />' +
+      '<button type="button" id="kai-card-login" class="kai-card-btn">🔐 Kelola Password &amp; File ZIP Login (Khusus Online) →</button>' +
+      '<span class="kai-card-hint">Login Manual kini wajib <b>ID + Password + File .ZIP Terenkripsi</b>. Unduh file .ZIP hanya saat sudah login &amp; Online.</span>' +
       "</div>";
-    let placed = false;
-    try {
-      const btn = Array.from(gate.querySelectorAll("button")).find((b) => /ID\s*&\s*PIN/i.test(b.textContent || ""));
-      if (btn) {
-        const host = btn.parentElement;
-        if (host && host.parentElement) {
-          host.parentElement.insertBefore(box, host.nextSibling);
-          placed = true;
-        }
-      }
-    } catch (_) {}
-    if (!placed) gate.appendChild(box);
-    $("#kai-card-login", box).addEventListener("click", () => $("#kai-card-file", box).click());
-    $("#kai-card-file", box).addEventListener("change", (e) => {
-      const f = e.target.files && e.target.files[0];
-      if (f) useCardFile(f);
-      e.target.value = "";
+    gate.appendChild(box);
+    $("#kai-card-login", box).addEventListener("click", () => {
+      if (window.__KAI_SECURITY__) window.__KAI_SECURITY__.openPasswordZipModal();
     });
   }
 
@@ -2444,9 +2451,9 @@
       '<label class="kai-field"><span>Koordinat kantor (lat,lng)</span><input class="kai-inp" id="kai-set-office" value="' + esc(s.office || "-6.175,106.827") + '" placeholder="-6.175,106.827"></label>' +
       '<label class="kai-field"><span>Radius absensi (meter)</span><input class="kai-inp" id="kai-set-radius" type="number" value="' + esc(s.radius || 150) + '"></label>' +
       '<button type="button" class="kai-backup-btn" id="kai-set-save"><b>Simpan &amp; muat ulang</b><span>kunci Maps dipakai saat halaman dimuat</span></button>' +
-      '<h3>Kartu akses darurat</h3>' +
+      '<h3>Password Akun &amp; File ZIP Login Terenkripsi</h3>' +
       '<div class="kai-backup-grid">' +
-      '<button type="button" class="kai-backup-btn" id="kai-card-make"><b>① Buat kartu (.txt)</b><span>masuk dulu; berlaku 30 hari</span></button>' +
+      '<button type="button" class="kai-backup-btn" id="kai-card-make"><b>① Atur Password &amp; Unduh File (.zip)</b><span>khusus Online · enkripsi AES-256-GCM</span></button>' +
       '<button type="button" class="kai-backup-btn" id="kai-card-revoke"><b>✕ Cabut semua kartu</b><span>cartu lama tidak bisa dipakai</span></button>' +
       "</div>" +
       '<div id="kai-card-out" class="kai-backup-out" aria-live="polite"></div>';
@@ -2607,7 +2614,11 @@
   }
 
   function boot() {
-    (function retryToolbar(n) { ensureToolbar(); if (!$("#kai-btn-ops") && n < 120) setTimeout(() => retryToolbar(n + 1), 250); })(0);
+    ensureToolbar();
+    if (document.body) {
+      new MutationObserver(() => { if ($(".kai-toolbar") && !$("#kai-btn-ops")) ensureToolbar(); }).observe(document.body, { childList: true, subtree: true });
+    }
+    window.addEventListener("kai-session-change", () => { setTimeout(ensureToolbar, 80); setTimeout(ensureToolbar, 400); });
     installCardLogin();
     const obs = new MutationObserver(() => installCardLogin());
     obs.observe(document.body, { childList: true, subtree: true });
@@ -3188,14 +3199,20 @@
       if (!window.__KAI_LIVE_FINANCE_MOUNTED__ && !document.getElementById("kai-live-finance-script")) {
         const s = document.createElement("script");
         s.id = "kai-live-finance-script";
-        s.src = "/assets/kai-live-finance.js?v=20261128v45";
+        s.src = "/assets/kai-live-finance.js?v=20261128v46";
         document.body.appendChild(s);
       }
       if (!window.__KAI_CONNECTORS_HUB_MOUNTED__ && !document.getElementById("kai-connectors-hub-script")) {
         const c = document.createElement("script");
         c.id = "kai-connectors-hub-script";
-        c.src = "/assets/kai-connectors-hub.js?v=20261128v45";
+        c.src = "/assets/kai-connectors-hub.js?v=20261128v46";
         document.body.appendChild(c);
+      }
+      if (!window.__KAI_KYC__ && !document.getElementById("kai-kyc-v47-script")) {
+        const k = document.createElement("script");
+        k.id = "kai-kyc-v47-script";
+        k.src = "/assets/kai-kyc-v47.js?v=20261128v47";
+        document.body.appendChild(k);
       }
     }
   } catch (_) {}

@@ -27,30 +27,69 @@
     error: null,
   };
 
+  const SHARED_SESS_KEY = "gio910_shared_session_v1";
+  const RCOS_TOK_KEY = "rcos_session_token";
+  const AUTH_SSO_URL = "/api/auth";
+
+  function readSharedSession() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(SHARED_SESS_KEY) || "null");
+      if (raw && raw.token && UUID_RE.test(raw.token) && (!raw.exp || raw.exp > Date.now())) return raw;
+    } catch (_) {}
+    try {
+      const tok = String(localStorage.getItem(RCOS_TOK_KEY) || "").trim();
+      if (tok && UUID_RE.test(tok)) return { token: tok, user: null, exp: Date.now() + 8 * 3600 * 1000 };
+    } catch (_) {}
+    return null;
+  }
   function readSupaSessions() {
     try { return JSON.parse(sessionStorage.getItem(SUPA_SESS_KEY) || "{}"); }
     catch (_) { return {}; }
   }
   function saveSupaSession(token, user) {
+    if (window.KAI_UNIFIED_AUTH && typeof window.KAI_UNIFIED_AUTH.syncSession === "function" && token && UUID_RE.test(token)) {
+      window.KAI_UNIFIED_AUTH.syncSession(token, user, { authMethod: "supabase-bridge" });
+    }
     if (!token || !UUID_RE.test(token)) return;
     try {
       const m = readSupaSessions();
       m[token] = { user: user || null, savedAt: Date.now() };
       sessionStorage.setItem(SUPA_SESS_KEY, JSON.stringify(m));
+      localStorage.setItem(RCOS_TOK_KEY, token);
+      const prev = readSharedSession();
+      const mergedUser = user || (prev && prev.token === token ? prev.user : null);
+      localStorage.setItem(SHARED_SESS_KEY, JSON.stringify({
+        token,
+        user: mergedUser,
+        exp: Date.now() + 8 * 3600 * 1000,
+      }));
+      if (mergedUser && !sessionStorage.getItem("hi_session_v1")) {
+        sessionStorage.setItem("hi_session_v1", JSON.stringify({
+          token,
+          user: mergedUser,
+          exp: Date.now() + 8 * 3600 * 1000,
+        }));
+      }
       window.__KAI_ACTIVE_SUPA_TOKEN__ = token;
-      window.__KAI_ACTIVE_SUPA_USER__ = user || null;
-      window.dispatchEvent(new CustomEvent("kai-session-change", { detail: { token, user } }));
+      window.__KAI_ACTIVE_SUPA_USER__ = mergedUser || null;
+      window.dispatchEvent(new CustomEvent("kai-session-change", { detail: { token, user: mergedUser } }));
+      if (typeof window.__kaiSessTouch === "function") window.__kaiSessTouch();
     } catch (_) {}
   }
   function dropSupaSession(token) {
     try {
       const m = readSupaSessions();
-      delete m[token];
+      if (token) delete m[token];
+      else Object.keys(m).forEach((k) => delete m[k]);
       sessionStorage.setItem(SUPA_SESS_KEY, JSON.stringify(m));
-      if (window.__KAI_ACTIVE_SUPA_TOKEN__ === token) {
+      sessionStorage.removeItem("hi_session_v1");
+      localStorage.removeItem(RCOS_TOK_KEY);
+      localStorage.removeItem(SHARED_SESS_KEY);
+      if (!token || window.__KAI_ACTIVE_SUPA_TOKEN__ === token) {
         window.__KAI_ACTIVE_SUPA_TOKEN__ = "";
         window.__KAI_ACTIVE_SUPA_USER__ = null;
       }
+      if (typeof window.__kaiSessTouch === "function") window.__kaiSessTouch();
     } catch (_) {}
   }
   function getSupaSession(token) {
@@ -61,6 +100,8 @@
       const hs = JSON.parse(sessionStorage.getItem("hi_session_v1") || "null");
       if (hs && hs.token === token) return { user: hs.user || null };
     } catch (_) {}
+    const sh = readSharedSession();
+    if (sh && sh.token === token) return { user: sh.user || null };
     return { user: null };
   }
   function getAnyActiveToken() {
@@ -73,8 +114,86 @@
     } catch (_) {}
     const all = readSupaSessions();
     const keys = Object.keys(all);
-    return keys.length ? keys[keys.length - 1] : "";
+    if (keys.length) return keys[keys.length - 1];
+    const sh = readSharedSession();
+    return sh && sh.token ? sh.token : "";
   }
+
+  // Unified SSO bootstrap: capture #sso=<uuid>, sync hi_session_v1 <-> localStorage across tabs & domains
+  (function bootstrapUnifiedSso() {
+    try {
+      const rawHash = String(location.hash || "");
+      const mSso = rawHash.match(/(?:^#|&)sso=([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i);
+      if (mSso && mSso[1]) {
+        const ssoTok = mSso[1];
+        localStorage.setItem(RCOS_TOK_KEY, ssoTok);
+        const cleanHash = rawHash.replace(/(^#|&)sso=[0-9a-f-]+/i, "").replace(/^&/, "#");
+        try { history.replaceState(null, "", location.pathname + location.search + (cleanHash === "#" ? "" : cleanHash)); } catch (_) {}
+        saveSupaSession(ssoTok, null);
+      }
+      const hs = JSON.parse(sessionStorage.getItem("hi_session_v1") || "null");
+      if (hs && hs.token && UUID_RE.test(hs.token)) {
+        saveSupaSession(hs.token, hs.user || null);
+      } else {
+        const sh = readSharedSession();
+        if (sh && sh.token) {
+          if (sh.user) {
+            sessionStorage.setItem("hi_session_v1", JSON.stringify({
+              token: sh.token,
+              user: sh.user,
+              exp: sh.exp || (Date.now() + 8 * 3600 * 1000),
+            }));
+            saveSupaSession(sh.token, sh.user);
+          } else {
+            fetch(AUTH_SSO_URL + "/me", { headers: { "X-Session-Token": sh.token } })
+              .then((r) => r.ok ? r.json() : null)
+              .then((d) => {
+                if (d && d.ok && d.user) {
+                  sessionStorage.setItem("hi_session_v1", JSON.stringify({
+                    token: sh.token,
+                    user: d.user,
+                    exp: d.expires_at ? new Date(d.expires_at).getTime() : (Date.now() + 8 * 3600 * 1000),
+                  }));
+                  saveSupaSession(sh.token, d.user);
+                } else if (d && d.authenticated === false) {
+                  dropSupaSession(sh.token);
+                }
+              })
+              .catch(() => {});
+          }
+        }
+      }
+      const origSet = Storage.prototype.setItem;
+      const origRem = Storage.prototype.removeItem;
+      Storage.prototype.setItem = function (k, v) {
+        origSet.apply(this, arguments);
+        if (this === sessionStorage && k === "hi_session_v1") {
+          try {
+            const parsed = JSON.parse(v);
+            if (parsed && parsed.token && UUID_RE.test(parsed.token)) {
+              origSet.call(localStorage, RCOS_TOK_KEY, parsed.token);
+              origSet.call(localStorage, SHARED_SESS_KEY, JSON.stringify({
+                token: parsed.token,
+                user: parsed.user || null,
+                exp: parsed.exp || (Date.now() + 8 * 3600 * 1000),
+              }));
+              window.__KAI_ACTIVE_SUPA_TOKEN__ = parsed.token;
+              window.__KAI_ACTIVE_SUPA_USER__ = parsed.user || null;
+            }
+          } catch (_) {}
+        }
+      };
+      Storage.prototype.removeItem = function (k) {
+        origRem.apply(this, arguments);
+        if (this === sessionStorage && k === "hi_session_v1") {
+          try {
+            origRem.call(localStorage, RCOS_TOK_KEY);
+            origRem.call(localStorage, SHARED_SESS_KEY);
+          } catch (_) {}
+        }
+      };
+    } catch (_) {}
+  })();
 
   function callLocal(kind, arg1, token, payload) {
     if (!localRunner) return Promise.reject(new Error("Offline local runner tidak tersedia."));
@@ -95,13 +214,15 @@
     }
     const useTok = token || getAnyActiveToken();
     if (useTok && UUID_RE.test(useTok)) {
-      headers["x-gio-session"] = useTok;
+      headers["x-gio-session"] = useTok; headers["X-Session-Token"] = useTok;
     }
     const opts = { method, headers };
     if (body !== undefined && method !== "GET" && method !== "DELETE") {
       opts.body = JSON.stringify(body);
     }
-    const res = await fetch(API_BASE + path, opts);
+    const _sameOrig = typeof window !== "undefined" && window.location && /^https?:$/i.test(window.location.protocol) && (String(window.location.hostname).includes("vercel.app") || String(window.location.hostname).includes("gio910"));
+    const _targetBase = (_sameOrig && /^\/api\/(auth|absen|attendance|kyc|connectors|dao|copyhub|workspace|config|health)/.test(path)) ? "" : API_BASE;
+    const res = await fetch(_targetBase + path, opts);
     let data = null;
     try { data = await res.json(); } catch (_) { data = null; }
     if (!res.ok || (data && data.success === false && res.status >= 400)) {
@@ -497,7 +618,11 @@
       case "absen.list":
         return ((await apiFetch("GET", "/api/absen", undefined, token)).absensi || []).map(mapAbsenRow);
       case "absen.submit": {
-        const raw = (await apiFetch("POST", "/api/absen", p, token)).absensi;
+        const response = await apiFetch("POST", "/api/absen", p, token);
+        const raw = response.absensi || response.attendance || response.record;
+        if (response.success === false || !raw || !raw.id || !raw.att_date || !raw.att_time) {
+          throw new Error("Server belum mengonfirmasi catatan absensi. Kehadiran tidak diubah; periksa status sebelum mengirim ulang.");
+        }
         const res = mapAbsenRow(raw);
         if (res && supaSess && supaSess.user && supaSess.user.ID) {
           res.UserID = supaSess.user.ID;

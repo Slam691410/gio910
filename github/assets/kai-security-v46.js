@@ -1,5 +1,5 @@
 /* ============================================================
-   GIO910 — MODUL KEAMANAN TERPADU v4.6
+   GIO910 — MODUL KEAMANAN TERPADU v8.4
    1) Enkripsi AES-256-GCM + PBKDF2-SHA256 & Pembangun/Pembaca File .ZIP Standar
    2) Unduh File ZIP Login Terenkripsi (WAJIB ONLINE + Terikat Akun & Password)
    3) Verifikasi Lapisan Wajah Live Camera + Anti-Spoof Liveness (Tanpa Unggah Foto)
@@ -16,10 +16,18 @@
   const OFFLINE_CACHE_KEY = "kai_zip_offline_seal_v1";
 
   function getApiBase() {
+    try {
+      if (typeof window !== "undefined" && window.location && /^https?:$/i.test(window.location.protocol)) {
+        const h = String(window.location.hostname || "").toLowerCase();
+        if (h.includes("vercel.app") || h.includes("gio910") || h === "localhost" || h === "127.0.0.1") {
+          return "";
+        }
+      }
+    } catch (_) {}
     return String(
       (window.__KAI_HUB_PARAMS__ && window.__KAI_HUB_PARAMS__.supabaseApiUrl) ||
         window.__KAI_SUPABASE_API_URL__ ||
-        "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-api"
+        "https://aaukdcbmlfuavavoyawj.supabase.co/functions/v1/gio910-api"
     ).replace(/\/+$/, "");
   }
 
@@ -32,9 +40,24 @@
   }
 
   function getSession() {
+    if (window.KAI_UNIFIED_AUTH && typeof window.KAI_UNIFIED_AUTH.getSession === "function") {
+      const u = window.KAI_UNIFIED_AUTH.getSession();
+      if (u && u.token) return u;
+    }
     try {
       const s = JSON.parse(sessionStorage.getItem("hi_session_v1") || "null");
       if (s && s.token && s.user && (!s.exp || Date.now() < s.exp)) return s;
+    } catch (_) {}
+    try {
+      const sh = JSON.parse(localStorage.getItem("gio910_shared_session_v1") || "null");
+      if (sh && sh.token) return sh;
+    } catch (_) {}
+    try {
+      const rt = String(localStorage.getItem("rcos_session_token") || "").trim();
+      if (rt) {
+        const ru = JSON.parse(localStorage.getItem("rcos_session_user") || "null");
+        return { token: rt, user: ru || { Nama: "Pengguna Biometrik", Tier: "Staf" } };
+      }
     } catch (_) {}
     if (window.__KAI_ACTIVE_SUPA_TOKEN__ && window.__KAI_ACTIVE_SUPA_USER__) {
       return { token: window.__KAI_ACTIVE_SUPA_TOKEN__, user: window.__KAI_ACTIVE_SUPA_USER__ };
@@ -287,15 +310,29 @@
   }
 
   async function apiCall(method, path, body, tokenOverride, apiBaseOverride) {
-    const base = String(apiBaseOverride || getApiBase()).replace(/\/+$/, "");
+    const SUPA_API_DIRECT = String(
+      (window.__KAI_HUB_PARAMS__ && window.__KAI_HUB_PARAMS__.supabaseApiUrl) ||
+        window.__KAI_SUPABASE_API_URL__ ||
+        "https://aaukdcbmlfuavavoyawj.supabase.co/functions/v1/gio910-api"
+    ).replace(/\/+$/, "");
+    let base = String(apiBaseOverride !== undefined ? apiBaseOverride : getApiBase()).replace(/\/+$/, "");
+    // v8.4.7: Route Biometric Login & Absen OTP directly to gio910-api (Vercel /api/auth/* proxies to gio910-auth)
+    if (!base && (/^\/api\/auth\/biometric-login(?:$|\?)/i.test(path) || /^\/api\/absen\/otp-request(?:$|\?)/i.test(path))) {
+      base = SUPA_API_DIRECT;
+    }
     const headers = { "Content-Type": "application/json" };
     const ak = getAnonKey();
-    if (ak) {
+    if (ak && (!base || !/gio910-api/i.test(base))) {
       headers["apikey"] = ak;
       headers["Authorization"] = "Bearer " + ak;
+    } else if (ak && /gio910-api/i.test(base)) {
+      headers["apikey"] = ak;
     }
     const tok = tokenOverride || (getSession() || {}).token || "";
-    if (tok && UUID_RE.test(tok)) headers["x-gio-session"] = tok;
+    if (tok && UUID_RE.test(tok)) {
+      headers["x-gio-session"] = tok;
+      if (!/gio910-api/i.test(base)) headers["X-Session-Token"] = tok;
+    }
     const r = await fetch(base + path, {
       method,
       headers,
@@ -483,6 +520,12 @@
         password,
         manifest: m,
       }, "", apiBase);
+      if (res && res.token && window.KAI_UNIFIED_AUTH && typeof window.KAI_UNIFIED_AUTH.syncSession === "function") {
+        window.KAI_UNIFIED_AUTH.syncSession(res.token, res.user, {
+          authMethod: "manual-id-password-zip",
+          expires_at: res.expires_at
+        });
+      }
       return { ...res, offlineMode: false };
     }
     // Offline fallback setelah AES-256-GCM decrypt sukses
@@ -636,7 +679,7 @@
     const opts = typeof optsOrCb === "function" ? { onLevel: optsOrCb } : (optsOrCb || {});
     const { onLevel, onTranscript } = opts;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      throw new Error("Mikrofon tidak didukung peramban ini. Gunakan pilihan 'Muka + Password'.");
+      throw new Error("Mikrofon tidak didukung peramban ini. Gunakan Jalur 2: 'Muka + OTP + ZIP Terenkripsi + Maps'.");
     }
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -895,7 +938,7 @@
     const s = document.createElement("style");
     s.id = "kai-sec-v46-css";
     s.textContent = `
-      .kai-sec-modal{position:fixed;inset:0;z-index:99990;background:rgba(4,9,20,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:14px}
+      .kai-sec-modal{position:fixed;inset:0;z-index:200000;background:rgba(4,9,20,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:14px}
       .kai-sec-modal.is-open{display:flex}
       .kai-sec-card{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:#0e172a;border:1px solid #2b4370;border-radius:16px;color:#e8eefc;box-shadow:0 24px 64px rgba(0,0,0,.6);font-family:system-ui,-apple-system,sans-serif}
       .kai-sec-head{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid #1e3054}
@@ -1049,12 +1092,34 @@
   }
 
   // ---- MODAL BERSAMA ABSEN BERLAPIS ANTI-CURANG (UNTUK HOLDING OS & COPY HUB) ----
-  async function openLayeredAttendanceModal(opts = {}) {
-    ensureModalCss();
-    const sess = getSession();
-    if (!sess || !sess.token) {
-      throw new Error("Silakan login akun terlebih dahulu sebelum melakukan absensi.");
+  // ---- 6. MODAL ABSENSI & GERBANG MASUK BIOMETRIK e-KYC v4.8 (ZERO DOWNGRADE) ----
+  // Jalur 1: Muka (cocok KTP/KIA/Paspor) + Suara (Voiceprint) + Maps (Geofence)
+  // Jalur 2: Muka (cocok KTP/KIA/Paspor) + OTP 6-Digit + ZIP Terenkripsi (PBKDF2/AES-256-GCM) + Maps
+
+  const WORK_LOCS_OFFICIAL = [
+    { code: "LOC-SCBD", name: "Kantor Pusat SCBD Jakarta", lat: -6.2297, lng: 106.8095, radius: 300 },
+    { code: "LOC-GERAI", name: "Gerai Inovasi Olahan Flagship", lat: -6.2088, lng: 106.8456, radius: 250 },
+    { code: "LOC-PROP", name: "Superblok & Site Properti Depok", lat: -6.4025, lng: 106.7942, radius: 400 },
+    { code: "LOC-AGRI", name: "Lahan Kemitraan & Greenhouse Jabar", lat: -6.9175, lng: 107.6191, radius: 800 },
+  ];
+
+  function matchNearestOffice(lat, lng) {
+    let best = null;
+    for (const loc of WORK_LOCS_OFFICIAL) {
+      const d = haversineMeters(loc.lat, loc.lng, lat, lng);
+      if (!best || d < best.distM) best = { ...loc, distM: d, inside: d <= loc.radius };
     }
+    return best;
+  }
+
+  async function openBiometricModalCore(opts = {}) {
+    ensureModalCss();
+    const isEntry = opts.mode === "entry";
+    const sess = getSession();
+    if (!isEntry && (!sess || !sess.token)) {
+      return await openBiometricEntryModal(opts);
+    }
+
     let modal = document.getElementById("kai-layered-att-modal");
     if (modal) modal.remove();
 
@@ -1062,58 +1127,106 @@
     modal.id = "kai-layered-att-modal";
     modal.className = "kai-sec-modal is-open";
     const kind = opts.kind === "out" ? "out" : "in";
+    const titleText = isEntry
+      ? "🛡️ Verifikasi Masuk Biometrik e-KYC (KTP / KIA / Paspor)"
+      : `🛡️ Absen ${kind === "out" ? "Pulang" : "Masuk"} Biometrik e-KYC (KTP / KIA / Paspor)`;
+
     modal.innerHTML = `
-      <div class="kai-sec-card" style="max-width:640px">
+      <div class="kai-sec-card" style="max-width:670px">
         <div class="kai-sec-head">
-          <h3>🛡️ Absen ${kind === "out" ? "Pulang" : "Masuk"} Berlapis Anti-Curang</h3>
+          <h3>${titleText}</h3>
           <button type="button" class="kai-sec-close">✕</button>
         </div>
         <div class="kai-sec-body">
-          <div style="font-size:12px;color:#9fb0d0">Wajib 3 Lapisan: <b>1) Kamera Wajah Live (Liveness)</b> + <b>2) Suara ATAU Password</b> + <b>3) Maps Otomatis Mendeteksi</b>. Unggah foto statis dinonaktifkan.</div>
-          <div id="kla-kyc-banner" style="background:#101d35;border:1px solid #2b4370;border-radius:10px;padding:9px 11px;font-size:12px;color:#9fb0d0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-            <span>Memeriksa status biometrik &amp; e-KYC…</span>
+          <div style="font-size:12px;color:#cbd5e1;line-height:1.55">
+            <b>Standar Keamanan Tinggi (Tanpa Downgrade SSO):</b> Wajah <b>wajib cocok data KTP / KIA / Paspor</b> + <b>Maps/GPS</b>, pilih 1 dari 2 jalur resmi:
+            <div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap">
+              <span style="background:#0e2b23;border:1px solid #175c49;color:#6ee7b7;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700">Jalur 1: Muka (KTP/KIA/Paspor) + Suara + Maps</span>
+              <span style="background:#10253f;border:1px solid #264b7a;color:#7dd3fc;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700">Jalur 2: Muka (KTP/KIA/Paspor) + OTP + ZIP Terenkripsi + Maps</span>
+            </div>
           </div>
+
+          ${isEntry ? `
           <div style="background:#131f36;border:1px solid #22365c;border-radius:10px;padding:11px">
-            <b style="display:block;margin-bottom:6px;color:#7dd3fc">1. Kamera Wajah Live (Anti-Spoof Liveness)</b>
-            <div style="position:relative;height:180px;background:#08101e;border-radius:8px;overflow:hidden;border:1px solid #2b4370;display:flex;align-items:center;justify-content:center">
+            <b style="display:block;margin-bottom:6px;color:#7dd3fc">0. Identitas Akun Personel (ID / Email Terdaftar)</b>
+            <input id="kla-uid-inp" type="text" class="kai-sec-inp" value="${String(opts.prefillId || "").replace(/"/g, "&quot;")}" placeholder="Masukkan ID Akun (mis. OWN1 / D1-01) atau Email terdaftar…" />
+          </div>` : ""}
+
+          <div id="kla-kyc-banner" style="background:#101d35;border:1px solid #2b4370;border-radius:10px;padding:9px 11px;font-size:12px;color:#9fb0d0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <span>${isEntry ? "🪪 Wajah live 128-D akan dicocokkan langsung dengan data <b>KTP / KIA / Paspor</b> terdaftar di Supabase." : "Memeriksa status KTP / KIA / Paspor &amp; Biometrik 128-D…"}</span>
+          </div>
+
+          <div style="background:#131f36;border:1px solid #22365c;border-radius:10px;padding:11px">
+            <b style="display:block;margin-bottom:6px;color:#7dd3fc">1. Muka — Kamera Wajah Live (Liveness + Cocok Data KTP / KIA / Paspor)</b>
+            <div style="position:relative;height:185px;background:#08101e;border-radius:8px;overflow:hidden;border:1px solid #2b4370;display:flex;align-items:center;justify-content:center">
               <video id="kla-vid" autoplay playsinline muted style="display:none;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)"></video>
               <img id="kla-img" style="display:none;width:100%;height:100%;object-fit:cover" alt="Wajah Live" />
-              <div id="kla-cam-ph" style="color:#9fb0d0;font-size:12px;text-align:center;padding:12px">Klik <b>Aktifkan Kamera</b> lalu gerakkan wajah / berkedip.</div>
+              <div id="kla-cam-ph" style="color:#9fb0d0;font-size:12px;text-align:center;padding:12px">Klik <b>Aktifkan Kamera</b> lalu gerakkan wajah / berkedip (Anti-Spoof + 128-D KTP/KIA/Paspor Match).</div>
             </div>
             <div id="kla-live-st" style="font-size:11.5px;color:#fbbf24;margin-top:6px">Menunggu kamera…</div>
             <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
               <button type="button" id="kla-cam-on" class="kai-sec-btn">📷 Aktifkan Kamera</button>
-              <button type="button" id="kla-cam-snap" class="kai-sec-btn" style="display:none;background:#34d399;color:#06281f">✓ Kunci Foto Liveness</button>
+              <button type="button" id="kla-cam-snap" class="kai-sec-btn" style="display:none;background:#34d399;color:#06281f">✓ Kunci Foto Liveness &amp; 128-D</button>
               <button type="button" id="kla-cam-retake" class="kai-sec-btn ghost" style="display:none">↺ Foto Ulang</button>
             </div>
           </div>
 
           <div style="background:#131f36;border:1px solid #22365c;border-radius:10px;padding:11px">
-            <b style="display:block;margin-bottom:6px;color:#7dd3fc">2. Faktor Kedua: Pilih Suara ATAU Password</b>
-            <div style="display:flex;gap:8px;margin-bottom:8px">
-              <button type="button" id="kla-mode-voice" class="kai-sec-btn" style="flex:1">🎙️ Muka + Suara</button>
-              <button type="button" id="kla-mode-pwd" class="kai-sec-btn ghost" style="flex:1">🔐 Muka + Password</button>
+            <b style="display:block;margin-bottom:6px;color:#7dd3fc">2. Pilih Jalur Verifikasi Resmi (Wajib Suara ATAU OTP + ZIP Terenkripsi)</b>
+            <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+              <button type="button" id="kla-mode-voice" class="kai-sec-btn" style="flex:1;min-width:210px">🎙️ Jalur 1: Muka + Suara + Maps</button>
+              <button type="button" id="kla-mode-otpzip" class="kai-sec-btn ghost" style="flex:1;min-width:210px">🔐 Jalur 2: Muka + OTP + ZIP Terenkripsi + Maps</button>
             </div>
+
             <div id="kla-box-voice">
-              <div id="kla-phrase" style="background:#08101e;border:1px solid #2b4370;border-radius:8px;padding:8px 10px;font-family:monospace;font-size:13px;color:#6ee7b7;margin-bottom:8px">Memuat frasa verifikasi…</div>
+              <div id="kla-phrase" style="background:#08101e;border:1px solid #2b4370;border-radius:8px;padding:8px 10px;font-family:monospace;font-size:13px;color:#6ee7b7;margin-bottom:8px">Memuat frasa verifikasi suara…</div>
               <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-                <button type="button" id="kla-rec-btn" class="kai-sec-btn warn">🎙️ Rekam Suara Verifikasi</button>
-                <span id="kla-voice-st" style="font-size:11.5px;color:#9fb0d0">Ucapkan frasa di atas ke mikrofon.</span>
+                <button type="button" id="kla-rec-btn" class="kai-sec-btn warn">🎙️ Rekam Suara Voiceprint</button>
+                <span id="kla-voice-st" style="font-size:11.5px;color:#9fb0d0">Ucapkan frasa di atas dengan jelas ke mikrofon.</span>
               </div>
             </div>
-            <div id="kla-box-pwd" style="display:none">
-              <input id="kla-pwd-inp" type="password" class="kai-sec-inp" placeholder="Masukkan Password akun Anda…" />
+
+            <div id="kla-box-otpzip" style="display:none">
+              <div style="background:#0b1526;border:1px solid #264b7a;border-radius:8px;padding:9px;margin-bottom:8px">
+                <div style="font-size:11.5px;font-weight:700;color:#7dd3fc;margin-bottom:6px">2A. Kode OTP 6 Digit (Email Terdaftar)</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px">
+                  <button type="button" id="kla-send-otp" class="kai-sec-btn warn" style="font-size:11.5px;padding:7px 12px">📧 Kirim Kode OTP ke Email</button>
+                  <span id="kla-otp-st" style="font-size:11px;color:#9fb0d0">Klik untuk mengirim OTP 6 digit berlaku 5 menit.</span>
+                </div>
+                <input id="kla-otp-inp" type="text" inputmode="numeric" maxlength="6" class="kai-sec-inp" placeholder="Masukkan 6 digit kode OTP dari email…" />
+              </div>
+
+              <div style="background:#0b1526;border:1px solid #264b7a;border-radius:8px;padding:9px">
+                <div style="font-size:11.5px;font-weight:700;color:#7dd3fc;margin-bottom:6px">2B. File ZIP Terenkripsi (PBKDF2 + AES-256-GCM + HMAC)</div>
+                <input id="kla-zip-file" type="file" accept=".zip" class="kai-sec-inp" style="padding:7px;margin-bottom:6px" />
+                <input id="kla-zip-pwd" type="password" class="kai-sec-inp" placeholder="Kata sandi dekripsi file ZIP terenkripsi…" />
+                <div id="kla-zip-st" style="font-size:11px;color:#9fb0d0;margin-top:5px">Unggah file <code>.zip</code> akses terenkripsi akun Anda.</div>
+              </div>
             </div>
           </div>
 
           <div style="background:#131f36;border:1px solid #22365c;border-radius:10px;padding:11px">
-            <b style="display:block;margin-bottom:4px;color:#7dd3fc">3. Maps Otomatis Mendeteksi</b>
-            <div id="kla-gps-st" style="font-size:12px;color:#93c5fd">📍 Maps otomatis mendeteksi koordinat Anda…</div>
-            <input id="kla-note" type="text" class="kai-sec-inp" style="margin-top:8px" value="${String(opts.defaultNote || "").replace(/"/g, "&quot;")}" placeholder="Catatan lokasi tambahan / keperluan (mis. WFH Depok / Klien)…" />
+            <b style="display:block;margin-bottom:6px;color:#7dd3fc">3. Maps / GPS Geofence (Kantor Virtual vs Tab Lokasi Luar Kantor)</b>
+            <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+              <button type="button" id="kla-loc-m1" class="kai-sec-btn" style="flex:1;font-size:12px">📡 Auto-GPS Satelit</button>
+              <button type="button" id="kla-loc-m2" class="kai-sec-btn ghost" style="flex:1;font-size:12px">🌐 Auto-Maps Jaringan</button>
+            </div>
+            <div id="kla-gps-st" style="font-size:12px;color:#93c5fd">📍 Mendeteksi koordinat GPS &amp; 4 Geofence Kantor resmi PT GIO910…</div>
+            <div id="kla-vo-hint" style="font-size:11.5px;margin-top:5px;padding:6px 9px;border-radius:7px;background:#08101e;border:1px solid #22365c;color:#cbd5e1">
+              Menentukan status tampilan Kantor Virtual vs Tab Lokasi…
+            </div>
+            <div id="kla-gps-map-link" style="font-size:11px;margin-top:4px;color:#7dd3fc"></div>
+            <input id="kla-note" type="text" class="kai-sec-inp" style="margin-top:8px" value="${String(opts.defaultNote || "").replace(/"/g, "&quot;")}" placeholder="Catatan lokasi / keperluan (mis. Kantor Pusat SCBD / Dinas Klien / WFH)…" />
           </div>
 
-          <div id="kla-err" style="font-size:12px;color:#fca5a5"></div>
-          <button type="button" id="kla-submit" class="kai-sec-btn" style="width:100%;padding:12px">🛡️ Verifikasi Berlapis &amp; Kirim Absen ${kind === "out" ? "Pulang" : "Masuk"}</button>
+          <div id="kla-err" style="font-size:12px;color:#fca5a5;line-height:1.5"></div>
+          <button type="button" id="kla-submit" class="kai-sec-btn" style="width:100%;padding:12px">${isEntry ? "🛡️ Verifikasi Biometrik e-KYC &amp; Masuk + Absen" : `🛡️ Verifikasi Biometrik e-KYC &amp; Kirim Absen ${kind === "out" ? "Pulang" : "Masuk"}`}</button>
+
+          ${isEntry ? `
+          <div style="border-top:1px solid #22365c;padding-top:9px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:#94a3b8">
+            <span>Belum mendaftarkan KTP/KIA/Paspor atau file ZIP terenkripsi?</span>
+            <button type="button" id="kla-first-enroll" class="kai-sec-btn ghost" style="padding:5px 10px;font-size:11px">🪪 Masuk Pendaftaran Awal KTP/KIA/Paspor →</button>
+          </div>` : ""}
         </div>
       </div>
     `;
@@ -1136,64 +1249,162 @@
       if (stopLiveness) { stopLiveness(); stopLiveness = null; }
       if (camStream) { camStream.getTracks().forEach((t) => t.stop()); camStream = null; }
       if (voiceRec) { voiceRec.cancel(); voiceRec = null; }
-      if (stopGps) { stopGps(); }
+      if (stopGps) { try { stopGps(); } catch (_) {} }
     };
     const close = () => { cleanup(); modal.remove(); };
     modal.addEventListener("click", (ev) => { if (ev.target === modal) close(); });
     modal.querySelector(".kai-sec-close").addEventListener("click", close);
 
-    const stopGps = autoDetectGps((g) => {
-      const st = modal.querySelector("#kla-gps-st");
-      if (g.status === "ready") {
-        gpsState = g;
-        st.style.color = g.outsideOffice ? "#fbbf24" : "#6ee7b7";
-        st.textContent = `✓ Maps Terdeteksi Otomatis: ${g.lat.toFixed(5)}, ${g.lng.toFixed(5)} · ${g.lokasiLabel}`;
-      } else if (g.status === "error") {
-        st.style.color = "#fbbf24";
-        st.textContent = "⚠️ " + g.error;
-      }
-    });
+    const firstEnrollBtn = modal.querySelector("#kla-first-enroll");
+    if (firstEnrollBtn) {
+      firstEnrollBtn.onclick = () => {
+        close();
+        try {
+          if (window.KAI_ACCESS_HUB && typeof window.KAI_ACCESS_HUB.openInitialKycOnboarding === "function") {
+            window.KAI_ACCESS_HUB.openInitialKycOnboarding();
+            return;
+          }
+        } catch (_) {}
+        const gate = document.getElementById("login-gate");
+        if (gate) gate.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+    }
 
-    fetchVoiceChallenge(sess.token).then((c) => {
+    function applyLocResult(g, methodLabel) {
+      const st = modal.querySelector("#kla-gps-st");
+      const ml = modal.querySelector("#kla-gps-map-link");
+      const vh = modal.querySelector("#kla-vo-hint");
+      if (g.status === "ready" && g.lat != null && g.lng != null) {
+        const nearest = matchNearestOffice(g.lat, g.lng);
+        const insideAny = Boolean(nearest && nearest.inside);
+        const distFmt = nearest ? (nearest.distM >= 1000 ? (nearest.distM / 1000).toFixed(2) + " km" : nearest.distM + " m") : "";
+        const lbl = insideAny
+          ? `${nearest.name} (${nearest.distM} m · ${nearest.code})`
+          : (g.lokasiLabel || `Luar Kantor (${distFmt} dari ${nearest ? nearest.name : "Kantor"})`);
+        gpsState = { ...g, outsideOffice: !insideAny, distanceM: nearest ? nearest.distM : g.distanceM, lokasiLabel: lbl, methodLabel, workMode: insideAny ? `WFO ${nearest.name}` : "Luar Kantor / Remote" };
+        if (st) {
+          st.style.color = insideAny ? "#6ee7b7" : "#fbbf24";
+          st.textContent = `✓ [${methodLabel}] ${g.lat.toFixed(5)}, ${g.lng.toFixed(5)} · ${lbl}`;
+        }
+        if (vh) {
+          if (insideAny) {
+            vh.style.borderColor = "#175c49";
+            vh.style.background = "#0b241d";
+            vh.style.color = "#6ee7b7";
+            vh.innerHTML = `🏢 <b>DI DALAM KANTOR (${nearest.name})</b> — Anda akan <b>tampil aktif di Denah Kantor Virtual</b>.`;
+          } else {
+            vh.style.borderColor = "#5c4814";
+            vh.style.background = "#2a220e";
+            vh.style.color = "#fbbf24";
+            vh.innerHTML = `📍 <b>DI LUAR KANTOR (${distFmt} dari ${nearest ? nearest.name : "Kantor"})</b> — <b>TIDAK tampil di Kantor Virtual</b>, tercatat pada <b>Tab Lokasi (Luar Kantor)</b>.`;
+          }
+        }
+        if (ml) {
+          ml.innerHTML = `<a href="https://maps.google.com/?q=${g.lat},${g.lng}" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;text-decoration:underline">🗺️ Buka titik koordinat di Google Maps ↗</a>`;
+        }
+      } else if (g.status === "error") {
+        if (st) { st.style.color = "#fbbf24"; st.textContent = "⚠️ " + g.error + " — Klik Auto-Maps Jaringan jika GPS browser diblokir."; }
+      }
+    }
+
+    async function runNetworkAutoLocation() {
+      const st = modal.querySelector("#kla-gps-st");
+      if (st) { st.style.color = "#93c5fd"; st.textContent = "🌐 Auto-Maps Jaringan sedang mendeteksi posisi…"; }
+      const providers = [
+        async () => {
+          const r = await fetch("https://ipapi.co/json/");
+          const j = await r.json();
+          if (j && j.latitude && j.longitude) return { lat: Number(j.latitude), lng: Number(j.longitude), city: [j.city, j.region].filter(Boolean).join(", ") };
+          return null;
+        },
+        async () => {
+          const r = await fetch("https://ipwho.is/");
+          const j = await r.json();
+          if (j && j.success && j.latitude && j.longitude) return { lat: Number(j.latitude), lng: Number(j.longitude), city: [j.city, j.region].filter(Boolean).join(", ") };
+          return null;
+        },
+      ];
+      for (const fn of providers) {
+        try {
+          const res = await fn();
+          if (res) {
+            const nearest = matchNearestOffice(res.lat, res.lng);
+            applyLocResult({
+              status: "ready",
+              lat: Number(res.lat.toFixed(6)),
+              lng: Number(res.lng.toFixed(6)),
+              accuracy: 500,
+              distanceM: nearest ? nearest.distM : 0,
+              outsideOffice: !(nearest && nearest.inside),
+              lokasiLabel: res.city ? `Luar Kantor · ${res.city}` : "Auto-Maps Jaringan",
+              source: "auto-network-maps",
+              autoDetectedMaps: true,
+            }, "Auto-Maps Jaringan");
+            return;
+          }
+        } catch (_) {}
+      }
+      if (st) { st.style.color = "#fca5a5"; st.textContent = "❌ Gagal mendeteksi lokasi jaringan. Aktifkan izin GPS pada browser Anda."; }
+    }
+
+    let stopGps = autoDetectGps((g) => applyLocResult(g, "Auto-GPS Satelit"));
+    const m1Btn = modal.querySelector("#kla-loc-m1");
+    const m2Btn = modal.querySelector("#kla-loc-m2");
+    if (m1Btn) m1Btn.onclick = () => {
+      m1Btn.classList.remove("ghost");
+      if (m2Btn) m2Btn.classList.add("ghost");
+      if (stopGps) { try { stopGps(); } catch (_) {} }
+      stopGps = autoDetectGps((g) => applyLocResult(g, "Auto-GPS Satelit"));
+    };
+    if (m2Btn) m2Btn.onclick = () => {
+      m2Btn.classList.remove("ghost");
+      if (m1Btn) m1Btn.classList.add("ghost");
+      if (stopGps) { try { stopGps(); } catch (_) {} stopGps = null; }
+      runNetworkAutoLocation();
+    };
+
+    fetchVoiceChallenge(sess && sess.token ? sess.token : undefined).then((c) => {
       challenge = c;
       const pEl = modal.querySelector("#kla-phrase");
       if (pEl) pEl.textContent = `Ucapkan: "${c.phrase}"`;
     });
 
-    (async () => {
-      const bEl = modal.querySelector("#kla-kyc-banner");
-      try {
-        const res = await apiCall("GET", "/api/kyc/me", undefined, sess.token);
-        kycInfo = res && res.kyc ? res.kyc : null;
-        if (kycInfo && kycInfo.faceEnrolled) {
-          if (window.__KAI_KYC__ && window.__KAI_KYC__.ensureFaceModels) {
-            window.__KAI_KYC__.ensureFaceModels().catch(() => {});
+    if (window.__KAI_KYC__ && window.__KAI_KYC__.ensureFaceModels) {
+      window.__KAI_KYC__.ensureFaceModels().catch(() => {});
+    }
+
+    if (!isEntry && sess && sess.token) {
+      (async () => {
+        const bEl = modal.querySelector("#kla-kyc-banner");
+        try {
+          const res = await apiCall("GET", "/api/kyc/me", undefined, sess.token);
+          kycInfo = res && res.kyc ? res.kyc : null;
+          const hasDoc = Boolean(kycInfo && kycInfo.docType && kycInfo.kycStatus !== "unregistered" && kycInfo.kycStatus !== "rejected");
+          if (hasDoc) {
+            if (bEl) {
+              bEl.style.borderColor = "#175c49";
+              bEl.style.background = "#0b241d";
+              bEl.style.color = "#6ee7b7";
+              bEl.innerHTML = `<span>🔒 <b>e-KYC ${kycInfo.docType} Aktif</b> — Wajah 128-D vs ${kycInfo.docType} ✓ · Voiceprint ${kycInfo.voiceEnrolled ? "✓" : "Belum"} · Status: <b>${kycInfo.kycStatus}</b></span>`;
+            }
+          } else if (bEl) {
+            bEl.style.borderColor = "#b91c1c";
+            bEl.style.background = "#2b1414";
+            bEl.style.color = "#fca5a5";
+            bEl.innerHTML = `<span>⚠️ <b>KTP / KIA / Paspor Belum Terdaftar!</b> Wajah wajib cocok data KTP/KIA/Paspor resmi agar absensi disetujui.</span><button type="button" id="kla-open-kyc-btn" class="kai-sec-btn warn" style="padding:5px 10px;font-size:11.5px">🪪 Daftar KTP/KIA/Paspor</button>`;
+            const kbtn = bEl.querySelector("#kla-open-kyc-btn");
+            if (kbtn) {
+              kbtn.onclick = () => {
+                close();
+                if (window.__KAI_KYC__ && window.__KAI_KYC__.openKycEnrollmentModal) {
+                  window.__KAI_KYC__.openKycEnrollmentModal("doc");
+                }
+              };
+            }
           }
-          if (bEl) {
-            bEl.style.borderColor = "#175c49";
-            bEl.style.background = "#0b241d";
-            bEl.style.color = "#6ee7b7";
-            bEl.innerHTML = `<span>🔒 <b>Biometrik 1:1 Aktif</b> — Wajah ${kycInfo.faceEnrolled ? "✓" : "✗"} · Voiceprint ${kycInfo.voiceEnrolled ? "✓" : "Belum"} · Status e-KYC: <b>${kycInfo.kycStatus}</b></span>`;
-          }
-        } else if (bEl) {
-          bEl.style.borderColor = "#5b4a17";
-          bEl.style.background = "#2a2113";
-          bEl.style.color = "#fbbf24";
-          bEl.innerHTML = `<span>⚠️ <b>Masa Transisi (Belum KYC):</b> Anda tetap dapat absen hari ini. Segera daftarkan Wajah, Suara &amp; KTP/KIA/Passport.</span><button type="button" id="kla-open-kyc-btn" class="kai-sec-btn warn" style="padding:5px 10px;font-size:11.5px">🪪 Daftar e-KYC</button>`;
-          const kbtn = bEl.querySelector("#kla-open-kyc-btn");
-          if (kbtn) {
-            kbtn.onclick = () => {
-              close();
-              if (window.__KAI_KYC__ && window.__KAI_KYC__.openKycEnrollmentModal) {
-                window.__KAI_KYC__.openKycEnrollmentModal("face");
-              }
-            };
-          }
-        }
-      } catch (_) {
-        if (bEl) bEl.style.display = "none";
-      }
-    })();
+        } catch (_) {}
+      })();
+    }
 
     const vid = modal.querySelector("#kla-vid");
     const img = modal.querySelector("#kla-img");
@@ -1234,16 +1445,14 @@
         faceEmbedding = null;
         if (window.__KAI_KYC__ && window.__KAI_KYC__.extractLiveFaceDescriptor) {
           liveSt.style.color = "#93c5fd";
-          liveSt.textContent = "Mengekstrak vektor wajah 128-D…";
+          liveSt.textContent = "Mengekstrak vektor wajah 128-D untuk pencocokan KTP/KIA/Paspor…";
           try {
             const ext = await window.__KAI_KYC__.extractLiveFaceDescriptor(cap.canvas || cap.dataUrl);
-            if (ext && ext.ok && ext.embedding) {
-              faceEmbedding = ext.embedding;
-            }
+            if (ext && ext.ok && ext.embedding) faceEmbedding = ext.embedding;
           } catch (_) {}
         }
-        if (kycInfo && kycInfo.faceEnrolled && !faceEmbedding) {
-          throw new Error("Wajah belum terbaca oleh detektor 128-D. Hadapkan wajah ke kamera dengan pencahayaan cukup lalu ulangi.");
+        if (!faceEmbedding) {
+          throw new Error("Vektor wajah 128-D belum terbaca untuk pencocokan KTP/KIA/Paspor. Hadapkan wajah ke kamera dengan pencahayaan cukup lalu coba lagi.");
         }
         img.src = faceData;
         img.style.display = "block";
@@ -1251,7 +1460,7 @@
         btnSnap.style.display = "none";
         btnRetake.style.display = "inline-flex";
         liveSt.style.color = "#6ee7b7";
-        liveSt.textContent = `✓ Foto wajah live dikunci (Liveness ${livenessScore.toFixed(1)}${faceEmbedding ? " · 128-D Biometrik Siap" : ""})`;
+        liveSt.textContent = `✓ Wajah live dikunci (Liveness ${livenessScore.toFixed(1)} · 128-D KTP/KIA/Paspor Match Siap)`;
         if (stopLiveness) { stopLiveness(); stopLiveness = null; }
         if (camStream) { camStream.getTracks().forEach((t) => t.stop()); camStream = null; }
       } catch (e) {
@@ -1271,23 +1480,51 @@
     };
 
     const mVoice = modal.querySelector("#kla-mode-voice");
-    const mPwd = modal.querySelector("#kla-mode-pwd");
+    const mOtpZip = modal.querySelector("#kla-mode-otpzip");
     const bVoice = modal.querySelector("#kla-box-voice");
-    const bPwd = modal.querySelector("#kla-box-pwd");
+    const bOtpZip = modal.querySelector("#kla-box-otpzip");
     mVoice.onclick = () => {
       secondFactorType = "voice";
       mVoice.className = "kai-sec-btn";
-      mPwd.className = "kai-sec-btn ghost";
+      mOtpZip.className = "kai-sec-btn ghost";
       bVoice.style.display = "block";
-      bPwd.style.display = "none";
+      bOtpZip.style.display = "none";
     };
-    mPwd.onclick = () => {
-      secondFactorType = "password";
-      mPwd.className = "kai-sec-btn";
+    mOtpZip.onclick = () => {
+      secondFactorType = "otp_zip";
+      mOtpZip.className = "kai-sec-btn";
       mVoice.className = "kai-sec-btn ghost";
-      bPwd.style.display = "block";
+      bOtpZip.style.display = "block";
       bVoice.style.display = "none";
     };
+
+    const sendOtpBtn = modal.querySelector("#kla-send-otp");
+    const otpSt = modal.querySelector("#kla-otp-st");
+    if (sendOtpBtn) {
+      sendOtpBtn.onclick = async () => {
+        modal.querySelector("#kla-err").textContent = "";
+        const uidVal = isEntry ? (modal.querySelector("#kla-uid-inp")?.value || "").trim() : "";
+        if (isEntry && !uidVal) {
+          modal.querySelector("#kla-err").textContent = "Masukkan ID Akun / Email terlebih dahulu sebelum mengirim OTP.";
+          return;
+        }
+        sendOtpBtn.disabled = true;
+        sendOtpBtn.textContent = "Mengirim OTP…";
+        try {
+          const r = await apiCall("POST", "/api/absen/otp-request", isEntry ? { id: uidVal } : {}, sess && sess.token ? sess.token : undefined);
+          if (otpSt) {
+            otpSt.style.color = "#6ee7b7";
+            otpSt.textContent = r.message || `✓ OTP 6 digit terkirim ke ${r.maskedEmail || "email terdaftar"}.`;
+          }
+          sendOtpBtn.textContent = "↺ Kirim Ulang OTP";
+        } catch (e) {
+          if (otpSt) { otpSt.style.color = "#fca5a5"; otpSt.textContent = e.message || String(e); }
+          sendOtpBtn.textContent = "📧 Kirim Kode OTP ke Email";
+        } finally {
+          sendOtpBtn.disabled = false;
+        }
+      };
+    }
 
     const recBtn = modal.querySelector("#kla-rec-btn");
     const voiceSt = modal.querySelector("#kla-voice-st");
@@ -1307,7 +1544,7 @@
           });
         } catch (e) {
           voiceRec = null;
-          recBtn.textContent = "🎙️ Rekam Suara Verifikasi";
+          recBtn.textContent = "🎙️ Rekam Suara Voiceprint";
           recBtn.className = "kai-sec-btn warn";
           modal.querySelector("#kla-err").textContent = e.message || String(e);
         }
@@ -1322,7 +1559,7 @@
           voiceSt.textContent = `✓ Suara terverifikasi (RMS ${res.voiceEnergy} · #${res.voiceDigest.slice(0, 8)})`;
         } catch (e) {
           voiceRec = null;
-          recBtn.textContent = "🎙️ Rekam Suara Verifikasi";
+          recBtn.textContent = "🎙️ Rekam Suara Voiceprint";
           recBtn.className = "kai-sec-btn warn";
           modal.querySelector("#kla-err").textContent = e.message || String(e);
         }
@@ -1333,13 +1570,16 @@
       modal.querySelector("#kla-submit").onclick = async () => {
         const errEl = modal.querySelector("#kla-err");
         errEl.textContent = "";
-        if (!faceData) { errEl.textContent = "Ambil foto wajah via kamera live terlebih dahulu."; return; }
-        const note = modal.querySelector("#kla-note").value.trim();
-        if (gpsState.lat == null && note.length < 6) {
-          errEl.textContent = "Lokasi GPS belum terdeteksi; izinkan GPS atau isi catatan lokasi min. 6 huruf.";
+        const uidVal = isEntry ? (modal.querySelector("#kla-uid-inp")?.value || "").trim() : String((sess && sess.user && (sess.user.ID || sess.user.user_code || sess.user.email)) || "");
+        if (isEntry && !uidVal) { errEl.textContent = "Masukkan ID akun (mis. OWN1) atau Email terdaftar."; return; }
+        if (!faceData || !faceEmbedding) { errEl.textContent = "Ambil foto wajah live (Liveness + 128-D KTP/KIA/Paspor) terlebih dahulu."; return; }
+        if (gpsState.lat == null || gpsState.lng == null) {
+          errEl.textContent = "Maps / GPS wajib aktif agar status Di Kantor Virtual vs Tab Lokasi (Luar Kantor) terverifikasi.";
           return;
         }
+        const note = modal.querySelector("#kla-note").value.trim();
         const payload = {
+          id: uidVal || undefined,
           jenis: kind,
           kind,
           faceImage: faceData,
@@ -1350,13 +1590,15 @@
           lat: gpsState.lat,
           lng: gpsState.lng,
           autoDetectedMaps: true,
-          outsideOffice: Boolean(gpsState.outsideOffice || gpsState.lat == null),
-          workMode: gpsState.outsideOffice ? "Luar Kantor / Remote" : "WFO Kantor Pusat",
+          outsideOffice: Boolean(gpsState.outsideOffice),
+          workMode: gpsState.workMode || (gpsState.outsideOffice ? "Luar Kantor / Remote" : "WFO Kantor Pusat"),
           locationNote: note,
           lokasi: note || gpsState.lokasiLabel || "Kantor Pusat SCBD",
+          autoCheckIn: true,
         };
+
         if (secondFactorType === "voice") {
-          if (!voiceResult) { errEl.textContent = "Rekam suara verifikasi terlebih dahulu."; return; }
+          if (!voiceResult) { errEl.textContent = "Rekam suara verifikasi (Voiceprint) terlebih dahulu."; return; }
           payload.voicePhrase = (challenge && challenge.phrase) || "GIO910 HADIR";
           payload.voiceDigest = voiceResult.voiceDigest;
           payload.voiceEnergy = voiceResult.voiceEnergy;
@@ -1366,31 +1608,88 @@
             payload.voiceChallengeSig = challenge.sig;
             payload.voiceChallengeExpiresAt = challenge.expiresAt;
           }
-        } else {
-          const pwd = modal.querySelector("#kla-pwd-inp").value;
-          if (!pwd) { errEl.textContent = "Masukkan Password akun Anda."; return; }
-          payload.password = pwd;
+        } else if (secondFactorType === "otp_zip") {
+          const otp = (modal.querySelector("#kla-otp-inp")?.value || "").trim();
+          if (!/^\d{6}$/.test(otp)) { errEl.textContent = "Masukkan kode OTP 6 digit dari email Anda."; return; }
+          const zipInput = modal.querySelector("#kla-zip-file");
+          const zipFile = zipInput && zipInput.files && zipInput.files[0];
+          const zipPwd = (modal.querySelector("#kla-zip-pwd")?.value || "");
+          if (!zipFile) { errEl.textContent = "Unggah file ZIP terenkripsi (.zip) akun Anda."; return; }
+          if (!zipPwd) { errEl.textContent = "Masukkan kata sandi dekripsi file ZIP terenkripsi."; return; }
+          const zipSt = modal.querySelector("#kla-zip-st");
+          try {
+            if (zipSt) { zipSt.style.color = "#93c5fd"; zipSt.textContent = "Mendekripsi & memverifikasi integritas file ZIP (PBKDF2/AES-256-GCM)…"; }
+            const parsed = await parseAndVerifyEncryptedLoginZip(zipFile, uidVal, zipPwd);
+            payload.otp = otp;
+            payload.zipManifest = parsed.manifest;
+            if (zipSt) { zipSt.style.color = "#6ee7b7"; zipSt.textContent = `✓ ZIP terenkripsi terverifikasi (${parsed.manifest.zipKeyId})`; }
+          } catch (ze) {
+            if (zipSt) { zipSt.style.color = "#fca5a5"; zipSt.textContent = ze.message || String(ze); }
+            errEl.textContent = ze.message || String(ze);
+            return;
+          }
         }
+
         const subBtn = modal.querySelector("#kla-submit");
         subBtn.disabled = true;
-        subBtn.textContent = "Memverifikasi ke Supabase…";
+        subBtn.textContent = "Memverifikasi Biometrik e-KYC ke Supabase…";
         try {
-          const endpoint = opts.endpoint || "/api/absen";
-          const res = await apiCall("POST", endpoint, payload, sess.token);
+          const endpoint = isEntry ? "/api/auth/biometric-login" : (opts.endpoint || "/api/absen");
+          const res = await apiCall("POST", endpoint, payload, isEntry ? undefined : sess.token);
+          if (isEntry && res && res.token && res.user) {
+            try {
+              const tok = res.token;
+              const usr = res.user || {};
+              const payloadSess = { token: tok, user: usr, authMethod: res.authMethod || "biometric-ekyc", ts: Date.now() };
+              try {
+                sessionStorage.setItem("hi_session_v1", JSON.stringify(payloadSess));
+                localStorage.setItem("gio910_shared_session_v1", JSON.stringify(payloadSess));
+                localStorage.setItem("gio_session_token", tok);
+                localStorage.setItem("kai_session_token", tok);
+                localStorage.setItem("gio910_session", tok);
+                localStorage.setItem("rcos_session_token", tok);
+                localStorage.setItem("rcos_session_user", JSON.stringify(usr));
+                localStorage.setItem("kai_copyhub_admin_sess_v1", JSON.stringify(payloadSess));
+              } catch (_) {}
+              if (window.KAI_UNIFIED_AUTH && typeof window.KAI_UNIFIED_AUTH.syncSession === "function") {
+                window.KAI_UNIFIED_AUTH.syncSession(tok, usr, res.authMethod || "biometric-ekyc");
+              }
+              try {
+                const g84 = document.getElementById("gioV84Gate");
+                if (g84) g84.remove();
+              } catch (_) {}
+              window.dispatchEvent(new CustomEvent("kai-session-change", { detail: { token: res.token, user: res.user } }));
+              window.dispatchEvent(new CustomEvent("kai-auth-changed", { detail: { token: res.token, user: res.user } }));
+            } catch (_) {}
+            if (res.absensi && typeof window.__KAI_PUSH_ATTENDANCE_ROW__ === "function") {
+              window.__KAI_PUSH_ATTENDANCE_ROW__(res.absensi);
+            }
+            if (typeof opts.onSuccess === "function") opts.onSuccess(res);
+          }
           close();
           resolve(res);
         } catch (e) {
           subBtn.disabled = false;
-          subBtn.textContent = `🛡️ Verifikasi Berlapis & Kirim Absen ${kind === "out" ? "Pulang" : "Masuk"}`;
+          subBtn.textContent = isEntry
+            ? "🛡️ Verifikasi Biometrik e-KYC & Masuk + Absen"
+            : `🛡️ Verifikasi Biometrik e-KYC & Kirim Absen ${kind === "out" ? "Pulang" : "Masuk"}`;
           errEl.textContent = e.message || String(e);
         }
       };
-      modal.querySelector(".kai-sec-close").addEventListener("click", () => reject(new Error("Absensi dibatalkan.")));
+      modal.querySelector(".kai-sec-close").addEventListener("click", () => reject(new Error("Verifikasi dibatalkan.")));
     });
   }
 
+  async function openLayeredAttendanceModal(opts = {}) {
+    return await openBiometricModalCore({ ...(opts || {}), mode: "attendance" });
+  }
+
+  async function openBiometricEntryModal(opts = {}) {
+    return await openBiometricModalCore({ ...(opts || {}), mode: "entry" });
+  }
+
   window.__KAI_SECURITY__ = {
-    version: "v4.7",
+    version: "v4.8-biometric-ekyc",
     get API_BASE() { return getApiBase(); },
     OFFICE_LAT,
     OFFICE_LNG,
@@ -1416,5 +1715,6 @@
     autoDetectGps,
     openPasswordZipModal,
     openLayeredAttendanceModal,
+    openBiometricEntryModal,
   };
 })();

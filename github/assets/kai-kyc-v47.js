@@ -73,7 +73,7 @@
       location.hostname === "127.0.0.1" ||
       location.protocol === "file:";
     const sec = getSec();
-    const base = !isLocalHost ? "" : (sec && sec.API_BASE) || "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-api";
+    const base = !isLocalHost ? "" : (sec && sec.API_BASE) || "https://aaukdcbmlfuavavoyawj.supabase.co/functions/v1/gio910-api";
     if (base) {
       const ak = String(
         (window.__KAI_HUB_PARAMS__ && window.__KAI_HUB_PARAMS__.supabaseAnonKey) ||
