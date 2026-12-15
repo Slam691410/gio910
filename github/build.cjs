@@ -19,6 +19,7 @@ const OUT = path.join(ROOT, "dist-vercel");
 // Assets managed via live Zero-Trust Supabase `gio_web_assets` or serverless lambdas.
 // They MUST NOT be copied into dist-vercel/ so Vercel executes [[rewrites]].
 const REWRITE_MANAGED_PATHS = new Set([
+  "index.html",
   "copy-hub.html",
   "ekosistem.html",
   "manifest.webmanifest",
