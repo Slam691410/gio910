@@ -74,7 +74,7 @@ jobs:
           # Catatan: Cloudflare (gio910.biz.id) memblokir IP GitHub Actions (403 bot),
           # jadi kegagalan HANYA dihitung dari ORIGIN Vercel yang selalu terbuka.
           gagal=0
-          for p in / /portal.html /login.html /kendali.html /iklan.html /zoom.html /member-buku.html /info.html ; do
+          for p in / /portal.html /login.html /kendali.html /iklan.html /zoom.html /member-buku.html /info.html /Gerai-GIO910.html /Preview-Ebook.html /layar.html ; do
             c=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 "https://gio910gerai.vercel.app$p" || echo 000)
             echo "origin $p -> $c"
             [ "$c" = "200" ] || gagal=1
