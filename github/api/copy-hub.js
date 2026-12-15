@@ -1,7 +1,6 @@
 "use strict";
 
 const { applyZeroTrustCors } = require("../lib/zero-trust");
-const currentWebBundle = require("../lib/copyhub-web-payload.json");
 
 const SUPABASE_URL = (
   process.env.KAI_SUPABASE_URL || "https://dttclgkjfiwcovvqrckw.supabase.co"
@@ -27,14 +26,6 @@ module.exports = async function handler(req, res) {
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.setHeader("Cache-Control", "no-store, must-revalidate");
     let html = String(rows[0].body || "");
-    // Preserve the live v46 UI and its access controls; replace only its stale
-    // embedded web source map with the scanned, repository-synchronized map.
-    const marker = /(<script\b[^>]*\bid=["']kai-bundle-web["'][^>]*>)([\s\S]*?)(<\/script\s*>)/i;
-    if (!marker.test(html) || typeof currentWebBundle !== "string" || !currentWebBundle) {
-      res.status(502).send("Paket Copy Hub belum siap; silakan coba lagi.");
-      return;
-    }
-    html = html.replace(marker, (_all, open, _old, close) => open + currentWebBundle + close);
     if (!html.includes("kai-access.js")) {
       html = html.replace(
         /(<script[^>]*kai-security-v46\.js[^>]*><\/script>)/i,
