@@ -298,7 +298,27 @@ destination = "/api/connectors?sub=asset&name=parameter.html"
 
 [[rewrites]]
 source = "/portal.html"
-destination = "/api/connectors?sub=asset&name=portal.html"
+destination = "/api/connectors?sub=asset&name=index.html"
+
+[[rewrites]]
+source = "/index.html"
+destination = "/api/connectors?sub=asset&name=index.html"
+
+[[rewrites]]
+source = "/"
+destination = "/api/connectors?sub=asset&name=index.html"
+
+[[rewrites]]
+source = "/organisasi.html"
+destination = "/api/connectors?sub=asset&name=organisasi.html"
+
+[[rewrites]]
+source = "/lokal.html"
+destination = "/api/connectors?sub=asset&name=lokal.html"
+
+[[rewrites]]
+source = "/login.html"
+destination = "/api/connectors?sub=asset&name=index.html"
 
 [[rewrites]]
 source = "/assets/kai-app.js"
