@@ -1,51 +1,48 @@
-# GIO910 - GERAI INOVASI OLAHAN · Holding Investasi & Kantor AI
+# GIO910 web source (`github/`)
 
-> **DARI PROSES INOVASI GAPAI KESEMPURNAAN**
+This directory contains the Vercel-facing source tree: static pages and assets, 12 serverless API handlers, the Copy Hub download map, tests, and scripts for alternate distribution targets. It is versioned with the rest of the repository; do not initialize or push this folder as a separate repository.
 
-Arsitektur produksi resmi berjalan **100% di atas Supabase + Vercel + 13 Konektor Terpadu** (tidak lagi menggunakan Google Apps Script ataupun Cloudflare). Seluruh kode dikelola lewat **1 (satu) repository GitHub**, lalu Vercel dan Supabase menyajikan semua portal, API, konektor, dan target Web3 secara serentak:
+> **Source snapshot, not production attestation.** A green local build does not prove that Vercel is connected to this branch, that Supabase is healthy, that secrets exist, or that external pages are current. Check each provider's live project before operational decisions.
 
-- **`index.html` + `pages/` + `assets/`** — **Portal Utama** (*Holding Investasi — Portal Terpadu Kantor AI & Sistem Kerja*, 4 Lantai · 42 Ruang · 277 Meja: 259 SDM + 18 Agent AI).
-- **`api/` + `vercel.toml`** — **Vercel Serverless & Edge Routing** (`/api/connectors`, `/api/copy-hub`, `/api/app-js`, `/api/enhancements`, `/api/installer`, plus rewrites & custom domain routing).
-- **Supabase (`dttclgkjfiwcovvqrckw` · Edge Function `gio910-api`)** — **Database Postgres (128 Tabel FORCE RLS + Realtime WS), Auth OTP/PIN, RLS, Storage, Audit Log SHA-256 & 13 Konektor Ekosistem** (`12 Aktif`: Google Drive, Sheets, Docs, Slides, Calendar, Gmail, Figma, Notion, Linear, Supabase, Vercel, WordPress; `1 Nonaktif/Dijeda`: Dropbox).
-- **`copy-hub.html`** — **Copy Hub Mandiri & Pusat Parameter Terpadu** (*Panduan 5 Mode Web2/Web3 berbasis Supabase + Vercel, Parameter Live tersinkron ke Supabase, Builder ZIP, Live Chat WIB, Formulir Member `MEMBER30`, & Modul SEO/AdSense*).
-- **`dao/`** — **Hybrid DAO (`dao-hybrid-widget.html` + `dao-hybrid-sync.ts`)** & modul opsional **Full DAO** (`Gio910Token.sol`, `Gio910Governor.sol`, `dao-full-console.html`, `dao-web3-adapter.js`).
-- **`seo/`** — **Materi SEO, artikel promosi, & widget embed** (`konten-seo-artikel.md`, `widget-ig-freename-kontak.html`).
-- **`vercel-opsi2/`** — **Panduan DNS Citrahost → Vercel Domains & Redirect** untuk Opsi 2 (`gio910gerai.biz.id`).
-- **`wrappers/opsi1/index.html`** — **Wrapper ENS (`gio910gerai.eth`)** ke Portal Vercel + Backend Supabase.
+## Local checks
 
----
+Requires Node.js 20+ and Bash. Run from this directory:
 
-## Tahap 1 · Push ke 1 Repository GitHub Utama
-
-```bash
-cd /home/user/gio910-unified
-git init
-git branch -M main
-git add .
-git commit -m "GIO910 Unified v45: Supabase + Vercel + 13 Konektor"
-git remote add origin https://github.com/USERNAME/NAMA-REPO.git
-git push -u origin main
+```sh
+npm test
+npm run build
+npm run build:all
 ```
 
----
+The tests include:
 
-## Tahap 2 · Siapkan Backend Supabase (`gio910-api`)
+- GitHub API proxy and Vercel route regressions;
+- Copy Hub gzip map parity against files in this directory;
+- a common credential-pattern scan of text files and embedded bundles;
+- KYC toolbar assertions (unit-level only, not authenticated end-to-end testing).
 
-1. Buka **Supabase Dashboard (`supabase.com/dashboard`)** → buat/buka proyek Anda (`dttclgkjfiwcovvqrckw`).
-2. Jalankan migrasi SQL (`supabase/migrations/gio910_core_schema.sql`) di **SQL Editor** untuk membentuk tabel inti, RLS, Realtime publication, dan bucket asset `gio_web_assets`.
-3. Deploy Edge Function **`gio910-api`** dengan flag `--no-verify-jwt` (`verify_jwt: false`) agar rute publik (`/api/health`, `/api/copyhub/*`, `/api/dao/proposals`) dan rute terautentikasi (`x-gio-session`) bekerja bersama.
-4. Simpan secrets sensitif di **Supabase Project Settings → Edge Functions Secrets** (bukan di kode client):
-   - `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`
-   - `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_SERVICE_ACCOUNT_KEY`, `GOOGLE_IMPERSONATE_EMAIL`
-   - `LINEAR_API_KEY`, `NOTION_API_KEY`, `MASTER_API_KEY`
+If editing a file already included in `copy-hub.html`, regenerate its embedded download snapshot and verify it:
 
----
+```sh
+node scripts/sync-copyhub-bundle.cjs --write
+node scripts/sync-copyhub-bundle.cjs --check
+```
 
-## Tahap 3 · Hubungkan GitHub ke Vercel (5 Mode Sekaligus)
+The ready-to-install workflow template is `ci/verify-builds.yml` at repository root. It is not active yet: GitHub rejected creating `.github/workflows/verify-builds.yml` because the connected GitHub App lacks the `workflows` permission. Until the repository owner installs the template via an authorized route, run the checks locally.
 
-1. Login ke **Vercel (`vercel.com/dashboard`)** → **Add New Project → Import Git Repository**.
-2. Set Environment Variables (opsional jika ingin override default): `KAI_SUPABASE_URL`, `KAI_SUPABASE_API_URL`, `KAI_SUPABASE_ANON_KEY`.
-3. **Opsi 3 (Portal Utama · `gio910gerai.io` / `gio910-jv38.vercel.app`)**: Root Directory `github` (atau root repo dengan `vercel.toml`), deploy otomatis tiap `git push`.
-4. **Opsi 2 (`gio910gerai.biz.id`)**: Tambahkan domain di **Vercel → Project Settings → Domains**, lalu arahkan DNS `A 76.76.21.21` & `CNAME cname.vercel-dns.com` di **Citrahost** (tanpa Cloudflare!).
-5. **Opsi 5A (`gio910.blog`)**: Project Vercel terpisah atau custom domain rewrite di `vercel.toml` menuju `copy-hub.html` (dengan target `bash scripts/build-opsi.sh blog` → `dist-blog`).
-6. **Opsi 1 (`.eth`), Opsi 4 (`.dao`), & Opsi 5B (`.gio910`)**: Hubungkan 1 repo GitHub yang sama ke **4EVERLAND Hosting** (`dist-opsi1`, `dist-opsi4`, `dist-opsi5`) agar terbit di IPFS sambil tetap memanggil backend **Supabase `gio910-api` + Vercel `/api/connectors`** secara live.
+## Project structure
+
+- `api/` — Vercel serverless API routes.
+- `assets/`, `pages/`, top-level HTML — client and public content.
+- `dao/`, `seo/`, `gas-mobile/` — feature modules and retained supporting code.
+- `scripts/build-opsi.sh` — builds the optional distribution targets.
+- `tests/` — local regression tests.
+- `vercel.toml` — routes, headers, and cron declaration; provider settings still need live confirmation.
+
+## Change safety
+
+- Keep production secrets in provider secret stores, never in HTML, JavaScript, test fixtures, or committed `.env` files. Firebase web API keys are browser-visible by design but still need strict API/referrer restrictions.
+- Review migrations, function changes, DNS, authentication, and production deploys separately; this repository cannot validate those external effects on its own.
+- Keep financial approvals and other irreversible decisions under the organization's documented human approval process.
+- Use pull requests and passing CI; do not force-push, rewrite public history, or bypass branch protections.
+- Older setup notes and metrics elsewhere in this tree may be archival. Verify all provider settings and counts before reusing them.
