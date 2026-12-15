@@ -16,6 +16,7 @@ const zlib = require("node:zlib");
 
 const ROOT = path.resolve(__dirname, "..");
 const HTML_PATH = path.join(ROOT, "copy-hub.html");
+const PAYLOAD_PATH = path.join(ROOT, "lib/copyhub-web-payload.json");
 const MARKER = /(\<script\b[^>]*\bid=["']kai-bundle-web["'][^>]*\>)([\s\S]*?)(<\/script\s*>)/i;
 const mode = process.argv[2];
 
@@ -60,10 +61,14 @@ if (mode === "--check") {
     for (const name of removed) console.error(`  removed: ${name}`);
     process.exit(1);
   }
+  if (!fs.existsSync(PAYLOAD_PATH) || JSON.parse(fs.readFileSync(PAYLOAD_PATH, "utf8")) !== match[2].replace(/\s+/g, "")) {
+    throw new Error("Public Copy Hub payload does not match the checked-in bundle; run --write.");
+  }
   console.log(`Copy Hub embedded bundle is current (${Object.keys(currentMap).length} tracked files).`);
 } else {
   const payload = zlib.gzipSync(Buffer.from(JSON.stringify(currentMap), "utf8"), { level: 9, mtime: 0 }).toString("base64");
   const updated = html.replace(MARKER, (_all, open, _body, close) => `${open}${payload}${close}`);
   fs.writeFileSync(HTML_PATH, updated);
+  fs.writeFileSync(PAYLOAD_PATH, JSON.stringify(payload) + "\n");
   console.log(`Refreshed Copy Hub embedded bundle (${Object.keys(currentMap).length} tracked files; ${stale.length} changed, ${removed.length} removed).`);
 }

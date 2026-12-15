@@ -8,7 +8,7 @@
   },
   "scripts": {
     "build": "node build.cjs",
-    "test": "node scripts/check-sensitive-material.cjs && node --test tests/github-connector.test.cjs tests/gateway-lambdas.test.cjs tests/copyhub-bundle.test.cjs && node tests/kyc-toolbar.test.cjs",
+    "test": "node scripts/check-sensitive-material.cjs && node --test tests/github-connector.test.cjs tests/gateway-lambdas.test.cjs tests/copyhub-bundle.test.cjs tests/copyhub-public.test.cjs && node tests/kyc-toolbar.test.cjs",
     "build:all": "bash scripts/build-opsi.sh all"
   }
 }
