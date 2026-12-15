@@ -1,0 +1,92 @@
+# P9 — Pemeriksaan Harian: Mirror DB↔Repo + Kesehatan Situs
+#
+# Dibuat15 Des 2026 atas pilihan pemilik ("yang terbaik"): menggabungkan
+# (a) sync-check sha256 gio_web_assets vs isi repo github/  (menjaga "sama dan baru")
+# (b) cek kesehatan halaman live (harus HTTP200)
+# Gagal di salah satu = job merah di tab Actions.
+#
+# Kunci memakai FORMAT BARU Supabase (sb_publishable) — kunci JWT anon lama sudah
+# tidak berlaku (401 Invalid API key). Kunci publishable memang dirancang publik
+# (sama dengan yang dikirim di halaman live), jadi aman tertulis di sini;
+# hanya membaca name+sha256, TIDAK pernah menyentuh body atau kunci service_role.
+
+name: P9 · Sync-check DB↔Repo + Kesehatan Situs
+
+on:
+  schedule:
+    - cron: '30 21 * * *'   #04:30 WIB setiap hari
+  workflow_dispatch:        # bisa dijalankan manual kapan pun
+
+permissions:
+  contents: read
+
+jobs:
+  pemeriksaan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Ambil manifest gio_web_assets (Supabase — kunci format baru)
+        env:
+          SB_URL: https://aaukdcbmlfuavavoyawj.supabase.co
+          SB_PUBLISHABLE: sb_publishable_nbhaZHK-5_mRLz-loRVt1A_WTWfq8To
+        run: |
+          curl -fsS -H "apikey: $SB_PUBLISHABLE" \
+            "$SB_URL/rest/v1/gio_web_assets?select=name,sha256&order=name" \
+            -o /tmp/manifest.json
+          echo "Jumlah aset di DB: $(python3 -c 'import json;print(len(json.load(open("/tmp/manifest.json"))))')"
+
+      - name: Bandingkan sha256 DB vs isi repo (github/)
+        run: |
+          python3 - <<'EOF'
+          import json, hashlib, os, sys
+          m = json.load(open('/tmp/manifest.json'))
+          drift, hilang, sama = [], [], 0
+          for r in m:
+              name, sha = r['name'], r['sha256']
+              if name.endswith('/'):
+                  continue
+              p = os.path.join('github', name)
+              if not os.path.isfile(p):
+                  hilang.append(name); continue
+              h = hashlib.sha256(open(p, 'rb').read()).hexdigest()
+              if h == sha:
+                  sama += 1
+              else:
+                  drift.append(name)
+          print(f'sama={sama} drift={len(drift)} hilang_di_repo={len(hilang)} total_db={len(m)}')
+          with open('/tmp/laporan.md', 'w') as f:
+              f.write('### P9 · Mirror DB ↔ Repo\n\n')
+              f.write(f'| Metrik | Nilai |\n|---|---|\n| Sama | {sama} |\n| Drift (db ≠ repo) | {len(drift)} |\n| Tak ada di repo | {len(hilang)} |\n| Total aset DB | {len(m)} |\n\n')
+              if drift:
+                  f.write('**Drift:**\n' + ''.join(f'- `{n}`\n' for n in drift[:40]) + '\n')
+              if hilang:
+                  f.write('**Hilang di repo:**\n' + ''.join(f'- `{n}`\n' for n in hilang[:40]) + '\n')
+          if drift or hilang:
+              print('::error::Mirror tidak sama dengan gio_web_assets — jalankan sinkron (arah DB → GitHub).')
+              sys.exit(1)
+          print('Mirror SAMA dengan gio_web_assets ✓')
+          EOF
+
+      - name: Cek kesehatan halaman live
+        run: |
+          gagal=0
+          for u in \
+            "https://gio910.biz.id/" \
+            "https://gio910.biz.id/portal.html" \
+            "https://gio910.biz.id/login.html" \
+            "https://kendali.gio910.biz.id/" ; do
+            c=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 "$u" || echo 000)
+            echo "$u -> $c"
+            [ "$c" = "200" ] || gagal=1
+          done
+          if [ "$gagal" = "1" ]; then
+            echo "::error::Ada halaman live yang tidak200 — lihat keluaran di atas."
+            exit 1
+          fi
+          echo "Semua halaman live200 ✓"
+
+      - name: Ringkasan di halaman Actions
+        if: always()
+        run: cat /tmp/laporan.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
