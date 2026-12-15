@@ -427,3 +427,7 @@ destination = "/api/connectors?sub=asset&name=sw.js"
 [[rewrites]]
 source = "/favicon.ico"
 destination = "/api/connectors?sub=asset&name=favicon.svg"
+
+[[rewrites]]
+source = "/favicon.svg"
+destination = "/api/connectors?sub=asset&name=favicon.svg"
