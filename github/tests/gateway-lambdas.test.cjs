@@ -201,7 +201,11 @@ describe("RCOS v8.8.0 Vercel 12-Lambda Unified Gateway & Zero-Trust Regression G
     assert.equal(shouldCopy("assets/kai-app.js"), false);
     assert.equal(shouldCopy("scripts/build-opsi.sh"), false);
     assert.equal(shouldCopy("README.md"), false);
-    assert.equal(shouldCopy("index.html"), true);
+    // Portal is Supabase rewrite-managed: copying it would shadow the live source.
+    assert.equal(shouldCopy("index.html"), false);
+    for (const name of ["iklan.html", "info.html", "zoom.html", "member-buku.html"]) {
+      assert.equal(shouldCopy(name), false, `${name} must remain rewrite-managed`);
+    }
     assert.equal(shouldCopy("assets/tailwind.css"), true);
   });
 });
