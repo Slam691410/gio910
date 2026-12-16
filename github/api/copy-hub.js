@@ -26,6 +26,14 @@ module.exports = async function handler(req, res) {
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.setHeader("Cache-Control", "no-store, must-revalidate");
     let html = String(rows[0].body || "");
+    // Patch only the known older web bundle; retain every other part of the live page.
+    // A changed upstream bundle is never overwritten by this compatibility patch.
+    const bundlePattern = /(<script\b[^>]*\bid=["']kai-bundle-web["'][^>]*>)([\s\S]*?)(<\/script\s*>)/i;
+    const match = html.match(bundlePattern);
+    if (match && require("node:crypto").createHash("sha256").update(match[2]).digest("hex") === "864a0c985a13b06e8b391c97959e97cc5874f436cdee992af4f1edbaac9932fd") {
+      const replacementBundle = require("../copyhub-patches/web-bundle.cjs");
+      html = html.replace(bundlePattern, (_whole, open, _old, close) => open + replacementBundle + close);
+    }
     if (!html.includes("kai-access.js")) {
       html = html.replace(
         /(<script[^>]*kai-security-v46\.js[^>]*><\/script>)/i,
