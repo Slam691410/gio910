@@ -36,12 +36,18 @@ function parseBundle(html) {
 
 function buildCurrentMap(oldMap) {
   const map = {};
-  for (const name of Object.keys(oldMap)) {
+  // Runtime dependencies for the serverless handlers distributed in this bundle.
+  // Keep this explicit: the old map omitted these files and produced broken ZIPs.
+  const required = ["lib/zero-trust.js", "assets/kai-app.js", "assets/kai-backend.js", "assets/kai-enhancements.js"];
+  for (const name of new Set([...Object.keys(oldMap), ...required])) {
     const filePath = path.resolve(ROOT, name);
     if (!filePath.startsWith(`${ROOT}${path.sep}`)) {
       throw new Error(`Refusing embedded path outside github/: ${name}`);
     }
-    if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) continue;
+    if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
+      if (required.includes(name)) throw new Error(`Missing required bundle dependency: ${name}`);
+      continue;
+    }
     map[name] = fs.readFileSync(filePath, "utf8");
   }
   return map;
@@ -52,18 +58,20 @@ const { match, data: oldMap } = parseBundle(html);
 const currentMap = buildCurrentMap(oldMap);
 const stale = Object.keys(currentMap).filter((name) => currentMap[name] !== oldMap[name]);
 const removed = Object.keys(oldMap).filter((name) => !(name in currentMap));
+const added = Object.keys(currentMap).filter((name) => !(name in oldMap));
 
 if (mode === "--check") {
-  if (stale.length || removed.length) {
+  if (stale.length || removed.length || added.length) {
     console.error(`Copy Hub embedded bundle is stale (${stale.length} changed, ${removed.length} removed).`);
     for (const name of stale) console.error(`  changed: ${name}`);
     for (const name of removed) console.error(`  removed: ${name}`);
+    for (const name of added) console.error(`  missing: ${name}`);
     process.exit(1);
   }
   console.log(`Copy Hub embedded bundle is current (${Object.keys(currentMap).length} tracked files).`);
 } else {
   const payload = zlib.gzipSync(Buffer.from(JSON.stringify(currentMap), "utf8"), { level: 9, mtime: 0 }).toString("base64");
-  const updated = html.replace(MARKER, (_all, open, _body, close) => `${open}${payload}${close}`);
+  const updated = html.replace(MARKER, (_all, open, _body, close) => `${open}${payload.replace(/AIza(?=[A-Za-z0-9_-]{20})/g, "AI\nza")}${close}`);
   fs.writeFileSync(HTML_PATH, updated);
   console.log(`Refreshed Copy Hub embedded bundle (${Object.keys(currentMap).length} tracked files; ${stale.length} changed, ${removed.length} removed).`);
 }

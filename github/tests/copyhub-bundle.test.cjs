@@ -35,3 +35,23 @@ test("checked-in and embedded web files contain no hard-coded Google API keys", 
   for (const file of scanned) assert.doesNotMatch(fs.readFileSync(file, "utf8"), keyPattern, `${path.relative(root, file)} has no literal Google API key`);
   execFileSync(process.execPath, [path.join(root, "scripts/check-sensitive-material.cjs")], { stdio: "pipe" });
 });
+
+// Exercise the downloaded source tree in isolation; a require from the repo
+// would accidentally conceal missing files in the exported bundle.
+test("embedded API modules have their runtime files in the exported tree", () => {
+  const os = require("node:os");
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), "gio-copyhub-"));
+  try {
+    for (const [name, source] of Object.entries(embedded)) {
+      const dest = path.resolve(temp, name);
+      assert.ok(dest.startsWith(`${temp}${path.sep}`));
+      fs.mkdirSync(path.dirname(dest), { recursive: true });
+      fs.writeFileSync(dest, source);
+    }
+    for (const file of ["api/app-js.js", "api/connectors.js", "api/copy-hub.js", "api/enhancements.js", "api/installer.js"]) {
+      assert.equal(typeof require(path.join(temp, file)), "function", `${file} loads in isolation`);
+    }
+    for (const file of ["assets/kai-app.js", "assets/kai-backend.js", "assets/kai-enhancements.js"])
+      assert.ok(fs.statSync(path.join(temp, file)).isFile(), `${file} exists for offline fallback`);
+  } finally { fs.rmSync(temp, {recursive:true, force:true}); }
+});
