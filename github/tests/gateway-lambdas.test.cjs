@@ -209,3 +209,20 @@ describe("RCOS v8.8.0 Vercel 12-Lambda Unified Gateway & Zero-Trust Regression G
     assert.equal(shouldCopy("assets/tailwind.css"), true);
   });
 });
+
+it("asset proxy retries transient failures and does not misreport errors as missing", async () => {
+  const original = global.fetch;
+  const req = { method: "GET", headers: { host: "gio910.biz.id" }, query: {sub:"asset", name:"index.html"} };
+  try {
+    let calls = 0;
+    global.fetch = async () => ++calls === 1 ? {ok:false,status:503} : {ok:true,status:200,json:async()=>[{content_type:"text/html",body:"restored"}]};
+    let res = mockRes(); await connectorsHandler(req,res);
+    assert.equal(res.statusCode,200); assert.equal(res.body,"restored"); assert.equal(calls,2);
+    calls = 0; global.fetch = async () => { calls++; return {ok:false,status:503}; };
+    res = mockRes(); await connectorsHandler(req,res);
+    assert.equal(res.statusCode,502); assert.equal(calls,2);
+    calls = 0; global.fetch = async () => { calls++; return {ok:false,status:401}; };
+    res = mockRes(); await connectorsHandler(req,res);
+    assert.equal(res.statusCode,502); assert.equal(calls,1);
+  } finally { global.fetch = original; }
+});

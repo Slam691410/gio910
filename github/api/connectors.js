@@ -193,11 +193,23 @@ module.exports = async function handler(req, res) {
       }
       const restBase = SUPABASE_API.replace(/\/functions\/v1\/gio910-api$/, "");
       const restUrl = `${restBase}/rest/v1/gio_web_assets?name=eq.${encodeURIComponent(name)}&select=content_type,body`;
-      const assetRes = await fetch(restUrl, {
-        headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON },
-      });
-      const rows = await assetRes.json().catch(() => []);
-      if (!Array.isArray(rows) || !rows.length) return res.status(404).send("Asset not found: " + name);
+      // A failed upstream request is not proof that the page is missing.
+      // Retry one transient failure; never retry access-denied responses.
+      let assetRes;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          assetRes = await fetch(restUrl, {
+            headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON },
+          });
+          if (assetRes.ok || (assetRes.status < 500 && assetRes.status !== 429)) break;
+        } catch (error) {
+          if (attempt === 1) throw error;
+        }
+      }
+      if (!assetRes || !assetRes.ok) return res.status(502).send("Layanan aset sementara tidak tersedia.");
+      const rows = await assetRes.json().catch(() => null);
+      if (!Array.isArray(rows)) return res.status(502).send("Respons layanan aset tidak valid.");
+      if (!rows.length) return res.status(404).send("Asset not found: " + name);
       res.setHeader("Content-Type", rows[0].content_type || "application/javascript; charset=utf-8");
       res.setHeader("Cache-Control", "no-store, must-revalidate");
       return res.status(200).send(rows[0].body);
