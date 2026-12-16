@@ -38,7 +38,7 @@ function buildCurrentMap(oldMap) {
   const map = {};
   // Runtime dependencies for the serverless handlers distributed in this bundle.
   // Keep this explicit: the old map omitted these files and produced broken ZIPs.
-  const required = ["lib/zero-trust.js", "assets/kai-app.js", "assets/kai-backend.js", "assets/kai-enhancements.js"];
+  const required = ["copyhub-patches/web-bundle.cjs", "lib/zero-trust.js", "assets/kai-app.js", "assets/kai-backend.js", "assets/kai-enhancements.js"];
   for (const name of new Set([...Object.keys(oldMap), ...required])) {
     const filePath = path.resolve(ROOT, name);
     if (!filePath.startsWith(`${ROOT}${path.sep}`)) {
