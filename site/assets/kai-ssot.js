@@ -22,7 +22,7 @@
   Object.keys(DEFAULTS).forEach(function (k) { V[k] = DEFAULTS[k]; });
   function fmt(v) { return (v === undefined || v === null) ? "" : String(v); }
   function getCfg(k) {
-    return fetch(SB + "https://raw.githack.com/Slam691410/gio910/main/site/rest/v1/configurations?select=value&key=eq." + encodeURIComponent(k), { headers: H })
+    return fetch(SB + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/rest/index.htmlv1/configurations?select=value&key=eq." + encodeURIComponent(k), { headers: H })
       .then(function (r) { return r.ok ? r.json() : []; })
       .then(function (a) { return (a && a[0]) ? a[0].value : null; })
       .catch(function () { return null; });
@@ -85,7 +85,7 @@
   function load() {
     return Promise.all([
       getCfg("web.ssot.v1"), getCfg("denah.layout.v1"), getCfg("aset.holding.v1"),
-      fetch(SB + "https://raw.githack.com/Slam691410/gio910/main/site/rest/v1/ai_agent_definitions?select=is_active", { headers: H })
+      fetch(SB + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/rest/index.htmlv1/ai_agent_definitions?select=is_active", { headers: H })
         .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     ]).then(function (r) {
       var base = r[0] || {};

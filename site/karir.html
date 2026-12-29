@@ -601,7 +601,7 @@ table, pre, code {
         <h3 style="margin:6px 0 3px;font-size:16px;color:#fff">Tata Kelola Rekrutmen &amp; SDM Terlindungi <span data-rls38>—</span> FORCE RLS</h3>
         <p style="margin:0;font-size:12px;color:#a7f3d0">Data NIK, SLIK OJK, SKCK, media sosial, dan skor pelamar 100% terisolasi di Supabase RLS (tidak pernah masuk blockchain publik).</p>
       </div>
-      <a href="https://raw.githack.com/Slam691410/gio910/main/site/dao/hybrid/dao-hybrid-widget.html?entity=ENT-SSKAI" class="btn ok sm">🗳️ Hybrid DAO ENT-SSKAI</a>
+      <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/dao/hybrid/dao-hybrid-widget.html?entity=ENT-SSKAI" class="btn ok sm">🗳️ Hybrid DAO ENT-SSKAI</a>
     </div>
   </section>
 
@@ -856,7 +856,7 @@ table, pre, code {
           background_check_consent: $("scBgConsent").checked,
           pdp_consent_accepted: $("scPdpConsent").checked,
         };
-        const j = await api(CAREER_API + "https://raw.githack.com/Slam691410/gio910/main/site/screening/submit", { method: "POST", body: JSON.stringify(payload) });
+        const j = await api(CAREER_API + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/screening/index.htmlsubmit", { method: "POST", body: JSON.stringify(payload) });
         STATE.screening = j.screening;
         localStorage.setItem("gio910_active_scr", j.screening.screening_code);
         $("resumeCodeInput").value = j.screening.screening_code;
@@ -910,7 +910,7 @@ table, pre, code {
       btn.disabled = true;
       btn.textContent = "Menyiapkan 33 soal acak...";
       try {
-        const j = await api(CAREER_API + "https://raw.githack.com/Slam691410/gio910/main/site/stage1/start", {
+        const j = await api(CAREER_API + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/stage1/index.htmlstart", {
           method: "POST",
           body: JSON.stringify({
             screening_code: STATE.screening.screening_code,
@@ -964,7 +964,7 @@ table, pre, code {
 
     window.pickS1 = function (qid, optId) {
       STATE.s1Answers[qid] = optId;
-      $("s1Progress").textContent = Object.keys(STATE.s1Answers).length + "https://raw.githack.com/Slam691410/gio910/main/site/" + STATE.s1Questions.length;
+      $("s1Progress").textContent = Object.keys(STATE.s1Answers).length + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html" + STATE.s1Questions.length;
     };
 
     window.submitStage1 = async function (auto) {
@@ -976,7 +976,7 @@ table, pre, code {
       clearInterval(STATE.s1TimerInt);
       STATE.activeProctor = null;
       try {
-        const j = await api(CAREER_API + "https://raw.githack.com/Slam691410/gio910/main/site/stage1/submit", {
+        const j = await api(CAREER_API + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/stage1/index.htmlsubmit", {
           method: "POST",
           body: JSON.stringify({
             session_token: STATE.s1SessionToken,
@@ -1050,7 +1050,7 @@ table, pre, code {
       const btn = $("btnStartS2");
       btn.disabled = true;
       try {
-        const j = await api(CAREER_API + "https://raw.githack.com/Slam691410/gio910/main/site/stage2/start", {
+        const j = await api(CAREER_API + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/stage2/index.htmlstart", {
           method: "POST",
           body: JSON.stringify({ candidate_code: STATE.candidate.candidate_code }),
         });
@@ -1100,7 +1100,7 @@ table, pre, code {
 
     window.pickS2 = function (qid, optId) {
       STATE.s2Answers[qid] = optId;
-      $("s2Progress").textContent = Object.keys(STATE.s2Answers).length + "https://raw.githack.com/Slam691410/gio910/main/site/" + STATE.s2Questions.length;
+      $("s2Progress").textContent = Object.keys(STATE.s2Answers).length + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html" + STATE.s2Questions.length;
     };
 
     window.submitStage2 = async function (auto) {
@@ -1108,7 +1108,7 @@ table, pre, code {
       clearInterval(STATE.s2TimerInt);
       STATE.activeProctor = null;
       try {
-        const j = await api(CAREER_API + "https://raw.githack.com/Slam691410/gio910/main/site/stage2/submit", {
+        const j = await api(CAREER_API + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/stage2/index.htmlsubmit", {
           method: "POST",
           body: JSON.stringify({
             session_token: STATE.s2SessionToken,
@@ -1174,7 +1174,7 @@ table, pre, code {
       const btn = $("btnStartLab");
       btn.disabled = true;
       try {
-        const j = await api(CAREER_API + "https://raw.githack.com/Slam691410/gio910/main/site/lab/start", {
+        const j = await api(CAREER_API + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/lab/index.htmlstart", {
           method: "POST",
           body: JSON.stringify({ candidate_code: STATE.candidate.candidate_code }),
         });
@@ -1228,7 +1228,7 @@ table, pre, code {
       clearInterval(STATE.labTimerInt);
       STATE.activeProctor = null;
       try {
-        const j = await api(CAREER_API + "https://raw.githack.com/Slam691410/gio910/main/site/lab/submit", {
+        const j = await api(CAREER_API + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/lab/index.htmlsubmit", {
           method: "POST",
           body: JSON.stringify({
             session_token: STATE.labSessionToken,
@@ -1446,7 +1446,7 @@ table, pre, code {
       clearInterval(SIM.timer);
       SIM.running = false;
       try {
-        const j = await api(CAREER_API + "https://raw.githack.com/Slam691410/gio910/main/site/trading-sim/submit", {
+        const j = await api(CAREER_API + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/trading-sim/index.htmlsubmit", {
           method: "POST",
           body: JSON.stringify({
             candidate_code: STATE.candidate.candidate_code,
@@ -1541,7 +1541,7 @@ table, pre, code {
 
     window.loadHrAdmin = async function () {
       try {
-        const j = await api(CAREER_API + "https://raw.githack.com/Slam691410/gio910/main/site/admin/dashboard");
+        const j = await api(CAREER_API + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/admin/index.htmldashboard");
         STATE.policy = j.policy;
         const isManual = j.policy && j.policy.screening_approval_mode === "manual_hr_gate_only";
         $("hrModeDesc").textContent = isManual
@@ -1605,7 +1605,7 @@ table, pre, code {
 
     window.setHrPolicyMode = async function (mode) {
       try {
-        await api(CAREER_API + "https://raw.githack.com/Slam691410/gio910/main/site/admin/policy", { method: "POST", body: JSON.stringify({ screening_approval_mode: mode }) });
+        await api(CAREER_API + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/admin/index.htmlpolicy", { method: "POST", body: JSON.stringify({ screening_approval_mode: mode }) });
         toast("Kebijakan Gerbang Kuis diperbarui: " + mode);
         await window.loadHrAdmin();
         await loadOverview();
@@ -1614,7 +1614,7 @@ table, pre, code {
 
     window.hrDecideScreening = async function (screening_id, decision) {
       try {
-        await api(CAREER_API + "https://raw.githack.com/Slam691410/gio910/main/site/admin/screening-decision", { method: "POST", body: JSON.stringify({ screening_id, decision }) });
+        await api(CAREER_API + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/admin/index.htmlscreening-decision", { method: "POST", body: JSON.stringify({ screening_id, decision }) });
         toast("Keputusan Pra-Kualifikasi disimpan: " + decision);
         await window.loadHrAdmin();
       } catch (e) { toast(e.message, true); }
@@ -1622,7 +1622,7 @@ table, pre, code {
 
     window.hrDecideCand = async function (candidate_id, final_status) {
       try {
-        await api(CAREER_API + "https://raw.githack.com/Slam691410/gio910/main/site/admin/decision", { method: "POST", body: JSON.stringify({ candidate_id, final_status }) });
+        await api(CAREER_API + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/admin/index.htmldecision", { method: "POST", body: JSON.stringify({ candidate_id, final_status }) });
         toast("Keputusan Kandidat disimpan: " + final_status);
         await window.loadHrAdmin();
       } catch (e) { toast(e.message, true); }
@@ -1630,7 +1630,7 @@ table, pre, code {
 
     window.saveHrQuota = async function (code) {
       try {
-        await api(CAREER_API + "https://raw.githack.com/Slam691410/gio910/main/site/admin/quota", {
+        await api(CAREER_API + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/admin/index.htmlquota", {
           method: "POST",
           body: JSON.stringify({
             code,
@@ -1646,7 +1646,7 @@ table, pre, code {
 
     window.previewAdminLab = async function (track) {
       try {
-        const j = await api(CAREER_API + "https://raw.githack.com/Slam691410/gio910/main/site/lab/start", { method: "POST", body: JSON.stringify({ preview_track: track }) });
+        const j = await api(CAREER_API + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/lab/index.htmlstart", { method: "POST", body: JSON.stringify({ preview_track: track }) });
         if (j.lab_type === "interactive_trading_canvas") {
           $("adminLabPreviewBox").innerHTML = "<h3>📈 " + esc(j.lab_meta.title) + "</h3><p>" + esc(j.lab_meta.subtitle) + "</p><div class='callout ok'>Kanvas Candlestick Trading Simulator aktif untuk kandidat yang ditempatkan di klaster Investasi &amp; Trading (D1–D5, D7, S1).</div>";
         } else {
@@ -1664,7 +1664,7 @@ table, pre, code {
       if (!email) return toast("Masukkan email akun HR/Pemilik.", true);
       $("loginMsg").textContent = "Mengirim OTP via Gmail SMTP...";
       try {
-        const j = await api(AUTH_API + "https://raw.githack.com/Slam691410/gio910/main/site/otp/send", { method: "POST", body: JSON.stringify({ email }) });
+        const j = await api(AUTH_API + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/otp/index.htmlsend", { method: "POST", body: JSON.stringify({ email }) });
         $("otpBox").classList.remove("hidden");
         $("loginMsg").textContent = "✅ " + (j.message || "Kode OTP dikirim ke email Anda.");
       } catch (e) { $("loginMsg").textContent = "❌ " + e.message; }
@@ -1674,7 +1674,7 @@ table, pre, code {
       const email = $("ssoIdent").value.trim();
       const otp = $("ssoOtp").value.trim();
       try {
-        const j = await api(AUTH_API + "https://raw.githack.com/Slam691410/gio910/main/site/otp/verify", { method: "POST", body: JSON.stringify({ email, otp }) });
+        const j = await api(AUTH_API + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/otp/index.htmlverify", { method: "POST", body: JSON.stringify({ email, otp }) });
         if (j.session_token) {
           localStorage.setItem("gio910_session_token", j.session_token);
           localStorage.setItem("kai_session_token", j.session_token);
@@ -1704,7 +1704,7 @@ let last49='—';function render49(){for(const x of document.querySelectorAll('[
 write('live-pill','Dibaca '+time(d.checked));if(d.roster&&d.roster!=='5f6682c469f4ace733203e0181b0bc243b53235787f0e2fc54372a1e97b92ffc')write('model38','Register struktur berubah. Verifikasi ulang bagan sebelum menggunakannya.');write('sec-matrix','FORCE RLS · '+d.forced+' / '+d.tables+' tabel skema public. Ini bukan audit kebijakan akses.');write('gh-status','Sumber: katalog PostgreSQL dan register grup. Waktu server: '+time(d.checked));let t=d.model;
 let desc=t&&d.hold!=null&&d.public!=null?`Skenario induk: keluarga ${+d.hold}%, publik ${+d.public}%. Anak usaha: induk ${+t[0]}%, keluarga langsung ${+t[1]}%, publik ${+t[2]}%. Porsi ekonomi keluarga ${+t[3]}%.`:'Model kepemilikan berbeda per entitas. Periksa register resmi.';if(!d.roster||d.roster==='5f6682c469f4ace733203e0181b0bc243b53235787f0e2fc54372a1e97b92ffc')write('model38',desc+' Bukan konfirmasi status Tbk, IPO atau kendali hukum.');
 if($('score-kpis'))$('score-kpis').innerHTML=[['Entitas',d.entities,'Aktif dalam register'],['Akun buku besar',d.coa,'Bagan akun grup'],['Peta jalan',d.done+' / '+d.roadmap,'Milestone selesai'],['Agen AI',d.agents,'Definisi aktif, bukan jumlah eksekusi']].map(([n,v,t])=>`<div class="card"><small>${n}</small><div class="kpi">${v}</div><small>${t}</small></div>`).join('');
-let age=(x,h)=>{let a=Date.parse(d.checked)-Date.parse(x);return !Number.isFinite(a)||a<0||a>h*3600000?'Perlu verifikasi':'Dalam batas waktu'};(function sync42(d){for(const o of document.querySelectorAll('option[data-unit42]')){const n=d.units?.[o.value];if(typeof n==='string'&&n.startsWith('PT '))o.textContent=o.value+' · '+n+o.dataset.unit42}})(d);write('fresh38',Number.isInteger(d.stale24)&&Number.isInteger(d.completed48)?'Harga pasar: '+d.stale24+' dari '+d.feeds+' sumber perlu diperiksa (24 jam). Pembaruan terbaru: '+time(d.market)+'. Agen dengan pekerjaan selesai dalam 48 jam: '+d.completed48+' dari '+d.agents+' (pemeriksaan SQL tidak dihitung). Terakhir selesai: '+time(d.lastAgent)+'.':'Cakupan harga dan pekerjaan agen belum tersedia.');if($('fresh38')&&Number.isInteger(d.runtime)&&Number.isInteger(d.integrations))$('fresh38').textContent+=' Konektor dengan bukti runtime: '+d.runtime+' dari '+d.integrations+'.';last49=d.forced+'https://raw.githack.com/Slam691410/gio910/main/site/'+d.tables;render49();}
+let age=(x,h)=>{let a=Date.parse(d.checked)-Date.parse(x);return !Number.isFinite(a)||a<0||a>h*3600000?'Perlu verifikasi':'Dalam batas waktu'};(function sync42(d){for(const o of document.querySelectorAll('option[data-unit42]')){const n=d.units?.[o.value];if(typeof n==='string'&&n.startsWith('PT '))o.textContent=o.value+' · '+n+o.dataset.unit42}})(d);write('fresh38',Number.isInteger(d.stale24)&&Number.isInteger(d.completed48)?'Harga pasar: '+d.stale24+' dari '+d.feeds+' sumber perlu diperiksa (24 jam). Pembaruan terbaru: '+time(d.market)+'. Agen dengan pekerjaan selesai dalam 48 jam: '+d.completed48+' dari '+d.agents+' (pemeriksaan SQL tidak dihitung). Terakhir selesai: '+time(d.lastAgent)+'.':'Cakupan harga dan pekerjaan agen belum tersedia.');if($('fresh38')&&Number.isInteger(d.runtime)&&Number.isInteger(d.integrations))$('fresh38').textContent+=' Konektor dengan bukti runtime: '+d.runtime+' dari '+d.integrations+'.';last49=d.forced+'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html'+d.tables;render49();}
 catch{if(ticket!==serial)return;for(const id of ['live-pill','score-kpis','fresh38','sec-matrix','gh-status','model38'])write(id,'Sumber belum tersedia. Jangan gunakan angka lama.');last49='—';render49()}};window.refresh38();setInterval(()=>{if(!document.hidden)window.refresh38()},300000)})()</script><script src="https://raw.githack.com/Slam691410/gio910/main/site/assets/gio-live-angka.js?v=20261226"></script><script src="https://raw.githack.com/Slam691410/gio910/main/site/assets/gio-db-sinkron.js?v=20261226sinkron5"></script></body>
 </html>
 <!-- align39 -->

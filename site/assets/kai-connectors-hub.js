@@ -111,7 +111,7 @@
   async function loadHubData() {
     hubState.loading = true;
     try {
-      const data = await apiCall("GET", "https://raw.githack.com/Slam691410/gio910/main/site/api/connectors");
+      const data = await apiCall("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors");
       hubState.data = data;
       if (data.figmaTokens) applyFigmaPreset(data.figmaTokens.activePreset || "default", data.figmaTokens);
       window.__KAI_CONNECTOR_SUMMARY__ = data.summary || null;
@@ -119,11 +119,11 @@
 
       const pill = document.getElementById("kuh-conn-text");
       if (pill && data.summary) {
-        pill.textContent = "Konektor " + data.summary.on + "https://raw.githack.com/Slam691410/gio910/main/site/" + data.summary.total + " ON";
+        pill.textContent = "Konektor " + data.summary.on + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html" + data.summary.total + " ON";
       }
       if (data.role === "Pemilik" || data.role === "Manajemen" || data.role === "Auditor") {
         try {
-          const cfg = await apiCall("GET", "https://raw.githack.com/Slam691410/gio910/main/site/api/config");
+          const cfg = await apiCall("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconfig");
           hubState.configs = cfg.configs || [];
         } catch (_) {}
       } else {
@@ -261,7 +261,7 @@
           }
           out.textContent = "Menjalankan aksi konektor " + b.slug + "…";
           try {
-            const r = await apiCall("POST", "https://raw.githack.com/Slam691410/gio910/main/site/api/connectors/action", { connector: b.slug, action: b.action, payload });
+            const r = await apiCall("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors/action", { connector: b.slug, action: b.action, payload });
             const links = [];
             const url = r.spreadsheetUrl || r.workbookUrl || r.deck?.deckUrl || r.doc?.url || r.event?.hangoutLink || r.event?.htmlLink || r.gmailComposeUrl || r.backup?.driveUrl;
             if (url) links.push(`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;font-weight:700;margin-left:8px">Buka Hasil ↗</a>`);
@@ -282,7 +282,7 @@
 
   // Sync Figma tokens & mount contextual strip inside subpage iframes without building modal shell
   if (!IS_TOP) {
-    apiCall("GET", "https://raw.githack.com/Slam691410/gio910/main/site/api/connectors?include_resources=0").then((d) => {
+    apiCall("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors?include_resources=0").then((d) => {
       if (d && d.figmaTokens) applyFigmaPreset(d.figmaTokens.activePreset || "default", d.figmaTokens);
     }).catch(() => {});
     mountContextualStrip();
@@ -683,7 +683,7 @@
       btn.onclick = async () => {
         const slug = btn.dataset.ping;
         try {
-          const r = await apiCall("POST", "https://raw.githack.com/Slam691410/gio910/main/site/api/connectors/action", { connector: slug, action: "sync_ping" });
+          const r = await apiCall("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors/action", { connector: slug, action: "sync_ping" });
           hubState.feedback = { ok: !r.paused, warn: Boolean(r.paused), text: r.message || "Sinkronisasi selesai." };
           await loadHubData();
         } catch (e) {
@@ -698,7 +698,7 @@
       const title = (container.querySelector("#gch-wp-title")?.value || "").trim() || "Artikel Rilis Produk GIO910";
       const content = (container.querySelector("#gch-wp-content")?.value || "").trim();
       try {
-        const r = await apiCall("POST", "https://raw.githack.com/Slam691410/gio910/main/site/api/connectors/action", { connector: "wordpress", action: "publish_draft", payload: { title, content } });
+        const r = await apiCall("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors/action", { connector: "wordpress", action: "publish_draft", payload: { title, content } });
         hubState.feedback = { ok: !r.paused, warn: Boolean(r.paused), text: r.message, link: (r.resource && r.resource.url) || r.postUrl };
         await loadHubData();
       } catch (e) { hubState.feedback = { ok: false, text: e.message }; }
@@ -708,7 +708,7 @@
     const dbxBtn = container.querySelector("#gch-dbx-standby");
     if (dbxBtn) dbxBtn.onclick = async () => {
       try {
-        const r = await apiCall("POST", "https://raw.githack.com/Slam691410/gio910/main/site/api/connectors/action", { connector: "dropbox", action: "archive_standby", payload: { target: "backup-snapshot" } });
+        const r = await apiCall("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors/action", { connector: "dropbox", action: "archive_standby", payload: { target: "backup-snapshot" } });
         hubState.feedback = { ok: true, warn: true, text: r.message };
         await loadHubData();
       } catch (e) { hubState.feedback = { ok: false, text: e.message }; }
@@ -720,7 +720,7 @@
       const title = (container.querySelector("#gch-lin-title")?.value || "").trim();
       const priority = container.querySelector("#gch-lin-prio")?.value || "medium";
       try {
-        const r = await apiCall("POST", "https://raw.githack.com/Slam691410/gio910/main/site/api/connectors/action", { connector: "linear", action: "create_issue", payload: { title, priority } });
+        const r = await apiCall("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors/action", { connector: "linear", action: "create_issue", payload: { title, priority } });
         hubState.feedback = { ok: true, text: r.message };
         await loadHubData();
       } catch (e) { hubState.feedback = { ok: false, text: e.message }; }
@@ -733,7 +733,7 @@
         const sel = container.querySelector(`[data-lin-sel="${id}"]`);
         const status = sel ? sel.value : "Done";
         try {
-          const r = await apiCall("POST", "https://raw.githack.com/Slam691410/gio910/main/site/api/connectors/action", { connector: "linear", action: "update_status", payload: { id, status } });
+          const r = await apiCall("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors/action", { connector: "linear", action: "update_status", payload: { id, status } });
           hubState.feedback = { ok: true, text: r.message || "Status Linear diperbarui." };
           await loadHubData();
         } catch (e) { hubState.feedback = { ok: false, text: e.message }; }
@@ -747,7 +747,7 @@
         const note = window.prompt(`Tambah catatan pada ${id}:`, "Diverifikasi via Hub Konektor GIO910");
         if (!note) return;
         try {
-          const r = await apiCall("POST", "https://raw.githack.com/Slam691410/gio910/main/site/api/connectors/action", { connector: "linear", action: "add_note", payload: { id, note } });
+          const r = await apiCall("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors/action", { connector: "linear", action: "add_note", payload: { id, note } });
           hubState.feedback = { ok: true, text: r.message };
           await loadHubData();
         } catch (e) { hubState.feedback = { ok: false, text: e.message }; }
@@ -760,7 +760,7 @@
       const title = (container.querySelector("#gch-not-title")?.value || "").trim();
       const note = (container.querySelector("#gch-not-note")?.value || "").trim();
       try {
-        const r = await apiCall("POST", "https://raw.githack.com/Slam691410/gio910/main/site/api/connectors/action", { connector: "notion", action: "add_entry", payload: { title, note } });
+        const r = await apiCall("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors/action", { connector: "notion", action: "add_entry", payload: { title, note } });
         hubState.feedback = { ok: true, text: r.message || "Entri Notion ditambahkan." };
         await loadHubData();
       } catch (e) { hubState.feedback = { ok: false, text: e.message }; }
@@ -772,7 +772,7 @@
         const preset = btn.dataset.figmaPreset;
         applyFigmaPreset(preset, null);
         try {
-          const r = await apiCall("POST", "https://raw.githack.com/Slam691410/gio910/main/site/api/connectors/action", { connector: "figma", action: "apply_theme", payload: { preset } });
+          const r = await apiCall("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors/action", { connector: "figma", action: "apply_theme", payload: { preset } });
           hubState.feedback = { ok: true, text: r.message || ("Tema Figma '" + preset + "' diterapkan.") };
           await loadHubData();
         } catch (e) {
@@ -788,7 +788,7 @@
       const nextWs = !curWs;
       applyFigmaPreset(figma.activePreset || "default", { ...figma, useWorkSans: nextWs });
       try {
-        const r = await apiCall("POST", "https://raw.githack.com/Slam691410/gio910/main/site/api/connectors/action", { connector: "figma", action: "apply_theme", payload: { preset: figma.activePreset || "default", useWorkSans: nextWs } });
+        const r = await apiCall("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors/action", { connector: "figma", action: "apply_theme", payload: { preset: figma.activePreset || "default", useWorkSans: nextWs } });
         hubState.feedback = { ok: true, text: r.message };
         await loadHubData();
       } catch (_) {
@@ -800,7 +800,7 @@
     const slidesSync = container.querySelector("#gch-slides-sync");
     if (slidesSync) slidesSync.onclick = async () => {
       try {
-        const r = await apiCall("POST", "https://raw.githack.com/Slam691410/gio910/main/site/api/connectors/action", { connector: "google_slides", action: "sync_deck", payload: {} });
+        const r = await apiCall("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors/action", { connector: "google_slides", action: "sync_deck", payload: {} });
         hubState.feedback = { ok: true, text: r.message, link: r.deck && r.deck.deckUrl };
         await loadHubData();
       } catch (e) { hubState.feedback = { ok: false, text: e.message }; }
@@ -811,7 +811,7 @@
     if (shSync) shSync.onclick = async () => {
       const mod = container.querySelector("#gch-sh-mod")?.value || "gl";
       try {
-        const r = await apiCall("POST", "https://raw.githack.com/Slam691410/gio910/main/site/api/connectors/action", { connector: "google_sheets", action: "sync_ledger", payload: { module: mod } });
+        const r = await apiCall("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors/action", { connector: "google_sheets", action: "sync_ledger", payload: { module: mod } });
         if (r.csv) downloadText(`gio910-${mod}-live.csv`, r.csv);
         hubState.feedback = { ok: true, text: r.message, link: r.workbookUrl || r.spreadsheetUrl };
         await loadHubData();
@@ -824,7 +824,7 @@
       const title = (container.querySelector("#gch-doc-title")?.value || "").trim();
       const content = (container.querySelector("#gch-doc-body")?.value || "").trim();
       try {
-        const r = await apiCall("POST", "https://raw.githack.com/Slam691410/gio910/main/site/api/connectors/action", { connector: "google_docs", action: "create_memo", payload: { title, content } });
+        const r = await apiCall("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors/action", { connector: "google_docs", action: "create_memo", payload: { title, content } });
         hubState.feedback = { ok: true, text: r.message, link: r.doc && r.doc.url };
         await loadHubData();
       } catch (e) { hubState.feedback = { ok: false, text: e.message }; }
@@ -835,7 +835,7 @@
     if (calBtn) calBtn.onclick = async () => {
       const title = (container.querySelector("#gch-cal-title")?.value || "").trim() || "Rapat Koordinasi GIO910";
       try {
-        const r = await apiCall("POST", "https://raw.githack.com/Slam691410/gio910/main/site/api/connectors/action", { connector: "google_calendar", action: "create_meet", payload: { title } });
+        const r = await apiCall("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors/action", { connector: "google_calendar", action: "create_meet", payload: { title } });
         hubState.feedback = { ok: true, text: r.message, link: r.event && (r.event.meetingUri || r.event.htmlLink) };
         await loadHubData();
       } catch (e) { hubState.feedback = { ok: false, text: e.message }; }
@@ -848,7 +848,7 @@
       const subject = (container.querySelector("#gch-gm-subj")?.value || "").trim();
       const body = (container.querySelector("#gch-gm-body")?.value || "").trim();
       try {
-        const r = await apiCall("POST", "https://raw.githack.com/Slam691410/gio910/main/site/api/connectors/action", { connector: "gmail", action: "send_outbox", payload: { to, subject, body } });
+        const r = await apiCall("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors/action", { connector: "gmail", action: "send_outbox", payload: { to, subject, body } });
         hubState.feedback = { ok: true, text: r.message, link: r.gmailComposeUrl };
         await loadHubData();
       } catch (e) { hubState.feedback = { ok: false, text: e.message }; }
@@ -858,7 +858,7 @@
     const wsBkp = container.querySelector("#gch-ws-backup");
     if (wsBkp) wsBkp.onclick = async () => {
       try {
-        const r = await apiCall("POST", "https://raw.githack.com/Slam691410/gio910/main/site/api/workspace", { op: "backup.toDrive", payload: {} });
+        const r = await apiCall("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlworkspace", { op: "backup.toDrive", payload: {} });
         const b = r.data || {};
         hubState.feedback = { ok: true, text: `Backup Postgres + Drive tersimpan (${b.name}, ${b.totalRows} baris).`, link: b.driveUrl };
         await loadHubData();
@@ -869,7 +869,7 @@
     const wsVer = container.querySelector("#gch-ws-verify");
     if (wsVer) wsVer.onclick = async () => {
       try {
-        const r = await apiCall("POST", "https://raw.githack.com/Slam691410/gio910/main/site/api/workspace", { op: "backup.test", payload: {} });
+        const r = await apiCall("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlworkspace", { op: "backup.test", payload: {} });
         const rep = r.data || {};
         const brk = rep.auditChain ? rep.auditChain.broken : 0;
         hubState.feedback = { ok: Boolean(rep.ok), text: `Uji backup ${(rep.ok ? "LULUS" : "GAGAL")} · ${(rep.tables || []).length} tabel · SHA-256 putus: ${brk}.` };
@@ -880,7 +880,7 @@
     const supaHealth = container.querySelector("#gch-supa-health");
     if (supaHealth) supaHealth.onclick = async () => {
       try {
-        const r = await apiCall("POST", "https://raw.githack.com/Slam691410/gio910/main/site/api/connectors/action", { connector: "supabase", action: "verify_health", payload: {} });
+        const r = await apiCall("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors/action", { connector: "supabase", action: "verify_health", payload: {} });
         hubState.feedback = { ok: true, text: r.message };
         await loadHubData();
       } catch (e) { hubState.feedback = { ok: false, text: e.message }; }
@@ -890,7 +890,7 @@
     const vercelPing = container.querySelector("#gch-vercel-ping");
     if (vercelPing) vercelPing.onclick = async () => {
       try {
-        const r = await fetch("https://raw.githack.com/Slam691410/gio910/main/site/api/connectors?sub=health");
+        const r = await fetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors?sub=health");
         const j = await r.json();
         hubState.feedback = { ok: r.ok, text: `Proxy Vercel OK (HTTP ${r.status}) -> gio910-api ${j.version || ""} (${j.integrations?.connectors_on || 12} ON, ${j.integrations?.dao_proposals || 0} DAO, ${j.integrations?.seo_leads || 0} SEO leads).` };
       } catch (e) { hubState.feedback = { ok: false, text: "Proxy Vercel gagal: " + e.message }; }
@@ -904,7 +904,7 @@
       let value = rawVal;
       if (/^\d+(\.\d+)?$/.test(rawVal)) value = Number(rawVal);
       try {
-        await apiCall("POST", "https://raw.githack.com/Slam691410/gio910/main/site/api/config", { key, value });
+        await apiCall("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconfig", { key, value });
         hubState.feedback = { ok: true, text: `Konfigurasi ${key} = ${value} tersimpan di Postgres.` };
         await loadHubData();
       } catch (e) { hubState.feedback = { ok: false, text: e.message }; }

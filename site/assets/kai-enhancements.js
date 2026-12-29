@@ -1828,14 +1828,14 @@
       const b = e.target.closest("[data-cg]");
       if (!b) return;
       const a = b.getAttribute("data-cg");
-      if (a === "schema") window.open("https://raw.githack.com/Slam691410/gio910/main/site/api/connectors?sub=stack-file&name=schema.sql", "_blank");
-      if (a === "edge") window.open("https://raw.githack.com/Slam691410/gio910/main/site/api/connectors?sub=stack-file&name=gio910-api.ts", "_blank");
-      if (a === "vercel") window.open("https://raw.githack.com/Slam691410/gio910/main/site/api/connectors?sub=stack-file&name=vercel.toml", "_blank");
-      if (a === "copyhub") window.open("https://raw.githack.com/Slam691410/gio910/main/site/copy-hub.html", "_blank");
+      if (a === "schema") window.open("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors?sub=stack-file&name=schema.sql", "_blank");
+      if (a === "edge") window.open("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors?sub=stack-file&name=gio910-api.ts", "_blank");
+      if (a === "vercel") window.open("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors?sub=stack-file&name=vercel.toml", "_blank");
+      if (a === "copyhub") window.open("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/copy-hub.html", "_blank");
       if (a === "conn") {
         wrap.classList.remove("is-open");
         if (window.__KAI_OPEN_CONNECTORS_HUB__) window.__KAI_OPEN_CONNECTORS_HUB__("connectors");
-        else window.open("https://raw.githack.com/Slam691410/gio910/main/site/ekosistem.html#gio-connectors-mount", "_blank");
+        else window.open("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/ekosistem.html#gio-connectors-mount", "_blank");
       }
     });
   }
@@ -2593,8 +2593,8 @@
     const on = read("kai-check-v1", {});
     const onN = ONBOARD.filter((_, i) => on["on-" + (i + 1)]).length;
     const offN = OFFBOARD.filter((_, i) => on["off-" + (i + 1)]).length;
-    const a = $("#kai-on-sum", pane); if (a) a.textContent = onN + "https://raw.githack.com/Slam691410/gio910/main/site/" + ONBOARD.length + " selesai";
-    const b = $("#kai-off-sum", pane); if (b) b.textContent = offN + "https://raw.githack.com/Slam691410/gio910/main/site/" + OFFBOARD.length + " selesai";
+    const a = $("#kai-on-sum", pane); if (a) a.textContent = onN + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html" + ONBOARD.length + " selesai";
+    const b = $("#kai-off-sum", pane); if (b) b.textContent = offN + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html" + OFFBOARD.length + " selesai";
   }
 
   /* ============================================================
@@ -3161,7 +3161,7 @@
           const entries = Object.entries(parsed || {}).slice(0, 20);
           entries.forEach(([itemId, val]) => {
             const st = typeof val === "string" ? val : (val && (val.status || val.Status) || "Aktif");
-            B.apiFetch("POST", "https://raw.githack.com/Slam691410/gio910/main/site/api/registers", {
+            B.apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlregisters", {
               item_id: k + ":" + itemId,
               register_type: k === "kai-mitigasi-status-v1" ? "mitigasi" : "register",
               status: String(st),
@@ -3178,7 +3178,7 @@
         try {
           nonces = (JSON.parse(localStorage.getItem("kai-cards-v1") || "[]") || []).map((c) => c.nonce).filter(Boolean);
         } catch (_) {}
-        B.apiFetch("POST", "https://raw.githack.com/Slam691410/gio910/main/site/api/auth/card-revoke", { nonces }).then(() => {
+        B.apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/card-revoke", { nonces }).then(() => {
           const out = document.getElementById("kai-card-out");
           if (out) out.innerHTML = "<p class='kai-backup-ok'>Kartu dicabut di server Supabase Postgres &amp; perangkat ini.</p>";
         }).catch(() => {});
@@ -3186,7 +3186,7 @@
       const biayaTab = e.target && e.target.closest ? e.target.closest('[data-otab="biaya"]') : null;
       if (biayaTab && B.getActiveToken()) {
         setTimeout(() => {
-          B.apiFetch("GET", "https://raw.githack.com/Slam691410/gio910/main/site/api/finance/summary").then((r) => {
+          B.apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlfinance/summary").then((r) => {
             const kasEl = document.getElementById("kai-kas");
             if (kasEl && r && r.summary && r.summary.totals) {
               kasEl.textContent = "Rp" + Math.round(Number(r.summary.totals.kas1101 || 0)).toLocaleString("id-ID");
@@ -3199,19 +3199,19 @@
       if (!window.__KAI_LIVE_FINANCE_MOUNTED__ && !document.getElementById("kai-live-finance-script")) {
         const s = document.createElement("script");
         s.id = "kai-live-finance-script";
-        s.src = "https://raw.githack.com/Slam691410/gio910/main/site/assets/kai-live-finance.js?v=20261128v46";
+        s.src = "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/assets/index.htmlkai-live-finance.js?v=20261128v46";
         document.body.appendChild(s);
       }
       if (!window.__KAI_CONNECTORS_HUB_MOUNTED__ && !document.getElementById("kai-connectors-hub-script")) {
         const c = document.createElement("script");
         c.id = "kai-connectors-hub-script";
-        c.src = "https://raw.githack.com/Slam691410/gio910/main/site/assets/kai-connectors-hub.js?v=20261128v46";
+        c.src = "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/assets/index.htmlkai-connectors-hub.js?v=20261128v46";
         document.body.appendChild(c);
       }
       if (!window.__KAI_KYC__ && !document.getElementById("kai-kyc-v47-script")) {
         const k = document.createElement("script");
         k.id = "kai-kyc-v47-script";
-        k.src = "https://raw.githack.com/Slam691410/gio910/main/site/assets/kai-kyc-v47.js?v=20261128v47";
+        k.src = "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/assets/index.htmlkai-kyc-v47.js?v=20261128v47";
         document.body.appendChild(k);
       }
     }

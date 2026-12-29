@@ -66,7 +66,7 @@
     var s = getAuth();
     if (s && s.token) {
       try {
-        await fetch("https://raw.githack.com/Slam691410/gio910/main/site/api/auth/logout", {
+        await fetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/logout", {
           method: "POST",
           headers: { "Content-Type": "application/json", "X-Session-Token": s.token, "x-gio-session": s.token }
         });
@@ -95,7 +95,7 @@
     var s = getAuth();
     if (!s || !s.token || !UUID_RE.test(s.token)) { kycCache = null; renderLauncher(); return; }
     try {
-      var r = await fetch("https://raw.githack.com/Slam691410/gio910/main/site/api/kyc/me", {
+      var r = await fetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlkyc/me", {
         headers: { "x-gio-session": s.token, "X-Session-Token": s.token }
       });
       if (r.ok) {
@@ -222,7 +222,7 @@
         if (!email) return setMsg(false, "Masukkan email akun PT GIO910 terlebih dahulu.");
         setMsg(true, "Mengirim kode OTP aktivasi e-KYC…");
         try {
-          var r = await fetch("https://raw.githack.com/Slam691410/gio910/main/site/api/auth/send-otp", {
+          var r = await fetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/send-otp", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email: email })
@@ -241,7 +241,7 @@
         if (!email || !/^\d{6}$/.test(code)) return setMsg(false, "Masukkan email & kode OTP 6 digit yang valid.");
         setMsg(true, "Memverifikasi OTP aktivasi & membuka formulir KTP/KIA/Paspor…");
         try {
-          var r = await fetch("https://raw.githack.com/Slam691410/gio910/main/site/api/auth/verify-otp", {
+          var r = await fetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/verify-otp", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email: email, code: code, otp: code })
@@ -318,27 +318,27 @@
       '<div class="gad-card">' +
         '<div class="gad-title">3 · Navigasi Ekosistem PT GIO910</div>' +
         '<div class="gad-links">' +
-          '<a class="gad-link" href="https://raw.githack.com/Slam691410/gio910/main/site/index.html">🏢 Portal Utama</a>' +
-          '<a class="gad-link" href="https://raw.githack.com/Slam691410/gio910/main/site/rcos.html">🧭 RCOS Command</a>' +
-          '<a class="gad-link" href="https://raw.githack.com/Slam691410/gio910/main/site/investasi.html">📊 Investment OS</a>' +
-          '<a class="gad-link" href="https://raw.githack.com/Slam691410/gio910/main/site/pos.html">🧾 POS Multi-Outlet</a>' +
-          '<a class="gad-link" href="https://raw.githack.com/Slam691410/gio910/main/site/parameter.html">⚙️ Pusat Parameter</a>' +
-          '<a class="gad-link" href="https://raw.githack.com/Slam691410/gio910/main/site/gerai.html">🛍️ PT Gerai Publik</a>' +
-          '<a class="gad-link" href="https://raw.githack.com/Slam691410/gio910/main/site/karir.html">💼 Portal Karir</a>' +
-          '<a class="gad-link" href="https://raw.githack.com/Slam691410/gio910/main/site/copy-hub.html">✍️ Copy Hub</a>' +
-          '<a class="gad-link" href="https://raw.githack.com/Slam691410/gio910/main/site/ekosistem.html">🌐 Peta Ekosistem</a>' +
-          '<a class="gad-link" href="https://raw.githack.com/Slam691410/gio910/main/site/gas-mobile/Index.html">📱 Portal Mobile</a>' +
+          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html">🏢 Portal Utama</a>' +
+          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/rcos.html">🧭 RCOS Command</a>' +
+          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/investasi.html">📊 Investment OS</a>' +
+          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/pos.html">🧾 POS Multi-Outlet</a>' +
+          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/parameter.html">⚙️ Pusat Parameter</a>' +
+          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/gerai.html">🛍️ PT Gerai Publik</a>' +
+          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/karir.html">💼 Portal Karir</a>' +
+          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/copy-hub.html">✍️ Copy Hub</a>' +
+          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/ekosistem.html">🌐 Peta Ekosistem</a>' +
+          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/gas-mobile/index.htmlIndex.html">📱 Portal Mobile</a>' +
         '</div>' +
         '<div class="gad-title" style="margin-top:11px">Sub-Modul Portal (Direct)</div>' +
         '<div class="gad-links">' +
-          '<a class="gad-link" href="https://raw.githack.com/Slam691410/gio910/main/site/pages/ringkas.html">📈 Ringkasan</a>' +
-          '<a class="gad-link" href="https://raw.githack.com/Slam691410/gio910/main/site/organisasi.html">👥 Organisasi</a>' +
-          '<a class="gad-link" href="https://raw.githack.com/Slam691410/gio910/main/site/pages/tugas.html">✅ Tugas</a>' +
-          '<a class="gad-link" href="https://raw.githack.com/Slam691410/gio910/main/site/pages/inv.html">💎 Investasi 3101</a>' +
-          '<a class="gad-link" href="https://raw.githack.com/Slam691410/gio910/main/site/pages/aset.html">🏛️ 183 Aset</a>' +
-          '<a class="gad-link" href="https://raw.githack.com/Slam691410/gio910/main/site/pages/dokumen.html">📂 Dokumen</a>' +
-          '<a class="gad-link" href="https://raw.githack.com/Slam691410/gio910/main/site/pages/alur.html">🔄 Alur Kerja</a>' +
-          '<a class="gad-link" href="https://raw.githack.com/Slam691410/gio910/main/site/pages/vendor.html">🤝 Vendor &amp; PO</a>' +
+          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/pages/index.htmlringkas.html">📈 Ringkasan</a>' +
+          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/organisasi.html">👥 Organisasi</a>' +
+          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/pages/index.htmltugas.html">✅ Tugas</a>' +
+          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/pages/index.htmlinv.html">💎 Investasi 3101</a>' +
+          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/pages/index.htmlaset.html">🏛️ 183 Aset</a>' +
+          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/pages/index.htmldokumen.html">📂 Dokumen</a>' +
+          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/pages/index.htmlalur.html">🔄 Alur Kerja</a>' +
+          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/pages/index.htmlvendor.html">🤝 Vendor &amp; PO</a>' +
         '</div>' +
       '</div>';
 
@@ -363,7 +363,7 @@
     };
 
     var bIn = body.querySelector("#gad-att-in");
-    if (bIn) bIn.onclick = function () { location.href = "https://raw.githack.com/Slam691410/gio910/main/site/denah3d.html"; }; if (false) {
+    if (bIn) bIn.onclick = function () { location.href = "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/denah3d.html"; }; if (false) {
       var sec = window.__KAI_SECURITY__ || window.KAI_SECURITY_V46;
       if (sec && typeof sec.openLayeredAttendanceModal === "function") {
         sec.openLayeredAttendanceModal({ kind: "in" }).catch(function (e) { if (e && e.message) alert(e.message); });
@@ -371,7 +371,7 @@
     };
 
     var bOut = body.querySelector("#gad-att-out");
-    if (bOut) bOut.onclick = function () { location.href = "https://raw.githack.com/Slam691410/gio910/main/site/denah3d.html"; }; if (false) {
+    if (bOut) bOut.onclick = function () { location.href = "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/denah3d.html"; }; if (false) {
       var sec = window.__KAI_SECURITY__ || window.KAI_SECURITY_V46;
       if (sec && typeof sec.openLayeredAttendanceModal === "function") {
         sec.openLayeredAttendanceModal({ kind: "out" }).catch(function (e) { if (e && e.message) alert(e.message); });

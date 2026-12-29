@@ -58,7 +58,7 @@ function applyZeroTrustCors(req, res, methods = "GET, POST, OPTIONS") {
 function isAllowedWebAsset(rawName) {
   const name = String(rawName || "").trim();
   if (!name || name.length > 160) return false;
-  if (name.includes("..") || name.includes("https://raw.githack.com/Slam691410/gio910/main/site/") || name.includes("\\") || name.includes("\0")) {
+  if (name.includes("..") || name.includes("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html") || name.includes("\\") || name.includes("\0")) {
     return false;
   }
   const lower = name.toLowerCase();

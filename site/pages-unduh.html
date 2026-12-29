@@ -57,7 +57,7 @@
   window.fetch = function(input, init) {
     const url = typeof input === "string" ? input : (input && input.url) || "";
     const tok = getTok();
-    if (tok && (url.includes("https://raw.githack.com/Slam691410/gio910/main/site/api/") || url.includes("gio910-hub") || url.includes("gio910-commerce-ops") || url.includes("gio910-api") || url.includes("gio910-ops") || url.includes("gio910-investment"))) {
+    if (tok && (url.includes("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.html") || url.includes("gio910-hub") || url.includes("gio910-commerce-ops") || url.includes("gio910-api") || url.includes("gio910-ops") || url.includes("gio910-investment"))) {
       init = Object.assign({}, init || {});
       const h = new Headers(init.headers || (input instanceof Request ? input.headers : undefined) || {});
       if (url.includes("gio910-api")) {
@@ -93,8 +93,8 @@
       <button id="gioGateOnboardBtn" type="button" style="width:100%;margin-top:8px;padding:9px;border-radius:9px;border:1px solid #2b4370;background:#13203b;color:#cbd5e1;font-weight:700;font-size:12px;cursor:pointer">🪪 Belum Daftar KTP/KIA/Paspor? Aktivasi Awal e-KYC →</button>
       <div id="gioGateMsg" style="margin-top:10px;font-size:12px;color:#fda4af"></div>
       <div style="margin-top:14px;padding-top:12px;border-top:1px solid #1e293b;display:flex;justify-content:space-between;font-size:12px">
-        <a href="https://raw.githack.com/Slam691410/gio910/main/site/gerai.html" style="color:#7dd3fc;text-decoration:none">🛍️ Toko Publik PT Gerai</a>
-        <a href="https://raw.githack.com/Slam691410/gio910/main/site/karir.html" style="color:#93a6c8;text-decoration:none">💼 Karir &amp; Publik</a>
+        <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/gerai.html" style="color:#7dd3fc;text-decoration:none">🛍️ Toko Publik PT Gerai</a>
+        <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/karir.html" style="color:#93a6c8;text-decoration:none">💼 Karir &amp; Publik</a>
       </div>
     </div>`;
     document.body.appendChild(div);
@@ -346,7 +346,7 @@
           try {
             var u = new URL(s);
             if (u.hostname.indexOf("youtu.be") >= 0) {
-              var p = u.pathname.replace(/^\/+/, "").split("https://raw.githack.com/Slam691410/gio910/main/site/")[0];
+              var p = u.pathname.replace(/^\/+/, "").split("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html")[0];
               if (p) return p;
             }
             var v = u.searchParams.get("v");
@@ -695,7 +695,7 @@
             var pin = window.prompt("Masukkan PIN akses untuk " + uid.trim().toUpperCase() + ":");
             if (!pin) return;
             try {
-              var lr = await fetch(apiBase + "https://raw.githack.com/Slam691410/gio910/main/site/api/auth/login-pin", {
+              var lr = await fetch(apiBase + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/login-pin", {
                 method: "POST",
                 headers: { "Content-Type": "application/json", apikey: anon, Authorization: "Bearer " + anon },
                 body: JSON.stringify({ id: uid.trim().toUpperCase(), pin: pin.trim() })
@@ -722,7 +722,7 @@
           var ytVal = document.getElementById("yt-quick-inp").value.trim();
           var ytList = ytVal ? [{ title: "Video Panduan Portal", url: ytVal, desc: "Video resmi Holding Investasi." }] : (cfg.videos || []);
           try {
-            var sr = await fetch(apiBase + "https://raw.githack.com/Slam691410/gio910/main/site/api/media", {
+            var sr = await fetch(apiBase + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlmedia", {
               method: "POST",
               headers: { "Content-Type": "application/json", apikey: anon, Authorization: "Bearer " + anon, "x-gio-session": tok },
               body: JSON.stringify({ youtubeVideos: ytList, downloads: dlOut })
@@ -752,7 +752,7 @@
           var apiBase = String(window.__KAI_SUPABASE_API_URL__ || "").replace(/\/+$/, "");
           var anon = String(window.__KAI_SUPABASE_ANON_KEY__ || "").trim();
           if (!apiBase) return;
-          fetch(apiBase + "https://raw.githack.com/Slam691410/gio910/main/site/api/media", {
+          fetch(apiBase + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlmedia", {
             headers: anon ? { apikey: anon, Authorization: "Bearer " + anon } : {}
           })
             .then(function (r) { return r.json(); })
@@ -798,8 +798,8 @@
       <p style="margin:0;font-size:12.5px;color:#94a3b8">Seluruh berkas Solidity sudah terkompilasi (solc 0.8.24 + OpenZeppelin 5.1.0, 0 error) dan lolos simulasi EVM Base Sepolia (84532).</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:8px">
-      <a href="https://raw.githack.com/Slam691410/gio910/main/site/dao/hybrid/dao-hybrid-widget.html" style="padding:8px 13px;border-radius:10px;background:#2563eb;color:#fff;text-decoration:none;font-size:12.5px;font-weight:600">🗳️ Konsol Hybrid DAO</a>
-      <a href="https://raw.githack.com/Slam691410/gio910/main/site/dao/full/dao-full-console.html" style="padding:8px 13px;border-radius:10px;background:#7c3aed;color:#fff;text-decoration:none;font-size:12.5px;font-weight:600">⛓️ Konsol Full DAO</a>
+      <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/dao/hybrid/dao-hybrid-widget.html" style="padding:8px 13px;border-radius:10px;background:#2563eb;color:#fff;text-decoration:none;font-size:12.5px;font-weight:600">🗳️ Konsol Hybrid DAO</a>
+      <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/dao/full/dao-full-console.html" style="padding:8px 13px;border-radius:10px;background:#7c3aed;color:#fff;text-decoration:none;font-size:12.5px;font-weight:600">⛓️ Konsol Full DAO</a>
     </div>
   </div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;font-size:12.5px">

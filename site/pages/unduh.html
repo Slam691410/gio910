@@ -597,7 +597,7 @@
           try {
             var u = new URL(s);
             if (u.hostname.indexOf("youtu.be") >= 0) {
-              var p = u.pathname.replace(/^\/+/, "").split("https://raw.githack.com/Slam691410/gio910/main/site/")[0];
+              var p = u.pathname.replace(/^\/+/, "").split("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html")[0];
               if (p) return p;
             }
             var v = u.searchParams.get("v");
@@ -946,7 +946,7 @@
             var pin = window.prompt("Masukkan PIN akses untuk " + uid.trim().toUpperCase() + ":");
             if (!pin) return;
             try {
-              var lr = await fetch(apiBase + "https://raw.githack.com/Slam691410/gio910/main/site/api/auth/login-pin", {
+              var lr = await fetch(apiBase + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/login-pin", {
                 method: "POST",
                 headers: { "Content-Type": "application/json", apikey: anon, Authorization: "Bearer " + anon },
                 body: JSON.stringify({ id: uid.trim().toUpperCase(), pin: pin.trim() })
@@ -973,7 +973,7 @@
           var ytVal = document.getElementById("yt-quick-inp").value.trim();
           var ytList = ytVal ? [{ title: "Video Panduan Portal", url: ytVal, desc: "Video resmi Holding Investasi." }] : (cfg.videos || []);
           try {
-            var sr = await fetch(apiBase + "https://raw.githack.com/Slam691410/gio910/main/site/api/media", {
+            var sr = await fetch(apiBase + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlmedia", {
               method: "POST",
               headers: { "Content-Type": "application/json", apikey: anon, Authorization: "Bearer " + anon, "x-gio-session": tok },
               body: JSON.stringify({ youtubeVideos: ytList, downloads: dlOut })
@@ -1003,7 +1003,7 @@
           var apiBase = String(window.__KAI_SUPABASE_API_URL__ || "").replace(/\/+$/, "");
           var anon = String(window.__KAI_SUPABASE_ANON_KEY__ || "").trim();
           if (!apiBase) return;
-          fetch(apiBase + "https://raw.githack.com/Slam691410/gio910/main/site/api/media", {
+          fetch(apiBase + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlmedia", {
             headers: anon ? { apikey: anon, Authorization: "Bearer " + anon } : {}
           })
             .then(function (r) { return r.json(); })

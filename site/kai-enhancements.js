@@ -2567,8 +2567,8 @@
     const on = read("kai-check-v1", {});
     const onN = ONBOARD.filter((_, i) => on["on-" + (i + 1)]).length;
     const offN = OFFBOARD.filter((_, i) => on["off-" + (i + 1)]).length;
-    const a = $("#kai-on-sum", pane); if (a) a.textContent = onN + "https://raw.githack.com/Slam691410/gio910/main/site/" + ONBOARD.length + " selesai";
-    const b = $("#kai-off-sum", pane); if (b) b.textContent = offN + "https://raw.githack.com/Slam691410/gio910/main/site/" + OFFBOARD.length + " selesai";
+    const a = $("#kai-on-sum", pane); if (a) a.textContent = onN + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html" + ONBOARD.length + " selesai";
+    const b = $("#kai-off-sum", pane); if (b) b.textContent = offN + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html" + OFFBOARD.length + " selesai";
   }
 
   /* ============================================================
