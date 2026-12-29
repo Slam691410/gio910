@@ -84,7 +84,7 @@
   window.fetch = function(input, init) {
     const url = typeof input === "string" ? input : (input && input.url) || "";
     const tok = getTok();
-    if (tok && (url.includes("https://raw.githack.com/Slam691410/gio910/main/site/api/") || url.includes("gio910-hub") || url.includes("gio910-commerce-ops") || url.includes("gio910-api") || url.includes("gio910-ops") || url.includes("gio910-investment"))) {
+    if (tok && (url.includes("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.html") || url.includes("gio910-hub") || url.includes("gio910-commerce-ops") || url.includes("gio910-api") || url.includes("gio910-ops") || url.includes("gio910-investment"))) {
       init = Object.assign({}, init || {});
       const h = new Headers(init.headers || (input instanceof Request ? input.headers : undefined) || {});
       if (url.includes("gio910-api")) {
@@ -120,8 +120,8 @@
       <button id="gioGateOnboardBtn" type="button" style="width:100%;margin-top:8px;padding:9px;border-radius:9px;border:1px solid #2b4370;background:#13203b;color:#cbd5e1;font-weight:700;font-size:12px;cursor:pointer">🪪 Belum Daftar KTP/KIA/Paspor? Aktivasi Awal e-KYC →</button>
       <div id="gioGateMsg" style="margin-top:10px;font-size:12px;color:#fda4af"></div>
       <div style="margin-top:14px;padding-top:12px;border-top:1px solid #1e293b;display:flex;justify-content:space-between;font-size:12px">
-        <a href="https://raw.githack.com/Slam691410/gio910/main/site/gerai.html" style="color:#7dd3fc;text-decoration:none">🛍️ Toko Publik PT Gerai</a>
-        <a href="https://raw.githack.com/Slam691410/gio910/main/site/karir.html" style="color:#93a6c8;text-decoration:none">💼 Karir &amp; Publik</a>
+        <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/gerai.html" style="color:#7dd3fc;text-decoration:none">🛍️ Toko Publik PT Gerai</a>
+        <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/karir.html" style="color:#93a6c8;text-decoration:none">💼 Karir &amp; Publik</a>
       </div>
     </div>`;
     document.body.appendChild(div);
@@ -156,16 +156,16 @@
     <div class="wrap">
       <nav class="mode5-bar" aria-label="Navigasi Ekosistem DAO PT GIO910">
         <span class="m5-lbl">Ekosistem DAO (7 PT · 4 Metode) ·</span>
-        <a href="https://raw.githack.com/Slam691410/gio910/main/site/dao/hybrid/dao-hybrid-widget.html">Hybrid DAO</a>
-        <a href="https://raw.githack.com/Slam691410/gio910/main/site/dao/full/dao-full-console.html" class="active">Full DAO</a>
-        <a href="https://raw.githack.com/Slam691410/gio910/main/site/ekosistem.html">Ekosistem</a>
-        <a href="https://raw.githack.com/Slam691410/gio910/main/site/investasi.html">Investasi</a>
-        <a href="https://raw.githack.com/Slam691410/gio910/main/site/rcos.html">RCOS</a>
-        <a href="https://raw.githack.com/Slam691410/gio910/main/site/gerai.html">Gerai (WP)</a>
-        <a href="https://raw.githack.com/Slam691410/gio910/main/site/copy-hub.html">Copy Hub</a>
-        <a href="https://raw.githack.com/Slam691410/gio910/main/site/parameter.html">Parameter</a>
-        <a href="https://raw.githack.com/Slam691410/gio910/main/site/karir.html">Karir (SSKAI)</a>
-        <a href="https://raw.githack.com/Slam691410/gio910/main/site/pages/unduh.html">Unduh Kit</a>
+        <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/dao/hybrid/dao-hybrid-widget.html">Hybrid DAO</a>
+        <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/dao/full/dao-full-console.html" class="active">Full DAO</a>
+        <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/ekosistem.html">Ekosistem</a>
+        <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/investasi.html">Investasi</a>
+        <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/rcos.html">RCOS</a>
+        <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/gerai.html">Gerai (WP)</a>
+        <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/copy-hub.html">Copy Hub</a>
+        <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/parameter.html">Parameter</a>
+        <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/karir.html">Karir (SSKAI)</a>
+        <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/pages/unduh.html">Unduh Kit</a>
         <a href="https://gio910.biz.id/" target="_blank" rel="noopener">gio910.biz.id ↗</a>
       </nav>
 
@@ -320,10 +320,10 @@
       } from "./dao-web3-adapter.js";
 
       const SOL_URLS = {
-        "Gio910FullDAO_Remix.sol": "https://raw.githack.com/Slam691410/gio910/main/site/api/connectors?sub=asset&name=Gio910FullDAO_Remix.sol",
-        "Gio910Token.sol": "https://raw.githack.com/Slam691410/gio910/main/site/api/connectors?sub=asset&name=Gio910Token.sol",
-        "Gio910Timelock.sol": "https://raw.githack.com/Slam691410/gio910/main/site/api/connectors?sub=asset&name=Gio910Timelock.sol",
-        "Gio910Governor.sol": "https://raw.githack.com/Slam691410/gio910/main/site/api/connectors?sub=asset&name=Gio910Governor.sol",
+        "Gio910FullDAO_Remix.sol": "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors?sub=asset&name=Gio910FullDAO_Remix.sol",
+        "Gio910Token.sol": "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors?sub=asset&name=Gio910Token.sol",
+        "Gio910Timelock.sol": "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors?sub=asset&name=Gio910Timelock.sol",
+        "Gio910Governor.sol": "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors?sub=asset&name=Gio910Governor.sol",
       };
       const solCache = {};
       const CHAIN_META = {
@@ -398,7 +398,7 @@
 
       async function logTxToPostgres(actionType, txHash, details) {
         try {
-          await fetch("https://raw.githack.com/Slam691410/gio910/main/site/api/dao/proposals", {
+          await fetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmldao/proposals", {
             method: "POST",
             headers: apiHeaders(),
             body: JSON.stringify({
@@ -416,7 +416,7 @@
 
       async function loadRegistry() {
         try {
-          const r = await fetch("https://raw.githack.com/Slam691410/gio910/main/site/api/dao/proposals?view=registry", { headers: apiHeaders() });
+          const r = await fetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmldao/proposals?view=registry", { headers: apiHeaders() });
           const d = await r.json();
           if (!r.ok || !d.success) return;
           registryNetworks = d.networks || [];
@@ -481,7 +481,7 @@
         const tl = document.getElementById("inp-timelock").value.trim();
         setMsg("gov-status", "Menyimpan alamat kontrak ke Postgres…");
         try {
-          const r = await fetch("https://raw.githack.com/Slam691410/gio910/main/site/api/dao/proposals", {
+          const r = await fetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmldao/proposals", {
             method: "POST",
             headers: apiHeaders(),
             body: JSON.stringify({ action: "save_registry", network_slug: slug, token_contract: token, governor_contract: gov, treasury_address: tl }),
@@ -531,7 +531,7 @@
         try {
           const fSel = document.getElementById("filter-full-entity");
           const entQ = fSel && fSel.value ? ("?entity=" + encodeURIComponent(fSel.value)) : "";
-          const r = await fetch("https://raw.githack.com/Slam691410/gio910/main/site/api/dao/proposals" + entQ, { headers: apiHeaders() });
+          const r = await fetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmldao/proposals" + entQ, { headers: apiHeaders() });
           const d = await r.json();
           if (r.status === 401) {
             box.innerHTML = '<p class="muted">Silakan login Biometrik e-KYC terlebih dahulu untuk mengakses registri proposal.</p>';
@@ -579,7 +579,7 @@
         box.querySelectorAll("[data-db-vote]").forEach((btn) => {
           btn.addEventListener("click", async () => {
             btn.disabled = true;
-            const r = await fetch("https://raw.githack.com/Slam691410/gio910/main/site/api/dao/vote", {
+            const r = await fetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmldao/vote", {
               method: "POST",
               headers: apiHeaders(),
               body: JSON.stringify({ proposal_code: btn.getAttribute("data-code"), choice: btn.getAttribute("data-db-vote"), wallet_address: (session && session.address) || "" }),
@@ -642,7 +642,7 @@
           const tx = await createEthTransferProposal(ethers, session.signer, gov, to, ethVal, desc);
           const hash = (tx && (tx.hash || tx.transactionHash)) || "";
           setMsg("prop-tx", "✅ Proposal on-chain terkirim! Tx: " + hash);
-          await fetch("https://raw.githack.com/Slam691410/gio910/main/site/api/dao/proposals", {
+          await fetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmldao/proposals", {
             method: "POST",
             headers: apiHeaders(),
             body: JSON.stringify({
@@ -671,7 +671,7 @@
         if (desc.length < 4) { setMsg("prop-tx", "Isi rincian proposal minimal 4 karakter.", true); return; }
         setMsg("prop-tx", "Menyimpan draf proposal on-chain ke Postgres + Sheets + Notion…");
         try {
-          const r = await fetch("https://raw.githack.com/Slam691410/gio910/main/site/api/dao/proposals", {
+          const r = await fetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmldao/proposals", {
             method: "POST",
             headers: apiHeaders(),
             body: JSON.stringify({

@@ -1,3 +1,5 @@
-SALINAN PORTAL v13 UNTUK RAW.GITHACK (ter-render di browser)
-Sumber: folder github/ di repo ini. Referensi absolut /assets/... dsb diarahkan ke https://raw.githack.com/Slam691410/gio910/main/site/
-JSdelivr menyajikan html sebagai teks mentah, githack menyajikan text/html. Dibuat 30 Des 2026.
+SALINAN PORTAL v13 — ENTRY POINT:
+https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html
+Halaman .html dirender htmlpreview (github.io, JS), aset via raw.githack.com (text/html & mime benar).
+JANGAN pakai jsDelivr CDN untuk html: disajikan sebagai teks mentah (screenshot 30 Des 02:01 WIB).
+Sumber: folder github/. Transformasi 30 Des 2026, diverifikasi node --check 43/43 JS.

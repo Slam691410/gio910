@@ -119,7 +119,7 @@
         const box = document.getElementById("props-box");
         let dbItems = [];
         try {
-          const r = await fetch(API + "https://raw.githack.com/Slam691410/gio910/main/site/api/dao/proposals", { headers: apiHeaders() });
+          const r = await fetch(API + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmldao/proposals", { headers: apiHeaders() });
           const d = await r.json();
           dbItems = (d.proposals || []).filter((p) => p.mode === "onchain" || p.mode === "hybrid");
         } catch (_) {}
@@ -154,7 +154,7 @@
 
         box.querySelectorAll("[data-db-vote]").forEach((btn) => {
           btn.addEventListener("click", async () => {
-            await fetch(API + "https://raw.githack.com/Slam691410/gio910/main/site/api/dao/vote", {
+            await fetch(API + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmldao/vote", {
               method: "POST",
               headers: apiHeaders(),
               body: JSON.stringify({ proposal_code: btn.getAttribute("data-code"), choice: btn.getAttribute("data-db-vote") }),
@@ -226,7 +226,7 @@
           const desc = document.getElementById("inp-desc").value.trim();
           out.textContent = "Mengirim proposal ke blockchain…";
           const res = await createEthTransferProposal(ethers, session.signer, gov, to, eth, desc);
-          await fetch(API + "https://raw.githack.com/Slam691410/gio910/main/site/api/dao/proposals", {
+          await fetch(API + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmldao/proposals", {
             method: "POST",
             headers: apiHeaders(),
             body: JSON.stringify({
@@ -253,7 +253,7 @@
         const gov = (document.getElementById("inp-gov").value || "Gio910Governor").trim();
         if (!desc) { out.textContent = "Isi rincian proposal terlebih dahulu."; return; }
         try {
-          const r = await fetch(API + "https://raw.githack.com/Slam691410/gio910/main/site/api/dao/proposals", {
+          const r = await fetch(API + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmldao/proposals", {
             method: "POST",
             headers: apiHeaders(),
             body: JSON.stringify({
@@ -308,7 +308,7 @@
           const out = await encryptFileForIpfs(buf, pass);
           triggerDownload(out, f.name + ".kaienc");
           try {
-            await fetch(API + "https://raw.githack.com/Slam691410/gio910/main/site/api/connectors/action", {
+            await fetch(API + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors/action", {
               method: "POST",
               headers: apiHeaders(),
               body: JSON.stringify({

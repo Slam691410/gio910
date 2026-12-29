@@ -209,7 +209,7 @@ table, pre, code {
   window.fetch = function(input, init) {
     const url = typeof input === "string" ? input : (input && input.url) || "";
     const tok = getTok();
-    if (tok && (url.includes("https://raw.githack.com/Slam691410/gio910/main/site/api/") || url.includes("gio910-hub") || url.includes("gio910-commerce-ops") || url.includes("gio910-api") || url.includes("gio910-ops") || url.includes("gio910-investment"))) {
+    if (tok && (url.includes("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.html") || url.includes("gio910-hub") || url.includes("gio910-commerce-ops") || url.includes("gio910-api") || url.includes("gio910-ops") || url.includes("gio910-investment"))) {
       init = Object.assign({}, init || {});
       const h = new Headers(init.headers || (input instanceof Request ? input.headers : undefined) || {});
       if (url.includes("gio910-api")) {
@@ -245,8 +245,8 @@ table, pre, code {
       <button id="gioGateOnboardBtn" type="button" style="width:100%;margin-top:8px;padding:9px;border-radius:9px;border:1px solid #2b4370;background:#13203b;color:#cbd5e1;font-weight:700;font-size:12px;cursor:pointer">🪪 Belum Daftar KTP/KIA/Paspor? Aktivasi Awal e-KYC →</button>
       <div id="gioGateMsg" style="margin-top:10px;font-size:12px;color:#fda4af"></div>
       <div style="margin-top:14px;padding-top:12px;border-top:1px solid #1e293b;display:flex;justify-content:space-between;font-size:12px">
-        <a href="https://raw.githack.com/Slam691410/gio910/main/site/gerai.html" style="color:#7dd3fc;text-decoration:none">🛍️ Toko Publik PT Gerai</a>
-        <a href="https://raw.githack.com/Slam691410/gio910/main/site/karir.html" style="color:#93a6c8;text-decoration:none">💼 Karir &amp; Publik</a>
+        <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/gerai.html" style="color:#7dd3fc;text-decoration:none">🛍️ Toko Publik PT Gerai</a>
+        <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/karir.html" style="color:#93a6c8;text-decoration:none">💼 Karir &amp; Publik</a>
       </div>
     </div>`;
     document.body.appendChild(div);
@@ -291,9 +291,9 @@ table, pre, code {
       <span id="actor-pill" class="pill warn" style="cursor:pointer" title="Klik untuk Login Cepat SSO">Mode Tinjau (Publik)</span>
       <button class="btn prim sm" id="btn-inv-login" type="button">🛡️ Masuk Biometrik</button>
       <button class="btn sm hidden" id="btn-inv-logout" type="button">Keluar</button>
-      <a class="btn sm" href="https://raw.githack.com/Slam691410/gio910/main/site/portal.html">← Portal</a>
-      <a class="btn sm" href="https://raw.githack.com/Slam691410/gio910/main/site/rcos.html">🧭 RCOS</a>
-      <a class="btn sm" href="https://raw.githack.com/Slam691410/gio910/main/site/pos.html">🧾 POS v9.2.0</a><a class="btn sm" href="https://raw.githack.com/Slam691410/gio910/main/site/gerai.html">🛍️ Toko Publik</a><a class="btn sm" href="https://raw.githack.com/Slam691410/gio910/main/site/karir.html">🎯 Karir &amp; Sim</a><a class="btn sm" href="https://raw.githack.com/Slam691410/gio910/main/site/parameter.html">⚙️ Parameter</a>
+      <a class="btn sm" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/portal.html">← Portal</a>
+      <a class="btn sm" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/rcos.html">🧭 RCOS</a>
+      <a class="btn sm" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/pos.html">🧾 POS v9.2.0</a><a class="btn sm" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/gerai.html">🛍️ Toko Publik</a><a class="btn sm" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/karir.html">🎯 Karir &amp; Sim</a><a class="btn sm" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/parameter.html">⚙️ Parameter</a>
       <button class="btn ok sm" id="btn-refresh-feeds" type="button">📡 Segarkan data pasar</button>
       <button class="btn prim sm" id="btn-reload" type="button">↻ Muat Ulang</button>
     </div>
@@ -351,14 +351,14 @@ table, pre, code {
 <script>
 (() => {
   "use strict";
-  const API = "https://raw.githack.com/Slam691410/gio910/main/site/api/invest";
+  const API = "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlinvest";
   const S = { tab: "catalog", data: null, fGrp: "ALL", fIps: "ALL", fRisk: "ALL", q: "", selDealId: null };
   const $ = (id) => document.getElementById(id);
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const rp = (n) => "Rp " + Math.round(Number(n || 0)).toLocaleString("id-ID");
   const pct = (n, d = 2) => (Number(n || 0)).toLocaleString("id-ID", { maximumFractionDigits: d }) + "%";
   function toast(msg) { const el = $("toast"); el.textContent = msg; el.style.display = "block"; clearTimeout(toast._t); toast._t = setTimeout(() => el.style.display = "none", 4200); }
-  const AUTH_API = "https://raw.githack.com/Slam691410/gio910/main/site/api/auth";
+  const AUTH_API = "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth";
   const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   function persistInvSession(token, user) {
     if (!token || !UUID_RE.test(token)) return;
@@ -522,7 +522,7 @@ table, pre, code {
     $("dossier-modal").classList.add("open");
     $("dossier-body").innerHTML = `<div style="padding:24px;text-align:center;color:var(--acc)">Memuat Dossier 360° untuk aset <b>${esc(code)}</b>…</div>`;
     try {
-      const res = await apiFetch("https://raw.githack.com/Slam691410/gio910/main/site/asset/" + encodeURIComponent(code));
+      const res = await apiFetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/asset/index.html" + encodeURIComponent(code));
       const a = res.asset, rub = res.rubric || { criteria: [], mandatory_negative_checks: [] };
       const crits = Array.isArray(rub.criteria) ? rub.criteria : [], negs = Array.isArray(rub.mandatory_negative_checks) ? rub.mandatory_negative_checks : [];
       const latestSc = (res.screenings || [])[0] || {}, existingScores = latestSc.scores_json || {}, canEdit = Boolean(S.data.authenticated);
@@ -582,7 +582,7 @@ table, pre, code {
       };
       $("btn-save-ips-asset").onclick = async () => {
         try {
-          await apiFetch("https://raw.githack.com/Slam691410/gio910/main/site/ips/asset", { method: "POST", body: JSON.stringify({ asset_code: a.code, ips_tier: $("ips-e-tier").value, max_weight_pct: Number($("ips-e-cap").value), hurdle_rate_pct: Number($("ips-e-hurdle").value), blacklist_reason: $("ips-e-reason").value }) });
+          await apiFetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/ips/index.htmlasset", { method: "POST", body: JSON.stringify({ asset_code: a.code, ips_tier: $("ips-e-tier").value, max_weight_pct: Number($("ips-e-cap").value), hurdle_rate_pct: Number($("ips-e-hurdle").value), blacklist_reason: $("ips-e-reason").value }) });
           toast(`Kebijakan IPS aset ${a.code} diperbarui.`);
           $("dossier-modal").classList.remove("open"); await loadAll();
         } catch (e) { toast("Gagal: " + e.message); }
@@ -678,7 +678,7 @@ table, pre, code {
     $("panel-dd").querySelectorAll("[data-sel-deal]").forEach((tr) => tr.onclick = () => { S.selDealId = tr.dataset.selDeal; renderDD(); });
     $("panel-dd").querySelectorAll("[data-dd-save]").forEach((btn) => btn.onclick = async () => {
       const id = btn.dataset.ddSave;
-      try { await apiFetch("https://raw.githack.com/Slam691410/gio910/main/site/dd/item", { method: "POST", body: JSON.stringify({ id, status: $("panel-dd").querySelector(`[data-dd-st="${id}"]`).value, evidence_note: $("panel-dd").querySelector(`[data-dd-note="${id}"]`).value }) }); toast("Status DD diperbarui."); await loadAll(); }
+      try { await apiFetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/dd/index.htmlitem", { method: "POST", body: JSON.stringify({ id, status: $("panel-dd").querySelector(`[data-dd-st="${id}"]`).value, evidence_note: $("panel-dd").querySelector(`[data-dd-note="${id}"]`).value }) }); toast("Status DD diperbarui."); await loadAll(); }
       catch (e) { toast("Gagal: " + e.message); }
     });
   }
@@ -725,12 +725,12 @@ table, pre, code {
     $("panel-ic").querySelectorAll("[data-v-cast]").forEach((btn) => btn.onclick = async () => {
       const id = btn.dataset.vCast;
       try {
-        const out = await apiFetch("https://raw.githack.com/Slam691410/gio910/main/site/ic/vote", { method: "POST", body: JSON.stringify({ memo_id: id, voter_role: $("panel-ic").querySelector(`[data-v-role="${id}"]`).value, vote: $("panel-ic").querySelector(`[data-v-vote="${id}"]`).value, rationale: $("panel-ic").querySelector(`[data-v-rat="${id}"]`).value || "Disetujui sesuai kebijakan IPS GIO910." }) });
+        const out = await apiFetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/ic/index.htmlvote", { method: "POST", body: JSON.stringify({ memo_id: id, voter_role: $("panel-ic").querySelector(`[data-v-role="${id}"]`).value, vote: $("panel-ic").querySelector(`[data-v-vote="${id}"]`).value, rationale: $("panel-ic").querySelector(`[data-v-rat="${id}"]`).value || "Disetujui sesuai kebijakan IPS GIO910." }) });
         toast(`Suara IC tercatat! Status Memo: ${out.decision_status} (${out.approvals} setuju)`); await loadAll();
       } catch (e) { toast("Gagal: " + e.message); }
     });
     $("btn-create-ic").onclick = async () => {
-      try { await apiFetch("https://raw.githack.com/Slam691410/gio910/main/site/ic/memo", { method: "POST", body: JSON.stringify({ asset_code: $("ic-code").value, action_type: $("ic-act").value, proposed_amount_idr: Number($("ic-amt").value), funding_source: $("ic-fund").value, title: $("ic-title").value, thesis: $("ic-thesis").value, key_risks: $("ic-risks").value, mitigations: $("ic-mit").value, exit_plan: $("ic-exit").value }) }); toast("IC Memo baru diterbitkan."); await loadAll(); }
+      try { await apiFetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/ic/index.htmlmemo", { method: "POST", body: JSON.stringify({ asset_code: $("ic-code").value, action_type: $("ic-act").value, proposed_amount_idr: Number($("ic-amt").value), funding_source: $("ic-fund").value, title: $("ic-title").value, thesis: $("ic-thesis").value, key_risks: $("ic-risks").value, mitigations: $("ic-mit").value, exit_plan: $("ic-exit").value }) }); toast("IC Memo baru diterbitkan."); await loadAll(); }
       catch (e) { toast("Gagal: " + e.message); }
     };
   }
@@ -794,7 +794,7 @@ table, pre, code {
     ["tr-code", "tr-units", "tr-price"].forEach((id) => $(id).oninput = updGuard);
     updGuard();
     $("btn-exec-trade").onclick = async () => {
-      try { const out = await apiFetch("https://raw.githack.com/Slam691410/gio910/main/site/trade/execute", { method: "POST", body: JSON.stringify({ asset_code: $("tr-code").value, tx_type: $("tr-type").value, units: Number($("tr-units").value), price_idr: Number($("tr-price").value), ic_memo_id: $("tr-memo").value || null, counterparty: $("tr-cp").value, notes: $("tr-note").value }) }); toast(out.message || `Transaksi ${out.tx_code} ${out.status} (GL #${out.journal_id || "-"})`); await loadAll(); }
+      try { const out = await apiFetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/trade/index.htmlexecute", { method: "POST", body: JSON.stringify({ asset_code: $("tr-code").value, tx_type: $("tr-type").value, units: Number($("tr-units").value), price_idr: Number($("tr-price").value), ic_memo_id: $("tr-memo").value || null, counterparty: $("tr-cp").value, notes: $("tr-note").value }) }); toast(out.message || `Transaksi ${out.tx_code} ${out.status} (GL #${out.journal_id || "-"})`); await loadAll(); }
       catch (e) { toast("DIBLOKIR: " + e.message); }
     };
   }
@@ -867,19 +867,19 @@ table, pre, code {
       </div>`;
     $("panel-risk").querySelectorAll("[data-pol-save]").forEach((btn) => btn.onclick = async () => {
       const k = btn.dataset.polSave;
-      try { await apiFetch("https://raw.githack.com/Slam691410/gio910/main/site/ips/policy", { method: "POST", body: JSON.stringify({ policy_key: k, limit_value: Number($("panel-risk").querySelector(`[data-pol-val="${k}"]`).value) }) }); toast(`Kebijakan IPS ${k} diperbarui.`); await loadAll(); }
+      try { await apiFetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/ips/index.htmlpolicy", { method: "POST", body: JSON.stringify({ policy_key: k, limit_value: Number($("panel-risk").querySelector(`[data-pol-val="${k}"]`).value) }) }); toast(`Kebijakan IPS ${k} diperbarui.`); await loadAll(); }
       catch (e) { toast("Gagal: " + e.message); }
     });
     $("btn-run-8-agents").onclick = async () => {
-      try { toast("Menjalankan 8 Agent AI domain investasi…"); await apiFetch("https://raw.githack.com/Slam691410/gio910/main/site/agents/run", { method: "POST", body: JSON.stringify({ agent_ids: keyAgents }) }); toast("8 Agent AI investasi selesai menganalisa data live!"); await loadAll(); }
+      try { toast("Menjalankan 8 Agent AI domain investasi…"); await apiFetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/agents/index.htmlrun", { method: "POST", body: JSON.stringify({ agent_ids: keyAgents }) }); toast("8 Agent AI investasi selesai menganalisa data live!"); await loadAll(); }
       catch (e) { toast("Gagal: " + e.message); }
     };
     $("btn-save-cf").onclick = async () => {
-      try { const out = await apiFetch("https://raw.githack.com/Slam691410/gio910/main/site/cashflow/record", { method: "POST", body: JSON.stringify({ position_id: $("cf-pos").value, cf_type: $("cf-type").value, gross_amount_idr: Number($("cf-gross").value), tax_withheld_idr: Number($("cf-tax").value) }) }); toast(`Cashflow dicatat & auto-jurnal GL #${out.journal_id}!`); await loadAll(); }
+      try { const out = await apiFetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/cashflow/index.htmlrecord", { method: "POST", body: JSON.stringify({ position_id: $("cf-pos").value, cf_type: $("cf-type").value, gross_amount_idr: Number($("cf-gross").value), tax_withheld_idr: Number($("cf-tax").value) }) }); toast(`Cashflow dicatat & auto-jurnal GL #${out.journal_id}!`); await loadAll(); }
       catch (e) { toast("Gagal: " + e.message); }
     };
     $("btn-save-rv").onclick = async () => {
-      try { await apiFetch("https://raw.githack.com/Slam691410/gio910/main/site/review/record", { method: "POST", body: JSON.stringify({ position_id: $("rv-pos").value, decision: $("rv-dec").value, review_period: $("rv-per").value, next_review_date: $("rv-next").value, action_plan: $("rv-plan").value || "Sesuai mandat IPS GIO910." }) }); toast("Quarterly Asset Review tersimpan."); await loadAll(); }
+      try { await apiFetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/review/index.htmlrecord", { method: "POST", body: JSON.stringify({ position_id: $("rv-pos").value, decision: $("rv-dec").value, review_period: $("rv-per").value, next_review_date: $("rv-next").value, action_plan: $("rv-plan").value || "Sesuai mandat IPS GIO910." }) }); toast("Quarterly Asset Review tersimpan."); await loadAll(); }
       catch (e) { toast("Gagal: " + e.message); }
     };
   }
@@ -889,7 +889,7 @@ table, pre, code {
   $("main-tabs").querySelectorAll(".tab").forEach((b) => b.onclick = () => switchTab(b.dataset.tab));
   $("btn-reload").onclick = loadAll;
   $("btn-refresh-feeds").onclick = async () => {
-    try { toast("Menyegarkan live market feeds (FX, Crypto, Gold, IHSG, S&P500)…"); const out = await apiFetch("https://raw.githack.com/Slam691410/gio910/main/site/feeds/refresh", { method: "POST" }); toast(`Feed diperbarui: ${out.feeds_updated} simbol · ${out.positions_repriced} posisi MTM + Auto-GL OCI!`); await loadAll(); }
+    try { toast("Menyegarkan live market feeds (FX, Crypto, Gold, IHSG, S&P500)…"); const out = await apiFetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/feeds/index.htmlrefresh", { method: "POST" }); toast(`Feed diperbarui: ${out.feeds_updated} simbol · ${out.positions_repriced} posisi MTM + Auto-GL OCI!`); await loadAll(); }
     catch (e) { toast("Perlu login untuk refresh feed: " + e.message); }
   };
   $("dossier-modal").onclick = (e) => { if (e.target === $("dossier-modal")) $("dossier-modal").classList.remove("open"); };
@@ -965,18 +965,18 @@ table, pre, code {
       <p style="margin:0;font-size:13px;color:#94a3b8">Usulkan &amp; ratifikasi alokasi portofolio, Capex anak usaha, dan pencairan kas Timelock secara transparan dengan kendali mayoritas 60% Holding.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:8px">
-      <a href="https://raw.githack.com/Slam691410/gio910/main/site/dao/hybrid/dao-hybrid-widget.html?entity=ENT-HOLD" style="padding:9px 14px;border-radius:10px;background:#2563eb;color:#fff;text-decoration:none;font-size:13px;font-weight:600">🗳️ Buka Hybrid DAO (Gratis)</a>
-      <a href="https://raw.githack.com/Slam691410/gio910/main/site/dao/full/dao-full-console.html?entity=ENT-HOLD" style="padding:9px 14px;border-radius:10px;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;text-decoration:none;font-size:13px;font-weight:600">⛓️ Buka Full DAO On-Chain</a>
+      <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/dao/hybrid/dao-hybrid-widget.html?entity=ENT-HOLD" style="padding:9px 14px;border-radius:10px;background:#2563eb;color:#fff;text-decoration:none;font-size:13px;font-weight:600">🗳️ Buka Hybrid DAO (Gratis)</a>
+      <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/dao/full/dao-full-console.html?entity=ENT-HOLD" style="padding:9px 14px;border-radius:10px;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;text-decoration:none;font-size:13px;font-weight:600">⛓️ Buka Full DAO On-Chain</a>
     </div>
   </div>
   <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;font-size:11.5px">
-    <a href="https://raw.githack.com/Slam691410/gio910/main/site/dao/full/dao-full-console.html?entity=ENT-HOLD" style="padding:4px 10px;border-radius:999px;background:#1e293b;color:#facc15;text-decoration:none;border:1px solid #334155">ENT-HOLD · Induk</a>
-    <a href="https://raw.githack.com/Slam691410/gio910/main/site/dao/full/dao-full-console.html?entity=ENT-GERAI" style="padding:4px 10px;border-radius:999px;background:#1e293b;color:#cbd5e1;text-decoration:none;border:1px solid #334155">ENT-GERAI · Ritel/F&amp;B</a>
-    <a href="https://raw.githack.com/Slam691410/gio910/main/site/dao/full/dao-full-console.html?entity=ENT-PROP" style="padding:4px 10px;border-radius:999px;background:#1e293b;color:#cbd5e1;text-decoration:none;border:1px solid #334155">ENT-PROP · Properti</a>
-    <a href="https://raw.githack.com/Slam691410/gio910/main/site/dao/full/dao-full-console.html?entity=ENT-DIGIP" style="padding:4px 10px;border-radius:999px;background:#1e293b;color:#cbd5e1;text-decoration:none;border:1px solid #334155">ENT-DIGIP · Digital/IP</a>
-    <a href="https://raw.githack.com/Slam691410/gio910/main/site/dao/full/dao-full-console.html?entity=ENT-AGRI" style="padding:4px 10px;border-radius:999px;background:#1e293b;color:#cbd5e1;text-decoration:none;border:1px solid #334155">ENT-AGRI · Agri/ESG</a>
-    <a href="https://raw.githack.com/Slam691410/gio910/main/site/dao/full/dao-full-console.html?entity=ENT-KOLEK" style="padding:4px 10px;border-radius:999px;background:#1e293b;color:#cbd5e1;text-decoration:none;border:1px solid #334155">ENT-KOLEK · Kustodian</a>
-    <a href="https://raw.githack.com/Slam691410/gio910/main/site/dao/hybrid/dao-hybrid-widget.html?entity=ENT-SSKAI" style="padding:4px 10px;border-radius:999px;background:#1e293b;color:#86efac;text-decoration:none;border:1px solid #334155">ENT-SSKAI · Hybrid Only 🔒</a>
+    <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/dao/full/dao-full-console.html?entity=ENT-HOLD" style="padding:4px 10px;border-radius:999px;background:#1e293b;color:#facc15;text-decoration:none;border:1px solid #334155">ENT-HOLD · Induk</a>
+    <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/dao/full/dao-full-console.html?entity=ENT-GERAI" style="padding:4px 10px;border-radius:999px;background:#1e293b;color:#cbd5e1;text-decoration:none;border:1px solid #334155">ENT-GERAI · Ritel/F&amp;B</a>
+    <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/dao/full/dao-full-console.html?entity=ENT-PROP" style="padding:4px 10px;border-radius:999px;background:#1e293b;color:#cbd5e1;text-decoration:none;border:1px solid #334155">ENT-PROP · Properti</a>
+    <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/dao/full/dao-full-console.html?entity=ENT-DIGIP" style="padding:4px 10px;border-radius:999px;background:#1e293b;color:#cbd5e1;text-decoration:none;border:1px solid #334155">ENT-DIGIP · Digital/IP</a>
+    <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/dao/full/dao-full-console.html?entity=ENT-AGRI" style="padding:4px 10px;border-radius:999px;background:#1e293b;color:#cbd5e1;text-decoration:none;border:1px solid #334155">ENT-AGRI · Agri/ESG</a>
+    <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/dao/full/dao-full-console.html?entity=ENT-KOLEK" style="padding:4px 10px;border-radius:999px;background:#1e293b;color:#cbd5e1;text-decoration:none;border:1px solid #334155">ENT-KOLEK · Kustodian</a>
+    <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/dao/hybrid/dao-hybrid-widget.html?entity=ENT-SSKAI" style="padding:4px 10px;border-radius:999px;background:#1e293b;color:#86efac;text-decoration:none;border:1px solid #334155">ENT-SSKAI · Hybrid Only 🔒</a>
   </div>
   <div id="gioDaoDockFeed" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;font-size:12.5px">
     <div style="padding:12px;border-radius:10px;background:rgba(15,23,42,.7);border:1px solid #1e293b;color:#94a3b8">Memuat status live Hybrid &amp; Full DAO…</div>
@@ -989,7 +989,7 @@ table, pre, code {
   const tok = localStorage.getItem("gio910_session_token") || localStorage.getItem("kai_session_token") || localStorage.getItem("rcos_token") || localStorage.getItem("gio_token") || "";
   const hdr = tok ? { "x-gio-session": tok, "Authorization": "Bearer " + tok } : {};
   const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c]));
-  fetch("https://raw.githack.com/Slam691410/gio910/main/site/api/dao/proposals", { headers: hdr }).then(async (r) => {
+  fetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmldao/proposals", { headers: hdr }).then(async (r) => {
     if (r.status === 401) {
       box.innerHTML = '<div style="padding:12px;border-radius:10px;background:rgba(30,41,59,.7);border:1px solid #334155;color:#cbd5e1">🔐 Login Biometrik e-KYC terlebih dahulu untuk melihat daftar proposal DAO live &amp; memberikan suara.</div>';
       return;
@@ -1025,7 +1025,7 @@ let last49='—';function render49(){for(const x of document.querySelectorAll('[
 write('live-pill','Dibaca '+time(d.checked));if(d.roster&&d.roster!=='5f6682c469f4ace733203e0181b0bc243b53235787f0e2fc54372a1e97b92ffc')write('model38','Register struktur berubah. Verifikasi ulang bagan sebelum menggunakannya.');write('sec-matrix','FORCE RLS · '+d.forced+' / '+d.tables+' tabel skema public. Ini bukan audit kebijakan akses.');write('gh-status','Sumber: katalog PostgreSQL dan register grup. Waktu server: '+time(d.checked));let t=d.model;
 let desc=t&&d.hold!=null&&d.public!=null?`Skenario induk: keluarga ${+d.hold}%, publik ${+d.public}%. Anak usaha: induk ${+t[0]}%, keluarga langsung ${+t[1]}%, publik ${+t[2]}%. Porsi ekonomi keluarga ${+t[3]}%.`:'Model kepemilikan berbeda per entitas. Periksa register resmi.';if(!d.roster||d.roster==='5f6682c469f4ace733203e0181b0bc243b53235787f0e2fc54372a1e97b92ffc')write('model38',desc+' Bukan konfirmasi status Tbk, IPO atau kendali hukum.');
 if($('score-kpis'))$('score-kpis').innerHTML=[['Entitas',d.entities,'Aktif dalam register'],['Akun buku besar',d.coa,'Bagan akun grup'],['Peta jalan',d.done+' / '+d.roadmap,'Milestone selesai'],['Agen AI',d.agents,'Definisi aktif, bukan jumlah eksekusi']].map(([n,v,t])=>`<div class="card"><small>${n}</small><div class="kpi">${v}</div><small>${t}</small></div>`).join('');
-let age=(x,h)=>{let a=Date.parse(d.checked)-Date.parse(x);return !Number.isFinite(a)||a<0||a>h*3600000?'Perlu verifikasi':'Dalam batas waktu'};(function sync42(d){for(const o of document.querySelectorAll('option[data-unit42]')){const n=d.units?.[o.value];if(typeof n==='string'&&n.startsWith('PT '))o.textContent=o.value+' · '+n+o.dataset.unit42}})(d);write('fresh38',Number.isInteger(d.stale24)&&Number.isInteger(d.completed48)?'Harga pasar: '+d.stale24+' dari '+d.feeds+' sumber perlu diperiksa (24 jam). Pembaruan terbaru: '+time(d.market)+'. Agen dengan pekerjaan selesai dalam 48 jam: '+d.completed48+' dari '+d.agents+' (pemeriksaan SQL tidak dihitung). Terakhir selesai: '+time(d.lastAgent)+'.':'Cakupan harga dan pekerjaan agen belum tersedia.');if($('fresh38')&&Number.isInteger(d.runtime)&&Number.isInteger(d.integrations))$('fresh38').textContent+=' Konektor dengan bukti runtime: '+d.runtime+' dari '+d.integrations+'.';last49=d.forced+'https://raw.githack.com/Slam691410/gio910/main/site/'+d.tables;render49();}
+let age=(x,h)=>{let a=Date.parse(d.checked)-Date.parse(x);return !Number.isFinite(a)||a<0||a>h*3600000?'Perlu verifikasi':'Dalam batas waktu'};(function sync42(d){for(const o of document.querySelectorAll('option[data-unit42]')){const n=d.units?.[o.value];if(typeof n==='string'&&n.startsWith('PT '))o.textContent=o.value+' · '+n+o.dataset.unit42}})(d);write('fresh38',Number.isInteger(d.stale24)&&Number.isInteger(d.completed48)?'Harga pasar: '+d.stale24+' dari '+d.feeds+' sumber perlu diperiksa (24 jam). Pembaruan terbaru: '+time(d.market)+'. Agen dengan pekerjaan selesai dalam 48 jam: '+d.completed48+' dari '+d.agents+' (pemeriksaan SQL tidak dihitung). Terakhir selesai: '+time(d.lastAgent)+'.':'Cakupan harga dan pekerjaan agen belum tersedia.');if($('fresh38')&&Number.isInteger(d.runtime)&&Number.isInteger(d.integrations))$('fresh38').textContent+=' Konektor dengan bukti runtime: '+d.runtime+' dari '+d.integrations+'.';last49=d.forced+'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html'+d.tables;render49();}
 catch{if(ticket!==serial)return;for(const id of ['live-pill','score-kpis','fresh38','sec-matrix','gh-status','model38'])write(id,'Sumber belum tersedia. Jangan gunakan angka lama.');last49='—';render49()}};window.refresh38();setInterval(()=>{if(!document.hidden)window.refresh38()},300000)})()</script><script src="https://raw.githack.com/Slam691410/gio910/main/site/assets/gio-live-angka.js?v=20261226"></script><script src="https://raw.githack.com/Slam691410/gio910/main/site/assets/gio-db-sinkron.js?v=20261226sinkron5"></script><script src="assets/kai-ssot.js"></script>
 </body>
 </html>

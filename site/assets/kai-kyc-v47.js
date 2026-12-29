@@ -530,11 +530,11 @@
       return null;
     }
     try {
-      const r = await apiCall("GET", "https://raw.githack.com/Slam691410/gio910/main/site/api/kyc/me", undefined, s.token);
+      const r = await apiCall("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlkyc/me", undefined, s.token);
       cachedMyKyc = r.kyc || null;
       if (isReviewerRole()) {
         try {
-          const lr = await apiCall("GET", "https://raw.githack.com/Slam691410/gio910/main/site/api/kyc/list?status=pending_review", undefined, s.token);
+          const lr = await apiCall("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlkyc/list?status=pending_review", undefined, s.token);
           cachedPendingCount = (lr && lr.counts && lr.counts.pending_review) || 0;
         } catch (_) {}
       }
@@ -838,7 +838,7 @@
       fBtnSave.disabled = true;
       fBtnSave.textContent = "Menyimpan…";
       try {
-        const res = await apiCall("POST", "https://raw.githack.com/Slam691410/gio910/main/site/api/kyc/enroll-face", {
+        const res = await apiCall("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlkyc/enroll-face", {
           faceImage: capturedFaceData,
           captureSource: "live-camera",
           livenessScore: capturedFaceScore,
@@ -931,7 +931,7 @@
       vSaveBtn.disabled = true;
       vSaveBtn.textContent = "Menyimpan…";
       try {
-        const res = await apiCall("POST", "https://raw.githack.com/Slam691410/gio910/main/site/api/kyc/enroll-voice", {
+        const res = await apiCall("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlkyc/enroll-voice", {
           voiceProfile: merged,
           phrases: ["GIO910 VERIFIKASI IDENTITAS SATU", "KONFIRMASI SUARA KARYAWAN RESMI"],
         }, sess.token);
@@ -1036,7 +1036,7 @@
           payload.livenessScore = capturedFaceScore;
           payload.captureSource = "live-camera";
         }
-        const res = await apiCall("POST", "https://raw.githack.com/Slam691410/gio910/main/site/api/kyc/submit-document", payload, sess.token);
+        const res = await apiCall("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlkyc/submit-document", payload, sess.token);
         msgEl.style.color = "#6ee7b7";
         msgEl.textContent = "✓ " + (res.message || "e-KYC dikirim ke antrean Pemilik/Manajemen.");
         const st = await refreshMyStatus();
@@ -1085,7 +1085,7 @@
     modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
 
     try {
-      const r = await apiCall("GET", `https://raw.githack.com/Slam691410/gio910/main/site/api/kyc/inspect?userId=${encodeURIComponent(userId)}`, undefined, sess.token);
+      const r = await apiCall("GET", `https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlkyc/inspect?userId=${encodeURIComponent(userId)}`, undefined, sess.token);
       const k = r.kyc || {};
       const ga = k.geminiAnalysis || {};
       const bodyEl = modal.querySelector("#kyc-insp-body");
@@ -1136,7 +1136,7 @@
           return;
         }
         try {
-          const res = await apiCall("POST", "https://raw.githack.com/Slam691410/gio910/main/site/api/kyc/review", { userId, decision, note }, sess.token);
+          const res = await apiCall("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlkyc/review", { userId, decision, note }, sess.token);
           await refreshMyStatus();
           if (typeof onUpdated === "function") onUpdated(res);
           close();
@@ -1159,7 +1159,7 @@
     }
     containerEl.innerHTML = `<div style="font-size:12.5px;color:#9fb0d0">Memuat daftar verifikasi Biometrik &amp; e-KYC karyawan…</div>`;
     try {
-      const data = await apiCall("GET", "https://raw.githack.com/Slam691410/gio910/main/site/api/kyc/list?status=all", undefined, sess.token);
+      const data = await apiCall("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlkyc/list?status=all", undefined, sess.token);
       const items = data.items || [];
       const counts = data.counts || {};
       let activeFilter = counts.pending_review > 0 ? "pending_review" : "all";

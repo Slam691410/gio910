@@ -1,25 +1,25 @@
 /* Konfigurasi Proyek Terpadu GIO910 — RCOS v8.8.0 Full Integrated Ecosystem (7 PT · 51 COA PSAK 65/71 · 252/252 FORCE RLS · 54 Migrasi · 40 Edge Functions · 183 Aset · 183 SDM · 11 Multi-Geofence · 4-Mode POS · Period Lock · 7-Layer Brand · 1-Pintu API & SSO) */
 window.__KAI_UNIFIED_VERSION__ = '2026.12.01-v880-full-integrated';
 window.__KAI_GATEWAY_BASE__ = '/api';
-window.__KAI_AUTH_API__ = 'https://raw.githack.com/Slam691410/gio910/main/site/api/auth';
-window.__KAI_OPS_API__ = 'https://raw.githack.com/Slam691410/gio910/main/site/api/ops';
-window.__KAI_INVEST_API__ = 'https://raw.githack.com/Slam691410/gio910/main/site/api/invest';
-window.__KAI_HUB_API__ = 'https://raw.githack.com/Slam691410/gio910/main/site/api/hub';
-window.__KAI_PARAMS_API__ = 'https://raw.githack.com/Slam691410/gio910/main/site/api/params';
-window.__KAI_STORE_API__ = 'https://raw.githack.com/Slam691410/gio910/main/site/api/store';
-window.__KAI_CAREER_API__ = 'https://raw.githack.com/Slam691410/gio910/main/site/api/career';
-window.__KAI_GERAI_TRUST_API__ = 'https://raw.githack.com/Slam691410/gio910/main/site/api/gerai-trust';
-window.__KAI_SUSU_API__ = 'https://raw.githack.com/Slam691410/gio910/main/site/api/susu';
-window.__KAI_AUTOPILOT_API__ = 'https://raw.githack.com/Slam691410/gio910/main/site/api/autopilot';
-window.__KAI_GOVERNANCE_API__ = 'https://raw.githack.com/Slam691410/gio910/main/site/api/governance';
-window.__KAI_ENTERPRISE_API__ = 'https://raw.githack.com/Slam691410/gio910/main/site/api/enterprise';
-window.__KAI_CORP_API__ = 'https://raw.githack.com/Slam691410/gio910/main/site/api/corp';
-window.__KAI_DECISION_API__ = 'https://raw.githack.com/Slam691410/gio910/main/site/api/decision';
-window.__KAI_BRAND_API__ = 'https://raw.githack.com/Slam691410/gio910/main/site/api/brand';
-window.__KAI_CONNECTORS_API__ = 'https://raw.githack.com/Slam691410/gio910/main/site/api/connectors';
-window.__KAI_GATEWAY_REGISTRY__ = 'https://raw.githack.com/Slam691410/gio910/main/site/api/gateway';
-window.__KAI_COMMERCE_OPS_API__ = 'https://raw.githack.com/Slam691410/gio910/main/site/api/commerce';
-window.__KAI_POS_URL__ = 'https://raw.githack.com/Slam691410/gio910/main/site/pos.html';
+window.__KAI_AUTH_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth';
+window.__KAI_OPS_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlops';
+window.__KAI_INVEST_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlinvest';
+window.__KAI_HUB_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlhub';
+window.__KAI_PARAMS_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlparams';
+window.__KAI_STORE_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlstore';
+window.__KAI_CAREER_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlcareer';
+window.__KAI_GERAI_TRUST_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlgerai-trust';
+window.__KAI_SUSU_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlsusu';
+window.__KAI_AUTOPILOT_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlautopilot';
+window.__KAI_GOVERNANCE_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlgovernance';
+window.__KAI_ENTERPRISE_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlenterprise';
+window.__KAI_CORP_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlcorp';
+window.__KAI_DECISION_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmldecision';
+window.__KAI_BRAND_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlbrand';
+window.__KAI_CONNECTORS_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors';
+window.__KAI_GATEWAY_REGISTRY__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlgateway';
+window.__KAI_COMMERCE_OPS_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlcommerce';
+window.__KAI_POS_URL__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/pos.html';
 window.__KAI_SUPABASE_URL__ = window.__KAI_SUPABASE_URL__ || 'https://aaukdcbmlfuavavoyawj.supabase.co';
 window.__KAI_SUPABASE_API_URL__ = window.__KAI_SUPABASE_API_URL__ || 'https://aaukdcbmlfuavavoyawj.supabase.co/functions/v1/gio910-api';
 window.__KAI_SUPABASE_OPS_URL__ = window.__KAI_SUPABASE_OPS_URL__ || 'https://aaukdcbmlfuavavoyawj.supabase.co/functions/v1/gio910-ops';
@@ -49,29 +49,29 @@ window.__KAI_RCOS_FLAGS__ = {
   accountingPeriodLock: true,
   web3Mode: 'sandbox_paused',
   copyHubTokenMode: 'per_order_unique_hashed_token',
-  authProxyBase: 'https://raw.githack.com/Slam691410/gio910/main/site/api/auth',
-  opsProxyBase: 'https://raw.githack.com/Slam691410/gio910/main/site/api/ops',
-  investProxyBase: 'https://raw.githack.com/Slam691410/gio910/main/site/api/invest',
-  hubProxyBase: 'https://raw.githack.com/Slam691410/gio910/main/site/api/hub',
-  paramsProxyBase: 'https://raw.githack.com/Slam691410/gio910/main/site/api/params',
-  storeProxyBase: 'https://raw.githack.com/Slam691410/gio910/main/site/api/store',
-  careerProxyBase: 'https://raw.githack.com/Slam691410/gio910/main/site/api/career',
-  geraiTrustProxyBase: 'https://raw.githack.com/Slam691410/gio910/main/site/api/gerai-trust',
-  susuProxyBase: 'https://raw.githack.com/Slam691410/gio910/main/site/api/susu',
-  autopilotProxyBase: 'https://raw.githack.com/Slam691410/gio910/main/site/api/autopilot',
-  governanceProxyBase: 'https://raw.githack.com/Slam691410/gio910/main/site/api/governance',
-  enterpriseProxyBase: 'https://raw.githack.com/Slam691410/gio910/main/site/api/enterprise',
-  corpProxyBase: 'https://raw.githack.com/Slam691410/gio910/main/site/api/corp',
-  decisionProxyBase: 'https://raw.githack.com/Slam691410/gio910/main/site/api/decision',
-  brandProxyBase: 'https://raw.githack.com/Slam691410/gio910/main/site/api/brand',
-  commerceOpsUrl: 'https://raw.githack.com/Slam691410/gio910/main/site/api/commerce',
-  gatewayEndpoint: 'https://raw.githack.com/Slam691410/gio910/main/site/api/gateway',
-  commandCenterPath: 'https://raw.githack.com/Slam691410/gio910/main/site/rcos.html',
-  investmentOsPath: 'https://raw.githack.com/Slam691410/gio910/main/site/investasi.html',
-  posTerminalPath: 'https://raw.githack.com/Slam691410/gio910/main/site/pos.html',
-  geraiStorePath: 'https://raw.githack.com/Slam691410/gio910/main/site/gerai.html',
-  careerPortalPath: 'https://raw.githack.com/Slam691410/gio910/main/site/karir.html',
-  parameterHubPath: 'https://raw.githack.com/Slam691410/gio910/main/site/parameter.html',
+  authProxyBase: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth',
+  opsProxyBase: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlops',
+  investProxyBase: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlinvest',
+  hubProxyBase: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlhub',
+  paramsProxyBase: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlparams',
+  storeProxyBase: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlstore',
+  careerProxyBase: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlcareer',
+  geraiTrustProxyBase: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlgerai-trust',
+  susuProxyBase: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlsusu',
+  autopilotProxyBase: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlautopilot',
+  governanceProxyBase: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlgovernance',
+  enterpriseProxyBase: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlenterprise',
+  corpProxyBase: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlcorp',
+  decisionProxyBase: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmldecision',
+  brandProxyBase: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlbrand',
+  commerceOpsUrl: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlcommerce',
+  gatewayEndpoint: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlgateway',
+  commandCenterPath: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/rcos.html',
+  investmentOsPath: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/investasi.html',
+  posTerminalPath: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/pos.html',
+  geraiStorePath: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/gerai.html',
+  careerPortalPath: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/karir.html',
+  parameterHubPath: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/parameter.html',
   primaryDomain: 'https://gio910.biz.id',
   fleetDomains: ['https://gio910.biz.id', 'https://gio910-portal-cermin.vercel.app', 'https://gio910.vercel.app', 'https://gio910gerai.vercel.app'],
   wordpressSites: {
@@ -81,7 +81,7 @@ window.__KAI_RCOS_FLAGS__ = {
   liveWebhooks: ['vercel', 'copyhub_payment']
 };
 window.__KAI_CONNECTORS__ = window.__KAI_CONNECTORS__ || {
-  proxyEndpoint: 'https://raw.githack.com/Slam691410/gio910/main/site/api/connectors',
+  proxyEndpoint: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors',
   totalConnectors: 14,
   activeCount: 13,
   activeSlugs: ['dropbox', 'figma', 'gmail', 'google_calendar', 'google_docs', 'google_drive', 'google_sheets', 'google_slides', 'linear', 'notion', 'supabase', 'vercel', 'wordpress', 'github'],
@@ -102,16 +102,16 @@ window.__KAI_HUB_PARAMS__ = window.__KAI_HUB_PARAMS__ || {
   primaryDomain: 'https://gio910.biz.id',
   wordpressUrl: 'https://gio910gerai.wordpress.com',
   shortlinkUrl: 'https://s.id/gio910?s=qr',
-  qrAssetPath: 'https://raw.githack.com/Slam691410/gio910/main/site/assets/qr-gio910.png',
-  kitCetakPath: 'https://raw.githack.com/Slam691410/gio910/main/site/kit-cetak.html',
-  authProxy: 'https://raw.githack.com/Slam691410/gio910/main/site/api/auth',
-  opsProxy: 'https://raw.githack.com/Slam691410/gio910/main/site/api/ops',
-  investProxy: 'https://raw.githack.com/Slam691410/gio910/main/site/api/invest',
-  paramsProxy: 'https://raw.githack.com/Slam691410/gio910/main/site/api/params',
-  storeProxy: 'https://raw.githack.com/Slam691410/gio910/main/site/api/store',
-  careerProxy: 'https://raw.githack.com/Slam691410/gio910/main/site/api/career',
-  connectorsProxy: 'https://raw.githack.com/Slam691410/gio910/main/site/api/connectors',
-  gatewayRegistry: 'https://raw.githack.com/Slam691410/gio910/main/site/api/gateway',
+  qrAssetPath: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/assets/index.htmlqr-gio910.png',
+  kitCetakPath: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/kit-cetak.html',
+  authProxy: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth',
+  opsProxy: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlops',
+  investProxy: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlinvest',
+  paramsProxy: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlparams',
+  storeProxy: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlstore',
+  careerProxy: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlcareer',
+  connectorsProxy: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors',
+  gatewayRegistry: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlgateway',
   mapsKey: '',
   freenameDomain: 'geraiinovasiolahan.gio910',
   ensSpace: 'gio910gerai.eth',
@@ -123,7 +123,7 @@ window.__KAI_UNIFIED_MODULES__ = [
   { id: 'portal', label: 'Portal Kantor AI', path: 'portal.html', desc: 'Portal utama B1–Lt.7 (384 Ruang), 14 layar kerja & Pusat Akuntansi Live' },
   { id: 'rcos', label: 'RCOS v8.8.0 Command Center', path: 'rcos.html', desc: 'Pusat Kendali Enterprise: 7 PT, 51 COA, Kunci Periode Akuntansi, Ops 4 Anak Usaha, 11 Multi-Geofence GPS & HR 183 SDM' },
   { id: 'investasi', label: 'Investment OS (183 Aset)', path: 'investasi.html', desc: 'IPS Engine, Skrining 183 Aset, Valuasi DCF/Multiple, 8 Agen Kuantitatif, Komite Investasi & NAV↔GL PSAK 71' },
-  { id: 'pos', label: 'Multi-Outlet POS v8.8.0 (4 Mode)', path: 'https://raw.githack.com/Slam691410/gio910/main/site/pos.html', desc: 'Terminal Kasir Internal Ritel, F&B Meja/Split-Pay, Jasa/Booking, Grosir/B2B + Shift Kasir + Void + Transfer Multi-Gudang' },
+  { id: 'pos', label: 'Multi-Outlet POS v8.8.0 (4 Mode)', path: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/pos.html', desc: 'Terminal Kasir Internal Ritel, F&B Meja/Split-Pay, Jasa/Booking, Grosir/B2B + Shift Kasir + Void + Transfer Multi-Gudang' },
   { id: 'parameter', label: 'Pusat Parameter 1-Pintu (12 Tab)', path: 'parameter.html', desc: 'Shared Env Vercel, Konfigurasi Pajak, SUSU 8-Grade, Autopilot, Governance, 7-PT Enterprise, Decision Engine & 7-Layer Brand' },
   { id: 'ekosistem', label: 'Pusat Ekosistem Terpadu', path: 'ekosistem.html', desc: 'Diagnostik Unified Gateway, 3-Project Fleet Vercel, 252/252 FORCE RLS & Matriks 14 Konektor' },
   { id: 'gerai', label: 'Toko Publik PT Gerai & WP', path: 'gerai.html', desc: 'E-Commerce Publik 5 Kategori, Vending 24/7, PUDO Dropbox 0 Ongkir, Feed WordPress gio910gerai & Affiliate' },
@@ -175,7 +175,7 @@ window.__KAI_MEDIA_CONFIG__ = window.__KAI_MEDIA_CONFIG__ || {
 (function(){
   try {
     if (window.self !== window.top) return;
-    var p = (location.pathname || 'https://raw.githack.com/Slam691410/gio910/main/site/').toLowerCase();
+    var p = (location.pathname || 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html').toLowerCase();
     if (/\/pos\.html$|\/dao\/(hybrid|full)\//.test(p)) return;
     function mountDaoBar() {
       if (!document.body || document.getElementById('gioDaoV851TopBar')) return;
@@ -189,18 +189,18 @@ window.__KAI_MEDIA_CONFIG__ = window.__KAI_MEDIA_CONFIG__ || {
       bar.innerHTML =
         '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
           '<span style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:rgba(16,185,129,.18);border:1px solid rgba(52,211,153,.4);color:#6ee7b7;font-weight:700;font-size:11px">\u25cf LIVE v9.2 \u00b7 DAO 7 PT \u00b7 252/252 FORCE RLS</span>' +
-          '<a href="https://raw.githack.com/Slam691410/gio910/main/site/dao/hybrid/dao-hybrid-widget.html" style="padding:4px 10px;border-radius:8px;background:#2563eb;color:#fff;text-decoration:none;font-weight:700">\ud83d\uddf3\ufe0f Hybrid DAO (Gratis)</a>' +
-          '<a href="https://raw.githack.com/Slam691410/gio910/main/site/dao/full/dao-full-console.html" style="padding:4px 10px;border-radius:8px;background:linear-gradient(135deg,#7c3aed,#9333ea);color:#fff;text-decoration:none;font-weight:700">\u26d3\ufe0f Full DAO (Base)</a>' +
+          '<a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/dao/index.htmlhybrid/dao-hybrid-widget.html" style="padding:4px 10px;border-radius:8px;background:#2563eb;color:#fff;text-decoration:none;font-weight:700">\ud83d\uddf3\ufe0f Hybrid DAO (Gratis)</a>' +
+          '<a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/dao/index.htmlfull/dao-full-console.html" style="padding:4px 10px;border-radius:8px;background:linear-gradient(135deg,#7c3aed,#9333ea);color:#fff;text-decoration:none;font-weight:700">\u26d3\ufe0f Full DAO (Base)</a>' +
           dockBtn +
         '</div>' +
         '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">' +
-          '<a href="https://raw.githack.com/Slam691410/gio910/main/site/investasi.html#gioDaoEcosystemDock" style="padding:3px 8px;border-radius:7px;background:#1e293b;color:#e2e8f0;text-decoration:none">Investasi</a>' +
-          '<a href="https://raw.githack.com/Slam691410/gio910/main/site/rcos.html#gioDaoEcosystemDock" style="padding:3px 8px;border-radius:7px;background:#1e293b;color:#e2e8f0;text-decoration:none">RCOS</a>' +
-          '<a href="https://raw.githack.com/Slam691410/gio910/main/site/gerai.html" style="padding:3px 8px;border-radius:7px;background:#1e293b;color:#e2e8f0;text-decoration:none">Gerai (WP)</a>' +
-          '<a href="https://raw.githack.com/Slam691410/gio910/main/site/parameter.html#gioDaoEcosystemDock" style="padding:3px 8px;border-radius:7px;background:#1e293b;color:#e2e8f0;text-decoration:none">Parameter</a>' +
-          '<a href="https://raw.githack.com/Slam691410/gio910/main/site/karir.html#gioDaoEcosystemDock" style="padding:3px 8px;border-radius:7px;background:#1e293b;color:#a7f3d0;text-decoration:none">Karir (SSKAI)</a>' +
-          '<a href="https://raw.githack.com/Slam691410/gio910/main/site/ekosistem.html" style="padding:3px 8px;border-radius:7px;background:#1e293b;color:#7dd3fc;text-decoration:none">Ekosistem</a>' +
-          '<a href="https://raw.githack.com/Slam691410/gio910/main/site/pages/unduh.html#gioDaoEcosystemDock" style="padding:3px 8px;border-radius:7px;background:#1e293b;color:#c4b5fd;text-decoration:none">Kit DAO</a>' +
+          '<a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/investasi.html#gioDaoEcosystemDock" style="padding:3px 8px;border-radius:7px;background:#1e293b;color:#e2e8f0;text-decoration:none">Investasi</a>' +
+          '<a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/rcos.html#gioDaoEcosystemDock" style="padding:3px 8px;border-radius:7px;background:#1e293b;color:#e2e8f0;text-decoration:none">RCOS</a>' +
+          '<a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/gerai.html" style="padding:3px 8px;border-radius:7px;background:#1e293b;color:#e2e8f0;text-decoration:none">Gerai (WP)</a>' +
+          '<a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/parameter.html#gioDaoEcosystemDock" style="padding:3px 8px;border-radius:7px;background:#1e293b;color:#e2e8f0;text-decoration:none">Parameter</a>' +
+          '<a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/karir.html#gioDaoEcosystemDock" style="padding:3px 8px;border-radius:7px;background:#1e293b;color:#a7f3d0;text-decoration:none">Karir (SSKAI)</a>' +
+          '<a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/ekosistem.html" style="padding:3px 8px;border-radius:7px;background:#1e293b;color:#7dd3fc;text-decoration:none">Ekosistem</a>' +
+          '<a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/pages/index.htmlunduh.html#gioDaoEcosystemDock" style="padding:3px 8px;border-radius:7px;background:#1e293b;color:#c4b5fd;text-decoration:none">Kit DAO</a>' +
         '</div>';
       document.body.prepend(bar);
     }

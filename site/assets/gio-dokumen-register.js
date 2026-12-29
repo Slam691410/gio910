@@ -160,7 +160,7 @@
       '<p class="gio-dok-sub">Failover tiap domain mengikuti rantai T1–T4 di PETA-FAILOVER-GIO910 (83 rantai).</p>' +
       '<div class="gio-dok-max"><table id="gio-dok-t3"><thead><tr><th>Domain</th><th>Rumah SSOT</th><th>Isi</th><th>Status</th></tr></thead><tbody></tbody></table></div>' +
       '</div>' +
-      '<p class="gio-dok-note">Snapshot statis ' + SNAPSHOT_V + ' disertakan sebagai arsip T2 halaman ini: bila DB aauk tak terjangkau (kuota/egress/offline), halaman tetap menampilkan register lengkap dan pil status berubah “snapshot”. Tidak ada tombol login di sini — satu pintu tetap di <a href="https://raw.githack.com/Slam691410/gio910/main/site/denah3d.html" style="color:#7fb3ff">denah3d.html</a>.</p>';
+      '<p class="gio-dok-note">Snapshot statis ' + SNAPSHOT_V + ' disertakan sebagai arsip T2 halaman ini: bila DB aauk tak terjangkau (kuota/egress/offline), halaman tetap menampilkan register lengkap dan pil status berubah “snapshot”. Tidak ada tombol login di sini — satu pintu tetap di <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/denah3d.html" style="color:#7fb3ff">denah3d.html</a>.</p>';
     return sec;
   }
 
@@ -238,13 +238,13 @@
 
   function muatLive() {
     var headers = { apikey: KEY, Authorization: "Bearer " + KEY };
-    var urlCfg = SB + "https://raw.githack.com/Slam691410/gio910/main/site/rest/v1/configurations?select=key,value&key=in.(DOKUMEN_TAKSONOMI_V1,DOKUMEN_JENIS_REGISTER_V1,EKOSISTEM_REGISTRY_V1)";
-    var urlDoc = SB + "https://raw.githack.com/Slam691410/gio910/main/site/rest/v1/documents?select=title,document_type,category,entity_code,confidentiality&order=updated_at.desc&limit=50";
+    var urlCfg = SB + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/rest/index.htmlv1/configurations?select=key,value&key=in.(DOKUMEN_TAKSONOMI_V1,DOKUMEN_JENIS_REGISTER_V1,EKOSISTEM_REGISTRY_V1)";
+    var urlDoc = SB + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/rest/index.htmlv1/documents?select=title,document_type,category,entity_code,confidentiality&order=updated_at.desc&limit=50";
     return Promise.all([
       fetch(urlCfg, { headers: headers }),
       fetch(urlDoc, { headers: headers })
     ]).then(function (rs) {
-      if (!rs[0].ok || !rs[1].ok) throw new Error("HTTP " + rs[0].status + "https://raw.githack.com/Slam691410/gio910/main/site/" + rs[1].status);
+      if (!rs[0].ok || !rs[1].ok) throw new Error("HTTP " + rs[0].status + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html" + rs[1].status);
       return Promise.all([rs[0].json(), rs[1].json()]);
     }).then(function (j) {
       var cfg = {};
