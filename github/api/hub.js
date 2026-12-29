@@ -4,61 +4,61 @@ const { applyZeroTrustCors } = require("../lib/zero-trust");
 
 const SUPABASE_HUB_URL = (
   process.env.KAI_SUPABASE_HUB_URL ||
-  "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-hub"
+  "https://aaukdcbmlfuavavoyawj.supabase.co/functions/v1/gio910-hub"
 ).replace(/\/+$/, "");
 
 const SUPABASE_COMMERCE_URL = (
   process.env.KAI_SUPABASE_COMMERCE_URL ||
-  "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-commerce-ops"
+  "https://aaukdcbmlfuavavoyawj.supabase.co/functions/v1/gio910-commerce-ops"
 ).replace(/\/+$/, "");
 
 const SUPABASE_CAREER_URL = (
   process.env.KAI_SUPABASE_CAREER_URL ||
-  "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-career"
+  "https://aaukdcbmlfuavavoyawj.supabase.co/functions/v1/gio910-career"
 ).replace(/\/+$/, "");
 
 const SUPABASE_GERAI_TRUST_URL = (
   process.env.KAI_SUPABASE_GERAI_TRUST_URL ||
-  "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-gerai-trust"
+  "https://aaukdcbmlfuavavoyawj.supabase.co/functions/v1/gio910-gerai-trust"
 ).replace(/\/+$/, "");
 
 const SUPABASE_SUSU_URL = (
   process.env.KAI_SUPABASE_SUSU_URL ||
-  "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-susu"
+  "https://aaukdcbmlfuavavoyawj.supabase.co/functions/v1/gio910-susu"
 ).replace(/\/+$/, "");
 
 const SUPABASE_AUTOPILOT_URL = (
   process.env.KAI_SUPABASE_AUTOPILOT_URL ||
-  "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-autopilot"
+  "https://aaukdcbmlfuavavoyawj.supabase.co/functions/v1/gio910-autopilot"
 ).replace(/\/+$/, "");
 
 const SUPABASE_GOVERNANCE_URL = (
   process.env.KAI_SUPABASE_GOVERNANCE_URL ||
-  "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-governance"
+  "https://aaukdcbmlfuavavoyawj.supabase.co/functions/v1/gio910-governance"
 ).replace(/\/+$/, "");
 
 const SUPABASE_ENTERPRISE_URL = (
   process.env.KAI_SUPABASE_ENTERPRISE_URL ||
-  "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-enterprise"
+  "https://aaukdcbmlfuavavoyawj.supabase.co/functions/v1/gio910-enterprise"
 ).replace(/\/+$/, "");
 
 const SUPABASE_CORP_URL = (
   process.env.KAI_SUPABASE_CORP_URL ||
-  "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-corp-functions"
+  "https://aaukdcbmlfuavavoyawj.supabase.co/functions/v1/gio910-corp-functions"
 ).replace(/\/+$/, "");
 
 const SUPABASE_DECISION_URL = (
   process.env.KAI_SUPABASE_DECISION_URL ||
-  "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-decision-engine"
+  "https://aaukdcbmlfuavavoyawj.supabase.co/functions/v1/gio910-decision-engine"
 ).replace(/\/+$/, "");
 
 const SUPABASE_BRAND_URL = (
   process.env.KAI_SUPABASE_BRAND_URL ||
-  "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-brand-engine"
+  "https://aaukdcbmlfuavavoyawj.supabase.co/functions/v1/gio910-brand-engine"
 ).replace(/\/+$/, "");
 const SUPABASE_ANON =
   process.env.KAI_SUPABASE_ANON_KEY ||
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR0dGNsZ2tqZml3Y292dnFyY2t3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2NTkzNzQsImV4cCI6MjExMTIzNTM3NH0.ozBfRkrgcVUBMfWTmOGhQprvoFLYcIzHr30-AGnlijE";
+  "sb_publishable_nbhaZHK-5_mRLz-loRVt1A_WTWfq8To";
 
 function buildUpstreamUrl(req) {
   const q = req.query || {};

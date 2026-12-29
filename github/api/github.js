@@ -57,7 +57,7 @@ async function verifyWriteAccess(req) {
   ).trim();
 
   if (sessToken) {
-    const sbUrl = process.env.KAI_SUPABASE_URL || 'https://dttclgkjfiwcovvqrckw.supabase.co';
+    const sbUrl = process.env.KAI_SUPABASE_URL || 'https://aaukdcbmlfuavavoyawj.supabase.co';
     try {
       const r = await fetch(`${sbUrl}/functions/v1/gio910-auth/me`, {
         headers: { 'X-Session-Token': sessToken },

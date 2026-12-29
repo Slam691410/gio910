@@ -89,7 +89,7 @@ module.exports = async function handler(req, res) {
       dao_full: "/dao/full/dao-full-console.html",
       sub_pages: [
         "/pages/ringkas.html",
-        "/pages/org.html",
+        "/organisasi.html",
         "/pages/tugas.html",
         "/pages/inv.html",
         "/pages/aset.html",

@@ -306,8 +306,8 @@
         '<div class="gad-title">2 · Absensi Biometrik &amp; Status Kantor Virtual</div>' +
         '<p style="margin:0 0 9px;font-size:11.5px;color:#9fb0d0">Wajah 128-D wajib cocok KTP/KIA/Paspor + (Suara / OTP+ZIP Terenkripsi) + GPS Geofence. Absen di kantor tampil di <b>Kantor Virtual</b>; absen luar kantor tampil di <b>Tab Lokasi</b>.</p>' +
         '<div class="gad-btn-grid">' +
-          '<button type="button" class="gad-btn ok" id="gad-att-in">🛡️ Absen Masuk</button>' +
-          '<button type="button" class="gad-btn warn" id="gad-att-out">🛡️ Absen Pulang</button>' +
+          '<button type="button" class="gad-btn ok" id="gad-att-in">🛡️ Absen Masuk via Denah 3D</button>' +
+          '<button type="button" class="gad-btn warn" id="gad-att-out">🛡️ Absen Pulang via Denah 3D</button>' +
           '<button type="button" class="gad-btn" id="gad-kyc-open">🪪 Daftar KTP/KIA/Paspor &amp; Suara</button>' +
           (isMgmt(s)
             ? '<button type="button" class="gad-btn prim" id="gad-kyc-rev">📋 Review KYC Karyawan</button>'
@@ -332,10 +332,10 @@
         '<div class="gad-title" style="margin-top:11px">Sub-Modul Portal (Direct)</div>' +
         '<div class="gad-links">' +
           '<a class="gad-link" href="/pages/ringkas.html">📈 Ringkasan</a>' +
-          '<a class="gad-link" href="/pages/org.html">👥 Organisasi</a>' +
+          '<a class="gad-link" href="/organisasi.html">👥 Organisasi</a>' +
           '<a class="gad-link" href="/pages/tugas.html">✅ Tugas</a>' +
           '<a class="gad-link" href="/pages/inv.html">💎 Investasi 3101</a>' +
-          '<a class="gad-link" href="/pages/aset.html">🏛️ 160 Aset</a>' +
+          '<a class="gad-link" href="/pages/aset.html">🏛️ 183 Aset</a>' +
           '<a class="gad-link" href="/pages/dokumen.html">📂 Dokumen</a>' +
           '<a class="gad-link" href="/pages/alur.html">🔄 Alur Kerja</a>' +
           '<a class="gad-link" href="/pages/vendor.html">🤝 Vendor &amp; PO</a>' +
@@ -363,9 +363,7 @@
     };
 
     var bIn = body.querySelector("#gad-att-in");
-    if (bIn) bIn.onclick = function () {
-      closeDrawer();
-      if (!getAuth()) return openBiometricLogin({ kind: "in" });
+    if (bIn) bIn.onclick = function () { location.href = "/denah3d.html"; }; if (false) {
       var sec = window.__KAI_SECURITY__ || window.KAI_SECURITY_V46;
       if (sec && typeof sec.openLayeredAttendanceModal === "function") {
         sec.openLayeredAttendanceModal({ kind: "in" }).catch(function (e) { if (e && e.message) alert(e.message); });
@@ -373,9 +371,7 @@
     };
 
     var bOut = body.querySelector("#gad-att-out");
-    if (bOut) bOut.onclick = function () {
-      closeDrawer();
-      if (!getAuth()) return openBiometricLogin({ kind: "out" });
+    if (bOut) bOut.onclick = function () { location.href = "/denah3d.html"; }; if (false) {
       var sec = window.__KAI_SECURITY__ || window.KAI_SECURITY_V46;
       if (sec && typeof sec.openLayeredAttendanceModal === "function") {
         sec.openLayeredAttendanceModal({ kind: "out" }).catch(function (e) { if (e && e.message) alert(e.message); });

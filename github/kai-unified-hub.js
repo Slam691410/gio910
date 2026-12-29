@@ -20,7 +20,7 @@
       'CAM-02': { floor: 'Lantai 1', room: 'Koridor Verifikasi e-KYC', zone: 'Keamanan Biometrik' },
       'CAM-03': { floor: 'Lantai 2', room: 'Operasional & Akuntansi 3101', zone: 'Buku Besar & Treasury' },
       'CAM-04': { floor: 'Lantai 2', room: 'Command Center Kantor AI', zone: 'Monitoring 18 Agent & 14 Konektor' },
-      'CAM-05': { floor: 'Lantai 3', room: 'Lab Quant & Risiko Portofolio', zone: '160 Aset Holding' },
+      'CAM-05': { floor: 'Lantai 3', room: 'Lab Quant & Risiko Portofolio', zone: '183 Aset Holding' },
       'CAM-06': { floor: 'Lantai 3', room: 'Node Web3 & DAO Governance', zone: '16 Chain · Safe Multisig' },
       'CAM-07': { floor: 'Lantai 4', room: 'Executive Boardroom Pendiri', zone: 'Akses Tier-1 Terbatas' },
       'CAM-08': { floor: 'Lantai 4', room: 'Vault Audit SHA-256 & Arsip', zone: 'Compliance & Legal' }
@@ -31,7 +31,7 @@
     }
     function renderCamHud(camId) {
       if (!camId) return;
-      var meta = CAMS[camId] || { floor: 'Kantor AI 4 Lantai', room: 'Kamera ' + camId, zone: 'Monitoring Operasional GIO910' };
+      var meta = CAMS[camId] || { floor: 'Kantor AI B1–Lt.7', room: 'Kamera ' + camId, zone: 'Monitoring Operasional GIO910' };
       var el = document.getElementById('kuh-cam-hud');
       if (!el) {
         el = document.createElement('aside');

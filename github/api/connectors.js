@@ -8,12 +8,12 @@ const {
 
 const SUPABASE_API = (
   process.env.KAI_SUPABASE_API_URL ||
-  "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-api"
+  "https://aaukdcbmlfuavavoyawj.supabase.co/functions/v1/gio910-api"
 ).replace(/\/+$/, "");
 
 const SUPABASE_ANON =
   process.env.KAI_SUPABASE_ANON_KEY ||
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR0dGNsZ2tqZml3Y292dnFyY2t3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2NTkzNzQsImV4cCI6MjExMTIzNTM3NH0.ozBfRkrgcVUBMfWTmOGhQprvoFLYcIzHr30-AGnlijE";
+  "sb_publishable_nbhaZHK-5_mRLz-loRVt1A_WTWfq8To";
 
 const WP_SITES = [
   {
@@ -55,8 +55,8 @@ async function probeWordPressSite(site) {
 
 function buildStackFiles(baseUrl) {
   const schemaSql = [
-    "-- GIO910 Core Schema (Supabase Postgres + Realtime + 171/171 FORCE RLS)",
-    "-- Jalankan pada Supabase SQL Editor (Project: dttclgkjfiwcovvqrckw)",
+    "-- GIO910 Core Schema (Supabase Postgres + Realtime + 252/252 FORCE RLS)",
+    "-- Jalankan pada Supabase SQL Editor (Project: aaukdcbmlfuavavoyawj)",
     "CREATE TABLE IF NOT EXISTS public.gio_attendance (",
     "  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),",
     "  emp_id text NOT NULL, nama text NOT NULL, role text,",
@@ -129,8 +129,8 @@ function buildStackFiles(baseUrl) {
     `Portal Live: ${baseUrl}`,
     `Supabase API: ${SUPABASE_API}`,
     "",
-    "## 1. Backend Supabase (`dttclgkjfiwcovvqrckw`)",
-    "1. Seluruh 171 tabel publik dilindungi RLS + FORCE ROW LEVEL SECURITY (82 migrasi).",
+    "## 1. Backend Supabase (`aaukdcbmlfuavavoyawj`)",
+    "1. Seluruh 252 tabel publik dilindungi RLS + FORCE ROW LEVEL SECURITY (54 migrasi).",
     "2. 16 Edge Functions aktif: `gio910-api`, `gio910-auth`, `gio910-ops`, `gio910-investment`, `gio910-hub`, `gio910-commerce-ops`, `gio910-unified-entry`, `gio910-career`, `gio910-gerai-trust`, `gio910-susu`, `gio910-autopilot`, `gio910-governance`, `gio910-enterprise`, `gio910-corp-functions`, `gio910-decision-engine`, `gio910-brand-engine`.",
     "3. Simpan secret server di Supabase Edge Secrets (`RESEND_API_KEY`, `WHATSAPP_WEBHOOK_URL`, `BITESHIP_API_KEY`, `GEMINI_API_KEY`).",
     "",

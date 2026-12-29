@@ -10,7 +10,7 @@
   const API_BASE = String(
     (window.__KAI_HUB_PARAMS__ && window.__KAI_HUB_PARAMS__.supabaseApiUrl) ||
       window.__KAI_SUPABASE_API_URL__ ||
-      "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-api"
+      "https://aaukdcbmlfuavavoyawj.supabase.co/functions/v1/gio910-api"
   ).replace(/\/+$/, "");
   const ANON_KEY = String(
     (window.__KAI_HUB_PARAMS__ && window.__KAI_HUB_PARAMS__.supabaseAnonKey) ||

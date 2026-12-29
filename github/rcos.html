@@ -277,7 +277,7 @@ table, pre, code {
         <button class="tab-btn" data-tab="tax">🧾 Pajak CoreTax</button>
         <button class="tab-btn" data-tab="procurement">📦 P2P &amp; BAST 3-Way</button>
         <button class="tab-btn" data-tab="property">🏙️ Properti 900 Unit</button>
-        <button class="tab-btn" data-tab="hr">👥 HR 17 posisi SDM · 18 agen AI (17 posisi · kapasitas 259 meja SDM) &amp; Payroll</button>
+        <button class="tab-btn" data-tab="hr">👥 HR 17 posisi SDM · 18 agen AI aktif (30 terdaftar) (17 posisi · kapasitas denah 384 ruang · 183 orang) &amp; Payroll</button>
         <button class="tab-btn" data-tab="pos">🛒 Gerai POS</button>
         <button class="tab-btn" data-tab="dms">🗄️ Brankas DMS</button>
         <button class="tab-btn" data-tab="copyhub">🔑 Copy Hub &amp; Notif</button>
@@ -365,7 +365,7 @@ table, pre, code {
           <h3>🧾 Ekspor CSV Pajak Format DJP CoreTax</h3>
           <div style="max-width:240px;margin-bottom:12px;"><label>Periode Masa Pajak (YYYY-MM)</label><input id="tax-per" value="2026-11" /></div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button class="btn" onclick="downloadCsv('/api/ops/tax/coretax-export?type=pph21&periode='+val('tax-per'),'GIO910-CoreTax-PPh21.csv')">⬇ CSV PPh 21 TER (17 posisi SDM · 18 agen AI)</button>
+            <button class="btn" onclick="downloadCsv('/api/ops/tax/coretax-export?type=pph21&periode='+val('tax-per'),'GIO910-CoreTax-PPh21.csv')">⬇ CSV PPh 21 TER (17 posisi SDM · 18 agen AI aktif (30 terdaftar))</button>
             <button class="btn teal" onclick="downloadCsv('/api/ops/tax/coretax-export?type=pph23&periode='+val('tax-per'),'GIO910-CoreTax-PPh23-BAST.csv')">⬇ CSV PPh 23 &amp; PPN Masukan (BAST)</button>
             <button class="btn amber" onclick="downloadCsv('/api/ops/tax/coretax-export?type=efaktur&periode='+val('tax-per'),'GIO910-CoreTax-eFaktur.csv')">⬇ CSV e-Faktur PPN (Non-PKP 0% / PKP 11%) &amp; PPh 4(2)</button>
           </div>
@@ -475,7 +475,7 @@ table, pre, code {
             <div class="scroll-x" style="margin-top:10px;"><table><thead><tr><th>Kode</th><th>Lokasi Geofence</th><th>Radius</th><th>WFA</th></tr></thead><tbody id="locs-tbody"></tbody></table></div>
           </div>
           <div class="card">
-            <h3>📧 Batch Email Asli 17 posisi SDM · 18 agen AI + SPL Lembur</h3>
+            <h3>📧 Batch Email Asli 17 posisi SDM · 18 agen AI aktif (30 terdaftar) + SPL Lembur</h3>
             <label>CSV: <code>email_lama,email_kerja_asli,entity_code,shift_code</code></label>
             <textarea id="hr-onboard-csv" rows="3" placeholder="ops-001.ops@onboarding.gio910.local,andi@gio910.biz.id,ENT-PROP,OPS-S1"></textarea>
             <button id="btn-hr-onboard" class="btn sm" style="margin-top:8px;" type="button">Jalankan Batch Update Email</button>
@@ -574,7 +574,7 @@ table, pre, code {
               <li>Pasang <code>RESEND_API_KEY</code> &amp; <code>WHATSAPP_WEBHOOK_URL</code> di Supabase Secrets.</li>
               <li>Arahkan DNS <code>gio910.biz.id</code> di Citrahost ke Vercel (Rank-1: <code>A 216.198.79.1</code> / <code>CNAME aa4d68462c0ea314.vercel-dns-017.com.</code>).</li>
               <li>Reconnect OAuth Admin WordPress &amp; aktifkan Dropbox di Arena.</li>
-              <li>Lengkapi Excel <code>GIO910-Import-Templates.xlsx</code> &amp; impor data riil 7 PT / 17 posisi SDM · 18 agen AI / 900 Unit / SKU Gerai.</li>
+              <li>Lengkapi Excel <code>GIO910-Import-Templates.xlsx</code> &amp; impor data riil 7 PT / 17 posisi SDM · 18 agen AI aktif (30 terdaftar) / 900 Unit / SKU Gerai.</li>
             </ol>
           </div>
         </div>
@@ -742,7 +742,7 @@ table, pre, code {
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
             <div>
               <h3 style="margin:0;">🌐 Direktori Ekosistem Stakeholder 360° (12 Klaster · Seluruh Pihak Eksternal &amp; Internal)</h3>
-              <p style="font-size:12px;color:var(--muted);margin:3px 0 0;">Bukan hanya Investor, Bursa, Bank &amp; Pemerintah — mencakup Profesi Penunjang, Rantai Pasok, Pelanggan/Tenant, 17 posisi SDM · 18 agen AI &amp; Komisaris Independen, Masyarakat/ESG, Media/Asosiasi, Mitra Digital/AI/Payment hingga Arbitrase/HKI.</p>
+              <p style="font-size:12px;color:var(--muted);margin:3px 0 0;">Bukan hanya Investor, Bursa, Bank &amp; Pemerintah — mencakup Profesi Penunjang, Rantai Pasok, Pelanggan/Tenant, 17 posisi SDM · 18 agen AI aktif (30 terdaftar) &amp; Komisaris Independen, Masyarakat/ESG, Media/Asosiasi, Mitra Digital/AI/Payment hingga Arbitrase/HKI.</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <select id="gov-stk-cluster" style="min-width:210px;"><option value="">Semua 12 Klaster</option></select>
@@ -838,7 +838,7 @@ table, pre, code {
     async function loadCommandCenter(){try{const d=await opsFetch("/command-center");STATE.data=d;if(STATE.token&&d.actor){persistSharedSession(STATE.token,{id:d.actor.userId||"",ID:d.actor.userId||"",Nama:d.actor.name,name:d.actor.name,Email:d.actor.email,email:d.actor.email,Tier:d.actor.role,role:d.actor.role});}$("auth-gate").classList.add("hidden");$("app-shell").classList.remove("hidden");$("btn-logout").classList.remove("hidden");$("actor-badge").textContent=`${d.actor.name} (${d.actor.role})`;$("actor-badge").className="pill ok";renderOverview(d);loadTabDetails();}catch(e){$("auth-gate").classList.remove("hidden");$("app-shell").classList.add("hidden");if(STATE.token||STATE.masterKey){$("login-err").textContent="Sesi tidak valid / kedaluwarsa: "+e.message+" — silakan masuk kembali dengan Password/PIN atau OTP 1-Klik.";clearSharedSession();STATE.token="";}}}
     function renderOverview(d){
       const h=d.health||{};
-      const cards=[["Peta Jalan RCOS",`${h.roadmap_done||0} / ${h.roadmap_total||18}`,"Milestone sistem selesai","ok"],["Akun SDM",`${h.users_total||0}`,`Email asli: ${h.users_real_email||0} · Onboarded: ${h.users_onboarded||0} · Kapasitas rancangan: 259 meja SDM`,"info"],["Tugas AI Yatim / Overdue",`${h.orphan_ai_tasks||0} / ${h.overdue_tasks||0}`,"Semua tugas punya PIC manusia",(h.orphan_ai_tasks||h.overdue_tasks)?"warn":"ok"],["7 PT · Vendor",`${h.entities_count||0} PT · ${h.vendors_count||0} Vnd`,`Terverifikasi: ${h.entities_verified_real||0}/7`,"info"],["Tagihan: Nyata vs Seed",`${h.real_tagihan_count||0} nyata`,`${h.seed_tagihan_count||0} tagihan contoh (seed, 2026-11) — bukan penjualan riil`,h.real_tagihan_count>0?"ok":"warn"],["Unit Properti Riil",`${h.real_property_units||0} riil`,`Master 900 unit belum diimpor (0 = belum ada unit riil)`,"warn"],["DMS · POS · Backup",`${h.dms_uploaded_files||0} · ${h.pos_products_count||0} · ${h.backup_logs_count||0}`,"Brankas · SKU · SHA-256 Cron","info"]];
+      const cards=[["Peta Jalan RCOS",`${h.roadmap_done||0} / ${h.roadmap_total||18}`,"Milestone sistem selesai","ok"],["Akun SDM",`${h.users_total||0}`,`Email asli: ${h.users_real_email||0} · Onboarded: ${h.users_onboarded||0} · Kapasitas denah: 183 orang · 384 ruang`,"info"],["Tugas AI Yatim / Overdue",`${h.orphan_ai_tasks||0} / ${h.overdue_tasks||0}`,"Semua tugas punya PIC manusia",(h.orphan_ai_tasks||h.overdue_tasks)?"warn":"ok"],["7 PT · Vendor",`${h.entities_count||0} PT · ${h.vendors_count||0} Vnd`,`Terverifikasi: ${h.entities_verified_real||0}/7`,"info"],["Tagihan: Nyata vs Seed",`${h.real_tagihan_count||0} nyata`,`${h.seed_tagihan_count||0} tagihan contoh (seed, 2026-11) — bukan penjualan riil`,h.real_tagihan_count>0?"ok":"warn"],["Unit Properti Riil",`${h.real_property_units||0} riil`,`Master 900 unit belum diimpor (0 = belum ada unit riil)`,"warn"],["DMS · POS · Backup",`${h.dms_uploaded_files||0} · ${h.pos_products_count||0} · ${h.backup_logs_count||0}`,"Brankas · SKU · SHA-256 Cron","info"]];
       $("kpi-cards").innerHTML=cards.map(([t,v,s,c])=>`<div class="card"><div class="kpi-lbl">${t}</div><div class="kpi-val">${v}</div><div class="kpi-lbl"><span class="pill ${c}">${s}</span></div></div>`).join("");
       const pct=Math.round(((h.roadmap_done||0)/Math.max(1,h.roadmap_total||18))*100);$("roadmap-pct").textContent=`${h.roadmap_done||0}/${h.roadmap_total||18} (${pct}%)`;$("roadmap-fill").style.width=pct+"%";
       renderMilestones(d.milestones||[]);
@@ -921,7 +921,7 @@ table, pre, code {
       { label: "🧾 Tab 3: Pajak CoreTax (e-Faktur/PPh21/23)", hint: "Tab", run: () => switchTab("tax") },
       { label: "📦 Tab 4: Procure-to-Pay & BAST 3-Way", hint: "Tab", run: () => switchTab("procurement") },
       { label: "🏙️ Tab 5: Properti 900 Unit & AR Aging PSAK", hint: "Tab", run: () => switchTab("property") },
-      { label: "👥 Tab 6: HR 17 posisi SDM · 18 agen AI, Shift & Payroll", hint: "Tab", run: () => switchTab("hr") },
+      { label: "👥 Tab 6: HR 17 posisi SDM · 18 agen AI aktif (30 terdaftar), Shift & Payroll", hint: "Tab", run: () => switchTab("hr") },
       { label: "🛒 Tab 7: Gerai POS, Z-Report & Stock Opname", hint: "Tab", run: () => switchTab("pos") },
       { label: "🗄️ Tab 8: Brankas DMS (6 Bucket Storage RLS)", hint: "Tab", run: () => switchTab("dms") },
       { label: "🔑 Tab 9: Copy Hub HMAC Token & Notifikasi", hint: "Tab", run: () => switchTab("copyhub") },
@@ -933,7 +933,7 @@ table, pre, code {
       { label: "⬇ Unduh AR Aging Matrix (CSV)", hint: "Export", run: () => downloadCsv("/api/ops/property/ar-aging-csv", "GIO910-AR-Aging-v60.csv") },
       { label: "⬇ Unduh Snapshot Eksekutif (JSON)", hint: "Export", run: () => exportSnapshotJson() },
       { label: "🖨️ Cetak / Simpan Executive PDF", hint: "Print", run: () => window.print() },
-      { label: "📊 Buka Investment OS v7.0 (160 Aset · Skrining · Valuasi · IC)", hint: "App", run: () => location.href = "/investasi.html" }, { label: "🛒 Buka PT Gerai Storefront & Kasir POS", hint: "App", run: () => location.href = "/gerai.html" },
+      { label: "📊 Buka Investment OS v7.0 (183 Aset · Skrining · Valuasi · IC)", hint: "App", run: () => location.href = "/investasi.html" }, { label: "🛒 Buka PT Gerai Storefront & Kasir POS", hint: "App", run: () => location.href = "/gerai.html" },
       { label: "🌐 Buka Pusat Ekosistem Terpadu v6.0", hint: "App", run: () => location.href = "/ekosistem.html" },
       { label: "🏛️ Kembali ke Portal Kantor AI (B1–Lt.7)", hint: "App", run: () => location.href = "/" }
     ];
@@ -1411,10 +1411,10 @@ table, pre, code {
   });
 })();
 </script>
-<script src="/assets/kai-config.js?v=20261130v846"></script>
+<script src="/assets/kai-config.js?v=20261226rls252"></script>
 <script src="/assets/kai-security-v46.js?v=group49"></script>
 <script src="/assets/kai-kyc-v47.js?v=20261130v846"></script>
-<script src="/assets/kai-enterprise-v49.js?v=20261130v846"></script>
+<script src="/kai-enterprise-v49.js?v=20261130v846"></script>
 
 <span hidden data-version="group38"></span><script>(function summary(){
 const $=id=>document.getElementById(id),write=(id,s)=>{if($(id))$(id).textContent=s},time=x=>x&&Number.isFinite(Date.parse(x))?new Date(x).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',dateStyle:'medium',timeStyle:'short'})+' WIB':'tidak tersedia';let serial=0;
@@ -1423,6 +1423,6 @@ write('live-pill','Dibaca '+time(d.checked));if(d.roster&&d.roster!=='5f6682c469
 let desc=t&&d.hold!=null&&d.public!=null?`Skenario induk: keluarga ${+d.hold}%, publik ${+d.public}%. Anak usaha: induk ${+t[0]}%, keluarga langsung ${+t[1]}%, publik ${+t[2]}%. Porsi ekonomi keluarga ${+t[3]}%.`:'Model kepemilikan berbeda per entitas. Periksa register resmi.';if(!d.roster||d.roster==='5f6682c469f4ace733203e0181b0bc243b53235787f0e2fc54372a1e97b92ffc')write('model38',desc+' Bukan konfirmasi status Tbk, IPO atau kendali hukum.');
 if($('score-kpis'))$('score-kpis').innerHTML=[['Entitas',d.entities,'Aktif dalam register'],['Akun buku besar',d.coa,'Bagan akun grup'],['Peta jalan',d.done+' / '+d.roadmap,'Milestone selesai'],['Agen AI',d.agents,'Definisi aktif, bukan jumlah eksekusi']].map(([n,v,t])=>`<div class="card"><small>${n}</small><div class="kpi">${v}</div><small>${t}</small></div>`).join('');
 let age=(x,h)=>{let a=Date.parse(d.checked)-Date.parse(x);return !Number.isFinite(a)||a<0||a>h*3600000?'Perlu verifikasi':'Dalam batas waktu'};(function sync42(d){for(const o of document.querySelectorAll('option[data-unit42]')){const n=d.units?.[o.value];if(typeof n==='string'&&n.startsWith('PT '))o.textContent=o.value+' · '+n+o.dataset.unit42}})(d);write('fresh38',Number.isInteger(d.stale24)&&Number.isInteger(d.completed48)?'Harga pasar: '+d.stale24+' dari '+d.feeds+' sumber perlu diperiksa (24 jam). Pembaruan terbaru: '+time(d.market)+'. Agen dengan pekerjaan selesai dalam 48 jam: '+d.completed48+' dari '+d.agents+' (pemeriksaan SQL tidak dihitung). Terakhir selesai: '+time(d.lastAgent)+'.':'Cakupan harga dan pekerjaan agen belum tersedia.');if($('fresh38')&&Number.isInteger(d.runtime)&&Number.isInteger(d.integrations))$('fresh38').textContent+=' Konektor dengan bukti runtime: '+d.runtime+' dari '+d.integrations+'.';last49=d.forced+'/'+d.tables;render49();}
-catch{if(ticket!==serial)return;for(const id of ['live-pill','score-kpis','fresh38','sec-matrix','gh-status','model38'])write(id,'Sumber belum tersedia. Jangan gunakan angka lama.');last49='—';render49()}};window.refresh38();setInterval(()=>{if(!document.hidden)window.refresh38()},300000)})()</script></body>
+catch{if(ticket!==serial)return;for(const id of ['live-pill','score-kpis','fresh38','sec-matrix','gh-status','model38'])write(id,'Sumber belum tersedia. Jangan gunakan angka lama.');last49='—';render49()}};window.refresh38();setInterval(()=>{if(!document.hidden)window.refresh38()},300000)})()</script><script src="/assets/gio-live-angka.js?v=20261226"></script><script src="/assets/gio-db-sinkron.js?v=20261226sinkron5"></script></body>
 </html>
 <!-- align39 -->

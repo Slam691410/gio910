@@ -5,11 +5,11 @@ const path = require("path");
 const { applyZeroTrustCors } = require("../lib/zero-trust");
 
 const SUPABASE_URL = (
-  process.env.KAI_SUPABASE_URL || "https://dttclgkjfiwcovvqrckw.supabase.co"
+  process.env.KAI_SUPABASE_URL || "https://aaukdcbmlfuavavoyawj.supabase.co"
 ).replace(/\/+$/, "");
 const SUPABASE_ANON =
   process.env.KAI_SUPABASE_ANON_KEY ||
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR0dGNsZ2tqZml3Y292dnFyY2t3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2NTkzNzQsImV4cCI6MjExMTIzNTM3NH0.ozBfRkrgcVUBMfWTmOGhQprvoFLYcIzHr30-AGnlijE";
+  "sb_publishable_nbhaZHK-5_mRLz-loRVt1A_WTWfq8To";
 const LOCAL_ENHANCEMENTS_PATH = path.join(__dirname, "..", "assets", "kai-enhancements.js");
 
 module.exports = async function handler(req, res) {
@@ -37,15 +37,15 @@ module.exports = async function handler(req, res) {
 
     js = js.replace(
       '    b.className = "kai-mode-badge" + (IS_GAS ? " is-gas" : "");\n    b.innerHTML = IS_GAS\n      ? \'<span class="kai-mode-dot"></span> MODE APPS SCRIPT · data di server + Drive\'\n      : \'<span class="kai-mode-dot"></span> MODE DEMO LOKAL · data di browser ini\';',
-      '    b.className = "kai-mode-badge is-gas";\n    b.style.cursor = "pointer";\n    b.title = "Klik untuk membuka Diagnostik Supabase Live & 128 Tabel FORCE RLS + Realtime";\n    b.innerHTML = \'<span class="kai-mode-dot"></span> LIVE POSTGRES REALTIME · Supabase RCOS v8.5.3\';\n    b.addEventListener("click", () => { if (window.__KAI_OPEN_DIAG_MODAL__) window.__KAI_OPEN_DIAG_MODAL__(); });'
+      '    b.className = "kai-mode-badge is-gas";\n    b.style.cursor = "pointer";\n    b.title = "Klik untuk membuka Diagnostik Supabase Live & 252 Tabel FORCE RLS + Realtime";\n    b.innerHTML = \'<span class="kai-mode-dot"></span> LIVE POSTGRES REALTIME · Supabase RCOS v8.5.3\';\n    b.addEventListener("click", () => { if (window.__KAI_OPEN_DIAG_MODAL__) window.__KAI_OPEN_DIAG_MODAL__(); });'
     );
 
     js = js.replace(
       'logAct("Sistem siap · mode " + (IS_GAS ? "Apps Script" : "demo lokal"), "ok");',
       'logAct("Sistem siap · Supabase + Vercel + 13 Konektor", "ok");'
     );
-    js = js.replace('["Payroll 26 FTE"', '["Payroll 259 SDM"');
-    js = js.replace('["Sewa 3 lantai"', '["Sewa 4 lantai"');
+    js = js.replace('["Payroll 26 FTE"', '["Payroll 183 SDM"');
+    js = js.replace('["Sewa 3 lantai"', '["Sewa 8 lantai (B1–Lt.7)"');
     js = js.replace(
       '    const addHint = (wrap) => {\n      let hint = wrap.previousElementSibling;\n      if (hint && hint.classList && hint.classList.contains("kai-table-hint")) hint.remove();\n      if (wrap.scrollWidth > wrap.clientWidth + 2) {\n        hint = document.createElement("div");\n        hint.className = "kai-table-hint";\n        hint.textContent = "Geser tabel horizontal →";\n        wrap.parentNode.insertBefore(hint, wrap);\n      }\n    };',
       '    const addHint = (wrap) => {\n      const prev = wrap.previousElementSibling;\n      const hasHint = !!(prev && prev.classList && prev.classList.contains("kai-table-hint"));\n      const needHint = wrap.scrollWidth > wrap.clientWidth + 2;\n      if (needHint && !hasHint) {\n        const hint = document.createElement("div");\n        hint.className = "kai-table-hint";\n        hint.textContent = "Geser tabel horizontal →";\n        wrap.parentNode.insertBefore(hint, wrap);\n      } else if (!needHint && hasHint) {\n        prev.remove();\n      }\n    };'
@@ -93,7 +93,7 @@ module.exports = async function handler(req, res) {
     wrap.innerHTML =
       '<div class="kai-modal-card"><div class="kai-modal-head"><h2>Arsitektur Aktif: Supabase + Vercel + 13 Konektor</h2><button type="button" class="kai-modal-close" aria-label="Tutup">✕</button></div>' +
       '<div class="kai-modal-body"><p class="kai-reg-note">Portal ini berjalan penuh di atas <b>Supabase Postgres + Edge Function (<code>gio910-api</code>)</b>, <b>Vercel Serverless (<code>/api/*</code>)</b>, dan <b>13 Konektor Ekosistem</b> (12 Aktif termasuk WordPress · 1 Dijeda: Dropbox) — tanpa Google Apps Script maupun Cloudflare.</p>' +
-      '<ol class="kai-steps"><li><b>Backend Database &amp; Edge:</b> Supabase <code>dttclgkjfiwcovvqrckw</code> (128 Tabel FORCE RLS + Realtime + <code>gio910-api</code>).</li><li><b>Hosting, CDN &amp; Serverless:</b> Vercel <code>/api/connectors</code>, <code>/api/copy-hub</code> &amp; custom domain via <code>vercel.toml</code>.</li><li><b>Konektor Live:</b> Google Drive, Sheets, Docs, Slides, Calendar, Gmail, Figma, Notion, Linear, WordPress, Supabase &amp; Vercel.</li><li><b>Copy Hub &amp; ZIP:</b> Kelola parameter 5 Mode, SQL, Edge Function &amp; Vercel bundle di halaman Copy Hub.</li></ol>' +
+      '<ol class="kai-steps"><li><b>Backend Database &amp; Edge:</b> Supabase <code>aaukdcbmlfuavavoyawj</code> (252 Tabel FORCE RLS + Realtime + <code>gio910-api</code>).</li><li><b>Hosting, CDN &amp; Serverless:</b> Vercel <code>/api/connectors</code>, <code>/api/copy-hub</code> &amp; custom domain via <code>vercel.toml</code>.</li><li><b>Konektor Live:</b> Google Drive, Sheets, Docs, Slides, Calendar, Gmail, Figma, Notion, Linear, WordPress, Supabase &amp; Vercel.</li><li><b>Copy Hub &amp; ZIP:</b> Kelola parameter 5 Mode, SQL, Edge Function &amp; Vercel bundle di halaman Copy Hub.</li></ol>' +
       '<div class="kai-codegs-actions">' +
       '<button type="button" class="kai-backup-btn" data-cg="schema"><b>⬇ schema.sql</b><span>Supabase SQL</span></button>' +
       '<button type="button" class="kai-backup-btn" data-cg="edge"><b>⬇ gio910-api.ts</b><span>Edge Function</span></button>' +

@@ -4,12 +4,12 @@ const { applyZeroTrustCors, hasSessionOrElevatedAuth } = require("../lib/zero-tr
 
 const SUPABASE_INVEST_URL = (
   process.env.KAI_SUPABASE_INVEST_URL ||
-  "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-investment"
+  "https://aaukdcbmlfuavavoyawj.supabase.co/functions/v1/gio910-investment"
 ).replace(/\/+$/, "");
 
 const SUPABASE_ANON =
   process.env.KAI_SUPABASE_ANON_KEY ||
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR0dGNsZ2tqZml3Y292dnFyY2t3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2NTkzNzQsImV4cCI6MjExMTIzNTM3NH0.ozBfRkrgcVUBMfWTmOGhQprvoFLYcIzHr30-AGnlijE";
+  "sb_publishable_nbhaZHK-5_mRLz-loRVt1A_WTWfq8To";
 
 function buildUpstreamUrl(req) {
   const q = req.query || {};

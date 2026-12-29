@@ -1,0 +1,7 @@
+/*
+  X-Frame-Options: DENY
+  Cache-Control: public, max-age=0, must-revalidate
+  /assets/*
+    Cache-Control: public, max-age=86400
+  /favicon.svg
+    Cache-Control: public, max-age=86400

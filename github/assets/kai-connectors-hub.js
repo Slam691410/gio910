@@ -20,7 +20,7 @@
   if (window.__KAI_CONNECTORS_HUB_MOUNTED__) return;
   window.__KAI_CONNECTORS_HUB_MOUNTED__ = true;
 
-  const SUPA_BASE = String(window.__KAI_SUPABASE_API_URL__ || "https://dttclgkjfiwcovvqrckw.supabase.co/functions/v1/gio910-api").replace(/\/+$/, "");
+  const SUPA_BASE = String(window.__KAI_SUPABASE_API_URL__ || "https://aaukdcbmlfuavavoyawj.supabase.co/functions/v1/gio910-api").replace(/\/+$/, "");
   const ANON_KEY = String(window.__KAI_SUPABASE_ANON_KEY__ || "").trim();
   const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   const IS_TOP = (() => { try { return window.self === window.top; } catch (_) { return false; } })();
@@ -200,10 +200,10 @@
         ],
       },
       org: {
-        title: "Notion Directory · Payroll 259 Personel",
+        title: "Notion Directory · Payroll 183 Personel",
         desc: "Sinkronkan direktori unit kerja & rekap payroll 259 personel.",
         buttons: [
-          { label: "Ekspor Payroll 259 → Sheets", cls: "prim", slug: "google_sheets", action: "sync_ledger", payload: { module: "payroll" } },
+          { label: "Ekspor Payroll 183 → Sheets", cls: "prim", slug: "google_sheets", action: "sync_ledger", payload: { module: "payroll" } },
           { label: "Catat Pembaruan ke Notion", cls: "", promptTitle: "Judul Pembaruan Organisasi:", slug: "notion", action: "add_entry" },
         ],
       },
@@ -542,7 +542,7 @@
               <select id="gch-sh-mod" class="gch-sel">
                 <option value="gl">Google Sheets: Neraca Saldo &amp; Closing 3101</option>
                 <option value="pajak">Google Sheets: PPN &amp; e-Faktur</option>
-                <option value="payroll">Google Sheets: Payroll 259 Personel</option>
+                <option value="payroll">Google Sheets: Payroll 183 Personel</option>
                 <option value="deposits">Google Sheets: Deposit Tenant 2101</option>
                 <option value="po">Google Sheets: Procurement PO Vendor</option>
                 <option value="copyhub">Google Sheets: Transaksi Copy Hub MEMBER30</option>
