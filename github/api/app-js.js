@@ -8,11 +8,11 @@ const LOCAL_APP_PATH = path.join(__dirname, "..", "assets", "kai-app.js");
 const LOCAL_BACKEND_PATH = path.join(__dirname, "..", "assets", "kai-backend.js");
 
 const PATCHES_URL =
-  (process.env.KAI_SUPABASE_URL || "https://dttclgkjfiwcovvqrckw.supabase.co").replace(/\/+$/, "") +
+  (process.env.KAI_SUPABASE_URL || "https://aaukdcbmlfuavavoyawj.supabase.co").replace(/\/+$/, "") +
   "/rest/v1/gio_web_assets?name=in.(app-js-v44-patches-a.json,app-js-v44-patches-b.json,app-js-v45-patches-c.json,app-js-v46-patches-d.json)&select=name,body&order=name.asc";
 const SUPABASE_ANON =
   process.env.KAI_SUPABASE_ANON_KEY ||
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR0dGNsZ2tqZml3Y292dnFyY2t3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2NTkzNzQsImV4cCI6MjExMTIzNTM3NH0.ozBfRkrgcVUBMfWTmOGhQprvoFLYcIzHr30-AGnlijE";
+  "sb_publishable_nbhaZHK-5_mRLz-loRVt1A_WTWfq8To";
 
 const UNIT_META = {
   D1: ["D1 · Kas & Pendapatan Tetap", "#0ea5e9", "wood"],
@@ -229,7 +229,7 @@ function buildLayoutV43(backendJs) {
   });
 
   const floors = [
-    { nama: `Semua Divisi · ${mRooms.length} Ruang (277 Meja)`, sub: "24 Divisi Investasi & Pendukung + 3 Unit Ops Gedung + Direksi + Audit + 6 Ruang AI (259 SDM + 18 AI)", cols: mw, rows: md, rooms: mRooms, furn: mFurn, meet: [{ x: mRooms[13].x + 2.5, y: mRooms[13].y + 3.3 }, { x: mRooms[29].x + 2.5, y: mRooms[29].y + 3.3 }], pantry: [{ x: mRooms[15].x + 2.0, y: mRooms[15].y + 2.2 }] },
+    { nama: `Semua Divisi · ${mRooms.length} Ruang (277 Meja)`, sub: "24 Divisi Investasi & Pendukung + 3 Unit Ops Gedung + Direksi + Audit + 6 Ruang AI (183 SDM + 18 AI)", cols: mw, rows: md, rooms: mRooms, furn: mFurn, meet: [{ x: mRooms[13].x + 2.5, y: mRooms[13].y + 3.3 }, { x: mRooms[29].x + 2.5, y: mRooms[29].y + 3.3 }], pantry: [{ x: mRooms[15].x + 2.0, y: mRooms[15].y + 2.2 }] },
     { nama: "Lantai 1 — 12 Divisi Investasi (82 Meja)", sub: "D1–D12 (75 FTE + 7 Freelancer) + Direksi + Rapat IC + Lobby", cols: f1.totalW, rows: f1.totalD, rooms: f1.rooms, furn: f1.furn, meet: [{ x: f1.rooms[13].x + 2.5, y: f1.rooms[13].y + 3.3 }], pantry: [{ x: f1.rooms[15].x + 2.0, y: f1.rooms[15].y + 2.2 }] },
     { nama: "Lantai 2 — 12 Divisi Pendukung & Audit (88 Meja)", sub: "S1–S12 (81 FTE + 5 Freelancer) + Audit & Eksternal (2)", cols: f2.totalW, rows: f2.totalD, rooms: f2.rooms, furn: f2.furn, meet: [{ x: f2.rooms[13].x + 2.5, y: f2.rooms[13].y + 3.3 }], pantry: [{ x: f2.rooms[15].x + 1.5, y: f2.rooms[15].y + 2.2 }] },
     { nama: "Lantai 3 — 3 Unit Ops Gedung & Alih Daya (89 Meja)", sub: "OPS1 Kantor AI (30) + OPS2 PT Properti (30) + OPS3 PT Aset Produktif & Agri (29)", cols: f3.totalW, rows: f3.totalD, rooms: f3.rooms, furn: f3.furn },

@@ -18,7 +18,7 @@
     { id: "org", label: "Organisasi" },
     { id: "tugas", label: "Pembagian Tugas" },
     { id: "inv", label: "Struktur Investasi" },
-    { id: "aset", label: "Katalog 160 Aset" },
+    { id: "aset", label: "Katalog 183 Aset" },
     { id: "dokumen", label: "Dokumen & Arsip" },
     { id: "alur", label: "Alur Kerja" },
     { id: "vendor", label: "Pihak Ketiga & Biaya" },
@@ -706,7 +706,7 @@
       };
       if (temp) {
         fr.style.cssText = "position:fixed;left:-9999px;top:0;width:1024px;height:600px;opacity:0;pointer-events:none;";
-        fr.src = (window.__KAI_GAS_EXEC_URL__ ? window.__KAI_GAS_EXEC_URL__ + (window.__KAI_GAS_EXEC_URL__.indexOf("?") >= 0 ? "&" : "?") + "page=" + encodeURIComponent(pageId) : `pages/${pageId}.html`);
+        fr.src = (window.__KAI_GAS_EXEC_URL__ ? window.__KAI_GAS_EXEC_URL__ + (window.__KAI_GAS_EXEC_URL__.indexOf("?") >= 0 ? "&" : "?") + "page=" + encodeURIComponent(pageId) : (pageId==="organisasi"||pageId==="org"?"organisasi.html":"pages/"+pageId+".html"));
         fr.addEventListener("load", () => setTimeout(ask, 180));
         document.body.appendChild(fr);
       } else {
@@ -1505,7 +1505,7 @@
     ["Tahunan", "Review kebijakan (D-xx) & LoA", "S5", "kebijakan basi"],
     ["Tahunan", "Penilaian kinerja & skema gaji", "S6", "turnover"],
     ["Tahunan", "Top-up DCPT (120× biaya tetap)", "S3", "cadangan tidak cukup"],
-    ["Tahunan", "Review strategi 160 aset & alokasi", "S1", "alokasi menyimpang"],
+    ["Tahunan", "Review strategi 183 aset & alokasi", "S1", "alokasi menyimpang"],
     ["Tahunan", "Rencana TI & anggaran tahun berikut", "S10", "biaya tak terkendali"]
   ];
 
@@ -1536,9 +1536,9 @@
   ];
 
   const BIAYA = [
-    ["Payroll 259 SDM", "tidak ada di sistem", "input skenario 3 tingkat", "angka tunggal di semua halaman"],
+    ["Payroll 183 SDM", "tidak ada di sistem", "input skenario 3 tingkat", "angka tunggal di semua halaman"],
     ["BPJS + THR", "tidak ada", "hitung +11% & 1 bulan gaji", "masuk struktur biaya"],
-    ["Sewa 4 lantai", "tidak ada", "masukkan angka sewa nyata", "biaya per m2 tercatat"],
+    ["Sewa 8 lantai (B1–Lt.7)", "tidak ada", "masukkan angka sewa nyata", "biaya per m2 tercatat"],
     ["Utilitas & internet", "tidak ada", "rata-rata 3 bulan tagihan", "anggaran vs realisasi"],
     ["Alat inti (111 vendor)", "Rp5-15 jt/bln", "plafon per kategori", "realisasi <= plafon"],
     ["Jasa profesional", "tidak ada", "kontrak tahunan + plafon", "realisasi dilaporkan"],
@@ -2174,7 +2174,7 @@
     ["K-36", "Tahunan", "Review kebijakan (D-xx) & LoA", "S5"],
     ["K-37", "Tahunan", "Penilaian kinerja & skema gaji", "S6"],
     ["K-38", "Tahunan", "Top-up DCPT (120× biaya tetap)", "S3"],
-    ["K-39", "Tahunan", "Review strategi 160 aset & alokasi", "S1"],
+    ["K-39", "Tahunan", "Review strategi 183 aset & alokasi", "S1"],
     ["K-40", "Tahunan", "Rencana TI & anggaran tahun berikut", "S10"]
   ];
 
@@ -2703,7 +2703,7 @@
      1 · GERBANG AKSES PER HALAMAN (L01 · H-02…H-50)
      ============================================================ */
   const PAGE_TIER = window.__KAI_PAGE_TIER__ || {}; // kebijakan tunggal (lihat #kai-access-policy)
-  const PAGE_NAME = { kantor: "Kantor AI & Sistem Kerja", ringkas: "Ringkasan", org: "Organisasi", tugas: "Pembagian Tugas", inv: "Struktur Investasi", aset: "Katalog 160 Aset", dokumen: "Dokumen & Arsip", alur: "Alur Kerja", vendor: "Pihak Ketiga & Biaya" };
+  const PAGE_NAME = { kantor: "Kantor AI & Sistem Kerja", ringkas: "Ringkasan", org: "Organisasi", tugas: "Pembagian Tugas", inv: "Struktur Investasi", aset: "Katalog 183 Aset", dokumen: "Dokumen & Arsip", alur: "Alur Kerja", vendor: "Pihak Ketiga & Biaya" };
 
   function currentPageId() {
     const btn = $('nav[aria-label="Navigasi utama portal"] button[aria-current="page"]');
@@ -2742,7 +2742,7 @@
     ["D-09", "Memo investasi / keputusan alokasi modal", "Memo", "Desk / CIO", { tujuan: "Menjadi dasar keputusan alokasi modal.", ruang: "Usulan yang lolos DD.", poin: ["Ringkasan dan nilai investasi.", "Analisis risiko dan sensitivitas.", "Valuasi dan asumsi.", "Rekomendasi dan alternatif.", "Keputusan IC."], bukti: "Memo + risalah IC.", review: "Per keputusan." }],
     ["D-10", "Risalah komite investasi dan resolusi", "Risalah", "Sekretaris komite", { tujuan: "Mencatat keputusan komite investasi.", ruang: "Rapat IC.", poin: ["Peserta dan kuorum.", "Agenda dan materi.", "Keputusan: setuju / tolak / tunda.", "Syarat dan tenggat.", "Konflik kepentingan."], bukti: "Risalah + resolusi.", review: "Per rapat." }],
     ["D-11", "Checklist penutupan / settlement transaksi", "Checklist", "COO / Deal lead", { tujuan: "Memastikan serah terima aset dan dana berjalan tanpa selisih.", ruang: "Penutupan transaksi.", poin: ["Dokumen ditandatangani.", "Dana dan aset bertukar.", "Rekonsiliasi bank/kustodian.", "Pajak dan biaya.", "Bukti serah terima."], bukti: "Checklist lengkap.", review: "Per transaksi." }],
-    ["D-12", "Register aset dan lembar monitoring periodik", "Register", "Asset owner", { tujuan: "Memantau nilai dan kondisi setiap aset.", ruang: "160 instrumen.", poin: ["ID, kelompok, dan pemilik.", "Nilai awal dan nilai berjalan.", "Kondisi dan risiko.", "Jadwal monitoring.", "Tindak lanjut."], bukti: "Register mutakhir.", review: "Bulanan (K-19)." }],
+    ["D-12", "Register aset dan lembar monitoring periodik", "Register", "Asset owner", { tujuan: "Memantau nilai dan kondisi setiap aset.", ruang: "183 instrumen.", poin: ["ID, kelompok, dan pemilik.", "Nilai awal dan nilai berjalan.", "Kondisi dan risiko.", "Jadwal monitoring.", "Tindak lanjut."], bukti: "Register mutakhir.", review: "Bulanan (K-19)." }],
     ["D-13", "Onboarding pihak lawan / vendor / konsultan", "Onboarding", "Procurement / Compliance", { tujuan: "Memastikan pihak lawan sah dan terdaftar sebelum bekerja.", ruang: "111 vendor.", poin: ["Legalitas, NPWP, dan rekening.", "Sanksi dan APU-PPT.", "Pemilik manfaat.", "NDA dan kontrak.", "Penanggung jawab."], bukti: "Berkap onboarding lengkap.", review: "Saat vendor baru." }],
     ["D-14", "Kerangka evaluasi dan pemilihan vendor", "Kerangka", "Procurement", { tujuan: "Menilai vendor dengan kriteria yang sama dan terdokumentasi.", ruang: "Pengadaan.", poin: ["Kriteria teknis, komersial, dan risiko.", "Bobot dan ambang.", "Cara pembandingan penawaran.", "Konflik kepentingan.", "Alasan pemilihan."], bukti: "Lembar evaluasi terisi.", review: "Per pengadaan." }],
     ["D-15", "Kerangka perjanjian jasa / scope of work", "Kontrak", "Legal / sponsor", { tujuan: "Menetapkan lingkup, harga, dan konsekuensi secara tertulis.", ruang: "Jasa profesional & vendor.", poin: ["Lingkup dan luar lingkup.", "Harga, termin, dan pajak.", "SLA dan penalti.", "Kerahasiaan dan data.", "Pengakhiran dan sengketa."], bukti: "Kontrak ditandatangani.", review: "Saat perpanjangan." }],
@@ -2833,7 +2833,7 @@
     ["K-33", "Tahunan", "Audit KAP & laporan auditor", "S9"], ["K-34", "Tahunan", "Perpanjangan izin & NIB", "S5"],
     ["K-35", "Tahunan", "Perpanjangan asuransi & sertifikat", "S12"], ["K-36", "Tahunan", "Review kebijakan (D-xx) & LoA", "S5"],
     ["K-37", "Tahunan", "Penilaian kinerja & skema gaji", "S6"], ["K-38", "Tahunan", "Top-up DCPT (120× biaya tetap)", "S3"],
-    ["K-39", "Tahunan", "Review strategi 160 aset & alokasi", "S1"], ["K-40", "Tahunan", "Rencana TI & anggaran tahun berikut", "S10"]
+    ["K-39", "Tahunan", "Review strategi 183 aset & alokasi", "S1"], ["K-40", "Tahunan", "Rencana TI & anggaran tahun berikut", "S10"]
   ];
   const RRULE = { Harian: "FREQ=DAILY", Mingguan: "FREQ=WEEKLY", Bulanan: "FREQ=MONTHLY", Triwulanan: "FREQ=MONTHLY;INTERVAL=3", Semesteran: "FREQ=MONTHLY;INTERVAL=6", Tahunan: "FREQ=YEARLY" };
   function icsDate(d) {

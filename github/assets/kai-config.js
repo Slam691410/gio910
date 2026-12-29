@@ -1,4 +1,4 @@
-/* Konfigurasi Proyek Terpadu GIO910 — RCOS v8.8.0 Full Integrated Ecosystem (7 PT · 51 COA PSAK 65/71 · 226/226 FORCE RLS · 159 Migrasi · 40 Edge Functions · 160 Aset · 259 SDM · 11 Multi-Geofence · 4-Mode POS · Period Lock · 7-Layer Brand · 1-Pintu API & SSO) */
+/* Konfigurasi Proyek Terpadu GIO910 — RCOS v8.8.0 Full Integrated Ecosystem (7 PT · 51 COA PSAK 65/71 · 252/252 FORCE RLS · 54 Migrasi · 40 Edge Functions · 183 Aset · 183 SDM · 11 Multi-Geofence · 4-Mode POS · Period Lock · 7-Layer Brand · 1-Pintu API & SSO) */
 window.__KAI_UNIFIED_VERSION__ = '2026.12.01-v880-full-integrated';
 window.__KAI_GATEWAY_BASE__ = '/api';
 window.__KAI_AUTH_API__ = '/api/auth';
@@ -40,8 +40,8 @@ window.__KAI_RCOS_FLAGS__ = {
   divisionsQuotaTracked: 25,
   geofencePointsCount: 11,
   rlsCoveragePct: 100,
-  rlsTablesCount: 226,
-  forceRlsTablesCount: 226,
+  rlsTablesCount: 252,
+  forceRlsTablesCount: 252,
   migrationsCount: 159,
   edgeFunctionsCount: 40,
   securityAdvisorDefects: 0,
@@ -84,7 +84,7 @@ window.__KAI_CONNECTORS__ = window.__KAI_CONNECTORS__ || {
   proxyEndpoint: '/api/connectors',
   totalConnectors: 14,
   activeCount: 13,
-  activeSlugs: ['dropbox', 'figma', 'gmail', 'google_calendar', 'google_docs', 'google_drive', 'google_sheets', 'google_slides', 'linear', 'notion', 'supabase', 'vercel', 'wordpress'],
+  activeSlugs: ['dropbox', 'figma', 'gmail', 'google_calendar', 'google_docs', 'google_drive', 'google_sheets', 'google_slides', 'linear', 'notion', 'supabase', 'vercel', 'wordpress', 'github'],
   pausedSlugs: ['github'],
   figmaFileKey: 'oiSuDVXhzfUzi0nSO7FFyB',
   linearProjectKey: 'GIO',
@@ -120,12 +120,12 @@ window.__KAI_HUB_PARAMS__ = window.__KAI_HUB_PARAMS__ || {
 };
 window.__GAS_MAPS_KEY__ = window.__GAS_MAPS_KEY__ || window.__KAI_HUB_PARAMS__.mapsKey || '';
 window.__KAI_UNIFIED_MODULES__ = [
-  { id: 'portal', label: 'Portal Kantor AI', path: 'portal.html', desc: 'Portal utama 4 Lantai (42 Ruang · 277 Meja), 14 layar kerja & Pusat Akuntansi Live' },
-  { id: 'rcos', label: 'RCOS v8.8.0 Command Center', path: 'rcos.html', desc: 'Pusat Kendali Enterprise: 7 PT, 51 COA, Kunci Periode Akuntansi, Ops 4 Anak Usaha, 11 Multi-Geofence GPS & HR 259 SDM' },
-  { id: 'investasi', label: 'Investment OS (160 Aset)', path: 'investasi.html', desc: 'IPS Engine, Skrining 160 Aset, Valuasi DCF/Multiple, 8 Agen Kuantitatif, Komite Investasi & NAV↔GL PSAK 71' },
+  { id: 'portal', label: 'Portal Kantor AI', path: 'portal.html', desc: 'Portal utama B1–Lt.7 (384 Ruang), 14 layar kerja & Pusat Akuntansi Live' },
+  { id: 'rcos', label: 'RCOS v8.8.0 Command Center', path: 'rcos.html', desc: 'Pusat Kendali Enterprise: 7 PT, 51 COA, Kunci Periode Akuntansi, Ops 4 Anak Usaha, 11 Multi-Geofence GPS & HR 183 SDM' },
+  { id: 'investasi', label: 'Investment OS (183 Aset)', path: 'investasi.html', desc: 'IPS Engine, Skrining 183 Aset, Valuasi DCF/Multiple, 8 Agen Kuantitatif, Komite Investasi & NAV↔GL PSAK 71' },
   { id: 'pos', label: 'Multi-Outlet POS v8.8.0 (4 Mode)', path: '/pos.html', desc: 'Terminal Kasir Internal Ritel, F&B Meja/Split-Pay, Jasa/Booking, Grosir/B2B + Shift Kasir + Void + Transfer Multi-Gudang' },
   { id: 'parameter', label: 'Pusat Parameter 1-Pintu (12 Tab)', path: 'parameter.html', desc: 'Shared Env Vercel, Konfigurasi Pajak, SUSU 8-Grade, Autopilot, Governance, 7-PT Enterprise, Decision Engine & 7-Layer Brand' },
-  { id: 'ekosistem', label: 'Pusat Ekosistem Terpadu', path: 'ekosistem.html', desc: 'Diagnostik Unified Gateway, 3-Project Fleet Vercel, 226/226 FORCE RLS & Matriks 14 Konektor' },
+  { id: 'ekosistem', label: 'Pusat Ekosistem Terpadu', path: 'ekosistem.html', desc: 'Diagnostik Unified Gateway, 3-Project Fleet Vercel, 252/252 FORCE RLS & Matriks 14 Konektor' },
   { id: 'gerai', label: 'Toko Publik PT Gerai & WP', path: 'gerai.html', desc: 'E-Commerce Publik 5 Kategori, Vending 24/7, PUDO Dropbox 0 Ongkir, Feed WordPress gio910gerai & Affiliate' },
   { id: 'karir', label: 'Karir 25 Divisi & Trading Sim', path: 'karir.html', desc: 'Kuota Lowongan 25 Divisi, Kuis Penempatan Adaptif & Live Candlestick Trading Simulator Rp 100 Jt' },
   { id: 'copyhub', label: 'Copy Hub · 5 Mode (SSO)', path: 'copy-hub.html', desc: 'Panduan 5 mode & Token Lisensi Unik Per-Pesanan HMAC-SHA256 (dilindungi SSO)' },
@@ -138,7 +138,7 @@ window.__KAI_UNIFIED_MODULES__ = [
 window.__KAI_MEDIA_CONFIG__ = window.__KAI_MEDIA_CONFIG__ || {
   appVersion: 'v2026.12.01-v880-full-integrated',
   appName: 'Portal Kantor AI — Holding Investasi GIO910 (RCOS v8.8.0 Unified Ecosystem)',
-  youtubeVideos: [{ title: 'Panduan Portal Kantor AI & RCOS v8.8.0 Unified Ecosystem', url: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ', desc: 'Tur operasional Kantor AI 4 Lantai, RCOS v8.8.0, Investment OS 160 Aset, Multi-Outlet POS, PT Gerai Store & Parameter 1-Pintu 12 Tab.' }],
+  youtubeVideos: [{ title: 'Panduan Portal Kantor AI & RCOS v8.8.0 Unified Ecosystem', url: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ', desc: 'Tur operasional Kantor AI B1–Lt.7, RCOS v8.8.0, Investment OS 183 Aset, Multi-Outlet POS, PT Gerai Store & Parameter 1-Pintu 12 Tab.' }],
   installers: {
     android: { label: 'Android (APK / PWA)', note: 'Install langsung via Chrome -> Tambahkan ke Layar Utama (PWA Offline v8.8.0)' },
     ios: { label: 'iOS / iPadOS (PWA)', note: 'Safari -> Bagikan -> Tambah ke Layar Utama' },
@@ -160,9 +160,9 @@ window.__KAI_MEDIA_CONFIG__ = window.__KAI_MEDIA_CONFIG__ || {
         if (n.nodeValue.includes('45 COA')) n.nodeValue = n.nodeValue.replace(/45 COA/g, '51 COA');
         if (n.nodeValue.includes('50 COA')) n.nodeValue = n.nodeValue.replace(/50 COA/g, '51 COA');
         if (/RCOS v[78]\.[0-7](\.\d+)?/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/RCOS v[78]\.[0-7](\.\d+)?/g, 'RCOS v8.8.0');
-        if (/(84\/84|93\/93|126\/126|127\/127|128\/128|130\/130|171\/171|176\/176|187\/187|214\/214|219\/219)\s*(FORCE\s*)?RLS/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/(84\/84|93\/93|126\/126|127\/127|128\/128|130\/130|171\/171|176\/176|187\/187|214\/214|219\/219)\s*(FORCE\s*)?RLS/g, '226/226 FORCE RLS');
-        if (n.nodeValue.includes('36 Tabel CDC')) n.nodeValue = n.nodeValue.replace(/36 Tabel CDC/g, '226 Tabel FORCE RLS');
-        if (n.nodeValue.includes('36 Tabel Realtime')) n.nodeValue = n.nodeValue.replace(/36 Tabel Realtime/g, '226 Tabel FORCE RLS');
+        if (/(84\/84|93\/93|126\/126|127\/127|128\/128|130\/130|171\/171|176\/176|187\/187|214\/214|219\/219|226\/226)\s*(FORCE\s*)?RLS/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/(84\/84|93\/93|126\/126|127\/127|128\/128|130\/130|171\/171|176\/176|187\/187|214\/214|219\/219|226\/226)\s*(FORCE\s*)?RLS/g, '252/252 FORCE RLS');
+        if (n.nodeValue.includes('36 Tabel CDC')) n.nodeValue = n.nodeValue.replace(/36 Tabel CDC/g, '252 Tabel FORCE RLS');
+        if (n.nodeValue.includes('36 Tabel Realtime')) n.nodeValue = n.nodeValue.replace(/36 Tabel Realtime/g, '252 Tabel FORCE RLS');
       }
     } catch(_){}
   }
@@ -188,7 +188,7 @@ window.__KAI_MEDIA_CONFIG__ = window.__KAI_MEDIA_CONFIG__ || {
       var dockBtn = hasDock ? '<a href="#gioDaoEcosystemDock" style="padding:4px 9px;border-radius:8px;background:rgba(250,204,21,.18);color:#fde047;text-decoration:none;font-weight:700;border:1px solid rgba(250,204,21,.35)">\u2b07 Panel DAO Halaman Ini</a>' : '';
       bar.innerHTML =
         '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
-          '<span style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:rgba(16,185,129,.18);border:1px solid rgba(52,211,153,.4);color:#6ee7b7;font-weight:700;font-size:11px">\u25cf LIVE v9.2 \u00b7 DAO 7 PT \u00b7 226/226 FORCE RLS</span>' +
+          '<span style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:rgba(16,185,129,.18);border:1px solid rgba(52,211,153,.4);color:#6ee7b7;font-weight:700;font-size:11px">\u25cf LIVE v9.2 \u00b7 DAO 7 PT \u00b7 252/252 FORCE RLS</span>' +
           '<a href="/dao/hybrid/dao-hybrid-widget.html" style="padding:4px 10px;border-radius:8px;background:#2563eb;color:#fff;text-decoration:none;font-weight:700">\ud83d\uddf3\ufe0f Hybrid DAO (Gratis)</a>' +
           '<a href="/dao/full/dao-full-console.html" style="padding:4px 10px;border-radius:8px;background:linear-gradient(135deg,#7c3aed,#9333ea);color:#fff;text-decoration:none;font-weight:700">\u26d3\ufe0f Full DAO (Base)</a>' +
           dockBtn +

@@ -3,12 +3,12 @@
 const { applyZeroTrustCors } = require("../lib/zero-trust");
 
 const SUPABASE_URL = (
-  process.env.KAI_SUPABASE_URL || "https://dttclgkjfiwcovvqrckw.supabase.co"
+  process.env.KAI_SUPABASE_URL || "https://aaukdcbmlfuavavoyawj.supabase.co"
 ).replace(/\/+$/, "");
 
 const SUPABASE_ANON =
   process.env.KAI_SUPABASE_ANON_KEY ||
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR0dGNsZ2tqZml3Y292dnFyY2t3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2NTkzNzQsImV4cCI6MjExMTIzNTM3NH0.ozBfRkrgcVUBMfWTmOGhQprvoFLYcIzHr30-AGnlijE";
+  "sb_publishable_nbhaZHK-5_mRLz-loRVt1A_WTWfq8To";
 
 module.exports = async function handler(req, res) {
   applyZeroTrustCors(req, res, "GET, OPTIONS");

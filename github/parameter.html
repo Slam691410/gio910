@@ -206,7 +206,7 @@
     <div class="hero">
       <div>
         <h1>Pusat Parameter, Kebijakan Kredit Karyawan &amp; Kuota Divisi (1-Pintu)</h1>
-        <p>Semua konfigurasi ekosistem GIO910 kini terlihat langsung di web: status Shared Env Vercel, 38 parameter runtime Supabase, plafon &amp; tenor kredit potong gaji individual 259 karyawan, kuota lowongan 25 divisi, konektor &amp; daftar kunci opsional Pemilik.</p>
+        <p>Semua konfigurasi ekosistem GIO910 kini terlihat langsung di web: status Shared Env Vercel, 38 parameter runtime Supabase, plafon &amp; tenor kredit potong gaji individual 183 karyawan, kuota lowongan per divisi, konektor &amp; daftar kunci opsional Pemilik.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn pri" onclick="loadAll()">🔄 Muat Ulang Live</button>
@@ -217,15 +217,15 @@
     <div class="kpis" id="kpiStrip">
       <div class="kpi"><div class="lbl">Shared Env Vercel</div><div class="val" id="kEnv">-</div><div class="sub" id="kRel">Memuat /api/gateway...</div></div>
       <div class="kpi"><div class="lbl">Parameter Runtime DB</div><div class="val" id="kCfg">-</div><div class="sub">public.configurations (vault aman)</div></div>
-      <div class="kpi"><div class="lbl">Kredit Karyawan Individual</div><div class="val" id="kEmp">-</div><div class="sub" id="kEmpSub">Memuat 259 SDM...</div></div>
-      <div class="kpi"><div class="lbl">Kuota Lowongan Aktif</div><div class="val" id="kQuota">-</div><div class="sub" id="kQuotaSub">25 divisi GIO910</div></div>
+      <div class="kpi"><div class="lbl">Kredit Karyawan Individual</div><div class="val" id="kEmp">-</div><div class="sub" id="kEmpSub">Memuat 183 SDM...</div></div>
+      <div class="kpi"><div class="lbl">Kuota Lowongan Aktif</div><div class="val" id="kQuota">-</div><div class="sub" id="kQuotaSub">divisi GIO910</div></div>
       <div class="kpi"><div class="lbl">Katalog 5 Kategori &amp; Konektor</div><div class="val" id="kCat">-</div><div class="sub" id="kConnSub">Memuat status...</div></div>
     </div>
 
     <div class="tabs">
       <button class="tab active" data-tab="gateway">1. Gateway &amp; Shared Env</button>
       <button class="tab" data-tab="configs">2. Parameter Operasional (DB)</button>
-      <button class="tab" data-tab="credits">3. Kredit &amp; Tenor Karyawan (259 SDM)</button>
+      <button class="tab" data-tab="credits">3. Kredit &amp; Tenor Karyawan (183 SDM)</button>
       <button class="tab" data-tab="quotas">4. Kuota Lowongan Divisi (25)</button>
       
       <button class="tab" data-tab="connectors">5. Konektor &amp; Kunci Opsional</button>
@@ -234,7 +234,7 @@
       <button class="tab" data-tab="governance" onclick="if(!GOV_STATE.data)loadGovernanceOverview()">8. Tata Naskah, Kepatuhan, GovRel &amp; ESG</button>
       <button class="tab" data-tab="enterprise" onclick="if(!ENT_STATE.data)loadEnterpriseOverview()">9. Operasi 8-Pilar 7-PT (Kas, Pengadaan, CLM, ERM, AI &amp; CRM)</button>
       <button class="tab" data-tab="corp" onclick="if(!CORP_STATE.data)loadCorpFunctionsOverview()">10. R&amp;D, Marketing, Legal, CX, IR, Vendor &amp; Academy</button>
-      <button class="tab" data-tab="decision" onclick="if(!DEC_STATE.data)loadDecisionOverview()">11. Skrining, Keputusan IC, Mitigasi &amp; Seleksi Vendor (160 Aset + 7 PT)</button>
+      <button class="tab" data-tab="decision" onclick="if(!DEC_STATE.data)loadDecisionOverview()">11. Skrining, Keputusan IC, Mitigasi &amp; Seleksi Vendor (183 Aset + 7 PT)</button>
       <button class="tab" data-tab="brand" onclick="if(window.loadBrandSuite)window.loadBrandSuite()">12. Branding 7-Lapis (Corporate, Owner, Manajemen, Produk, BA/KOL &amp; Employer)</button>
 
     </div>
@@ -276,10 +276,10 @@
 
     <div id="tab-credits" class="tabpane hidden">
       <div class="card">
-        <h2>Kebijakan Plafon Kredit &amp; Tenor Individual Karyawan (259 SDM)</h2>
+        <h2>Kebijakan Plafon Kredit &amp; Tenor Individual Karyawan (183 SDM)</h2>
         <p style="color:var(--muted);font-size:12.5px;margin-top:0">Plafon &amp; tenor <b>tidak disamaratakan</b>: dihitung otomatis dari Take Home Pay (THP) di <code>hr_payroll</code>, grade/jabatan, status kepegawaian &amp; batas cicilan DSR maks <b>30% THP</b> (0% biaya admin s.d. 3 bln; 1%/bln untuk 6–24 bln). Pemilik/HR dapat melakukan override per karyawan.</p>
         <div id="creditAuthWarn" class="card" style="background:#1c172e;border-color:#4b3880;display:none">
-          <b>🛡️ Masuk Biometrik diperlukan</b> untuk melihat tabel detail 259 karyawan (melindungi privasi data gaji &amp; plafon pegawai).
+          <b>🛡️ Masuk Biometrik diperlukan</b> untuk melihat tabel detail 183 karyawan (melindungi privasi data gaji &amp; plafon pegawai).
           <button class="btn pri sm" style="margin-left:10px" onclick="openLoginModal()">🛡️ Masuk Biometrik Sekarang</button>
         </div>
         <div id="creditControls" class="toolbar">
@@ -448,7 +448,7 @@
 
       <div class="card">
         <h2>🚨 Radar Management by Exception (Lampu Merah / Kuning Live)</h2>
-        <p style="color:var(--muted);font-size:12px;margin-top:0">Selama indikator hijau, sistem berjalan otomatis oleh G1–G6 + 18 Agen AI tanpa mengganggu Pemilik. Pemilik hanya turun tangan pada eskalasi merah/strategis.</p>
+        <p style="color:var(--muted);font-size:12px;margin-top:0">Selama indikator hijau, sistem berjalan otomatis oleh G1–G6 + 18 Agen AI Aktif (30 Terdaftar) tanpa mengganggu Pemilik. Pemilik hanya turun tangan pada eskalasi merah/strategis.</p>
         <div id="apExceptionList"></div>
       </div>
 
@@ -882,7 +882,7 @@
           <div>
             <span class="badge ok">COMPLETE CORPORATE FUNCTIONS SUITE · v8.6.1</span>
             <h2 style="margin:8px 0 4px">R&amp;D, Marketing, Legal, CX, Investor Relations, Vendor Scorecard &amp; Corporate Academy</h2>
-            <p style="margin:0;color:var(--muted);font-size:12.5px;max-width:900px">Melengkapi seluruh fungsi korporasi PT GIO910 lintas 7 PT: <b>R&amp;D Stage-Gate (0–4)</b>, <b>Marketing ROAS + Audit Klaim BPOM/OJK/EPI</b>, <b>Legal/DJKI/Somasi</b>, <b>Customer Experience (CX SLA &amp; NPS)</b>, <b>Investor Relations &amp; VDR</b>, <b>Vendor Scorecard (Dual-Sourcing)</b>, dan <b>Corporate Academy (LMS 259 SDM)</b>.</p>
+            <p style="margin:0;color:var(--muted);font-size:12.5px;max-width:900px">Melengkapi seluruh fungsi korporasi PT GIO910 lintas 7 PT: <b>R&amp;D Stage-Gate (0–4)</b>, <b>Marketing ROAS + Audit Klaim BPOM/OJK/EPI</b>, <b>Legal/DJKI/Somasi</b>, <b>Customer Experience (CX SLA &amp; NPS)</b>, <b>Investor Relations &amp; VDR</b>, <b>Vendor Scorecard (Dual-Sourcing)</b>, dan <b>Corporate Academy (LMS 183 SDM)</b>.</p>
           </div>
           <button class="btn pri sm" onclick="loadCorpFunctionsOverview()">🔄 Segarkan Fungsi Korporasi</button>
         </div>
@@ -1007,7 +1007,7 @@
       <!-- 7. CORPORATE ACADEMY -->
       <div id="corp-sub-c7" class="corp-subpane hidden">
         <div class="card">
-          <h2>🎓 Corporate Academy (LMS Internal) — Kurikulum Sertifikasi Wajib 259 SDM &amp; Lintas Grade G1–G8</h2>
+          <h2>🎓 Corporate Academy (LMS Internal) — Kurikulum Sertifikasi Wajib 183 SDM &amp; Lintas Grade G1–G8</h2>
           <div class="tblwrap"><table><thead><tr><th>Kode &amp; Target Grade</th><th>Kurikulum, Durasi &amp; Acuan SOP/Regulasi</th><th>Peserta &amp; Sertifikasi</th><th>Sifat &amp; Status</th></tr></thead><tbody id="corpLmsBody"><tr><td colspan="4">Memuat kurikulum LMS...</td></tr></tbody></table></div>
         </div>
       </div>
@@ -1123,7 +1123,7 @@
           <div>
             <span class="badge ok">UNIVERSAL HOLDING SCREENING, IC DECISION &amp; MITIGATION ENGINE · v8.7.0</span>
             <h2 style="margin:8px 0 4px">Skrining, Pengambilan Keputusan (IC/DoA/DAO), Pre-Mortem Mitigasi &amp; Seleksi Vendor/Deal</h2>
-            <p style="margin:0;color:var(--muted);font-size:12.5px;max-width:920px">Satu otak pengambilan keputusan objektif untuk seluruh ekosistem PT GIO910: <b>160 Kategori Aset Investasi (IPS)</b>, <b>Suntikan Modal 7 Anak Usaha</b>, <b>Bisnis Baru / M&amp;A</b>, <b>Seleksi Vendor 3-RFQ</b>, <b>Capex &amp; Lokasi Vending/PUDO</b>, <b>Mitra B2B</b>, lengkap dengan <b>Hard Knockout Veto</b>, <b>10 Playbook Mitigasi</b> &amp; <b>8 Kill-Switch Stop-Loss Otomatis</b>.</p>
+            <p style="margin:0;color:var(--muted);font-size:12.5px;max-width:920px">Satu otak pengambilan keputusan objektif untuk seluruh ekosistem PT GIO910: <b>183 Kategori Aset Investasi (IPS)</b>, <b>Suntikan Modal 7 Anak Usaha</b>, <b>Bisnis Baru / M&amp;A</b>, <b>Seleksi Vendor 3-RFQ</b>, <b>Capex &amp; Lokasi Vending/PUDO</b>, <b>Mitra B2B</b>, lengkap dengan <b>Hard Knockout Veto</b>, <b>10 Playbook Mitigasi</b> &amp; <b>8 Kill-Switch Stop-Loss Otomatis</b>.</p>
           </div>
           <button class="btn pri sm" onclick="loadDecisionOverview()">🔄 Segarkan Mesin Keputusan</button>
         </div>
@@ -1135,7 +1135,7 @@
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <button class="btn sm pri dec-subbtn" data-sub="d1" onclick="switchDecSub('d1')">1. 🧭 Mesin Skrining &amp; Memo IC (Go/No-Go)</button>
           <button class="btn sm dec-subbtn" data-sub="d2" onclick="switchDecSub('d2')">2. 🏆 Beauty Contest Vendor / Deal (3 Pembanding)</button>
-          <button class="btn sm dec-subbtn" data-sub="d3" onclick="switchDecSub('d3')">3. 📊 Explorer 160 Aset Investasi (IPS Live)</button>
+          <button class="btn sm dec-subbtn" data-sub="d3" onclick="switchDecSub('d3')">3. 📊 Explorer 183 Aset Investasi (IPS Live)</button>
           <button class="btn sm dec-subbtn" data-sub="d4" onclick="switchDecSub('d4')">4. 📋 8 Rubrik Skrining &amp; Knockout Gate</button>
           <button class="btn sm dec-subbtn" data-sub="d5" onclick="switchDecSub('d5')">5. 🛡️ 10 Playbook Mitigasi &amp; 8 Kill-Switch</button>
         </div>
@@ -1236,11 +1236,11 @@
       <!-- SUB 3: 160 HOLDING ASSETS IPS EXPLORER -->
       <div id="dec-sub-d3" class="dec-subpane hidden">
         <div class="card">
-          <h2>📊 Explorer Skrining 160 Kategori Aset Investasi Holding (Terhubung Live ke holding_asset_categories &amp; asset_screenings)</h2>
+          <h2>📊 Explorer Skrining 183 Kategori Aset Investasi Holding (Terhubung Live ke holding_asset_categories &amp; asset_screenings)</h2>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
             <input id="decAssetSearch" placeholder="Cari nama aset, kode, entitas, atau kelas aset..." oninput="renderAssetsUniverse()" style="flex:1;min-width:220px" />
             <select id="decAssetVerdict" onchange="renderAssetsUniverse()" style="min-width:210px">
-              <option value="">Semua Verdict (160 Aset)</option>
+              <option value="">Semua Verdict (183 Aset)</option>
               <option value="PASS_CORE">PASS_CORE (Inti Portofolio)</option>
               <option value="PASS_SATELLITE">PASS_SATELLITE (Satelit Terukur)</option>
               <option value="WATCHLIST">WATCHLIST (Pantau)</option>
@@ -1248,7 +1248,7 @@
               <option value="BLACKLISTED">BLACKLISTED (Dilarang Mutlak)</option>
             </select>
           </div>
-          <div class="tblwrap"><table><thead><tr><th>Kode, Grup &amp; Entitas</th><th>Nama Aset, Kelas &amp; Metode Valuasi</th><th>Batas IPS (Max Weight &amp; Hurdle)</th><th>Verdict &amp; Skor Skrining</th></tr></thead><tbody id="decAssetsBody"><tr><td colspan="4">Memuat 160 aset...</td></tr></tbody></table></div>
+          <div class="tblwrap"><table><thead><tr><th>Kode, Grup &amp; Entitas</th><th>Nama Aset, Kelas &amp; Metode Valuasi</th><th>Batas IPS (Max Weight &amp; Hurdle)</th><th>Verdict &amp; Skor Skrining</th></tr></thead><tbody id="decAssetsBody"><tr><td colspan="4">Memuat 183 aset...</td></tr></tbody></table></div>
         </div>
       </div>
 
@@ -1525,7 +1525,7 @@
         if (STATE.user) loadCredits();
         else {
           document.getElementById("creditAuthWarn").style.display = "block";
-          document.getElementById("empTableBody").innerHTML = '<tr><td colspan="8" style="color:var(--muted)">Silakan login SSO terlebih dahulu untuk melihat tabel 259 karyawan.</td></tr>';
+          document.getElementById("empTableBody").innerHTML = '<tr><td colspan="8" style="color:var(--muted)">Silakan login SSO terlebih dahulu untuk melihat tabel 183 karyawan.</td></tr>';
         }
       } catch (e) {
         toast("Gagal memuat pusat parameter: " + e.message, true);
@@ -3519,13 +3519,13 @@
     <div style="padding:12px;border-radius:10px;background:rgba(15,23,42,.8);border:1px solid #334155"><div style="color:#94a3b8">Struktur Kepemilikan</div><b style="color:#facc15;font-size:14px">60% Holding / 40% Publik</b><div style="color:#94a3b8;margin-top:3px">PSAK 65 · Hak veto keluarga</div></div>
     <div style="padding:12px;border-radius:10px;background:rgba(15,23,42,.8);border:1px solid #334155"><div style="color:#94a3b8">Aturan Suara Hybrid</div><b style="color:#6ee7b7;font-size:14px">1 Akun = 1 Suara (Rp 0)</b><div style="color:#94a3b8;margin-top:3px">Terkunci Biometrik e-KYC + 409 guard</div></div>
     <div style="padding:12px;border-radius:10px;background:rgba(15,23,42,.8);border:1px solid #334155"><div style="color:#94a3b8">Aturan Full DAO (Base)</div><b style="color:#d8b4fe;font-size:14px">Kuorum 10% + Timelock</b><div style="color:#94a3b8;margin-top:3px">Base Sepolia (84532) → Base (8453)</div></div>
-    <div style="padding:12px;border-radius:10px;background:rgba(15,23,42,.8);border:1px solid #334155"><div style="color:#94a3b8">Pengecualian Non-DAO</div><b style="color:#fca5a5;font-size:14px">POS Kasir &amp; PII e-KYC</b><div style="color:#94a3b8;margin-top:3px">ENT-SSKAI Hybrid Only · 128/128 FORCE RLS ON</div></div>
+    <div style="padding:12px;border-radius:10px;background:rgba(15,23,42,.8);border:1px solid #334155"><div style="color:#94a3b8">Pengecualian Non-DAO</div><b style="color:#fca5a5;font-size:14px">POS Kasir &amp; PII e-KYC</b><div style="color:#94a3b8;margin-top:3px">ENT-SSKAI Hybrid Only · 252/252 FORCE RLS ON</div></div>
   </div>
 </section>
-<script src="/assets/kai-config.js?v=20261130v846"></script>
+<script src="/assets/kai-config.js?v=20261226rls252"></script>
 <script src="/assets/kai-security-v46.js?v=20261130v846"></script>
 <script src="/assets/kai-kyc-v47.js?v=20261130v846"></script>
-<script src="/assets/kai-enterprise-v49.js?v=20261130v846"></script>
+<script src="/kai-enterprise-v49.js?v=20261130v846"></script>
 
 
 <script>
@@ -3795,5 +3795,5 @@
   else setTimeout(loadBrandSuite, 220);
 })();
 </script>
-</body>
+<script src="/assets/gio-live-angka.js?v=20261226"></script><script src="/assets/gio-db-sinkron.js?v=20261226sinkron5"></script></body>
 </html>

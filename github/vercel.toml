@@ -447,3 +447,34 @@ destination = "/api/connectors?sub=asset&name=favicon.svg"
 [[rewrites]]
 source = "/favicon.svg"
 destination = "/api/connectors?sub=asset&name=favicon.svg"
+
+# --- Konsolidasi /org (diadopsi dari vercel.json pada mirror v13) ---
+# File vercel.json sendiri tidak ikut disimpan: bila berdampingan,
+# Vercel memprioritaskannya dan seluruh konfigurasi di atas terabaikan.
+[[rewrites]]
+source = "/organisasi"
+destination = "/organisasi.html"
+
+[[rewrites]]
+source = "/org"
+destination = "/organisasi.html"
+
+[[redirects]]
+source = "/pages/org.html"
+destination = "/organisasi.html"
+permanent = true
+
+[[redirects]]
+source = "/pages/org"
+destination = "/organisasi.html"
+permanent = true
+
+[[redirects]]
+source = "/org.html"
+destination = "/organisasi.html"
+permanent = true
+
+[[redirects]]
+source = "/pages/organisasi.html"
+destination = "/organisasi.html"
+permanent = true

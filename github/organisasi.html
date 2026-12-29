@@ -240,13 +240,13 @@ table, pre, code {
 }
 </style>
 
-<style>.org-avatar{display:inline-block;vertical-align:middle;object-fit:contain;border-radius:50%;background:#243753;margin:0 9px 5px 0}.tag-pill{white-space:normal!important;max-width:100%;overflow-wrap:anywhere}.tree-node{min-width:0;overflow-wrap:anywhere}.person-row>div:first-child{align-items:center!important;gap:5px;flex-wrap:wrap}</style></head>
+<style>.org-avatar{display:inline-block;vertical-align:middle;object-fit:contain;border-radius:50%;background:#243753;margin:0 9px 5px 0}.tag-pill{white-space:normal!important;max-width:100%;overflow-wrap:anywhere}.tree-node{min-width:0;overflow-wrap:anywhere}.person-row>div:first-child{align-items:center!important;gap:5px;flex-wrap:wrap}</style><script src="/assets/kai-config.js?v=20261226rls252"></script></head>
 <body>
 <div class="wrap">
 
   <header>
     <div class="badge-tag">Struktur Resmi PT GIO910 Holding Investasi</div>
-    <h1>Hierarki Korporat 17 Posisi Eksekutif &amp; 18 Agen AI</h1>
+    <h1>Hierarki Korporat 17 Posisi Eksekutif &amp; 18 Agen AI Aktif (30 Terdaftar)</h1>
     <p class="subtitle">
       Struktur acuan: 3 Komisaris, 2 Komite Audit, 3 C-Level (CEO, CFO, COO), 3 Tim Audit Internal (SKAI), 1 VP Kepatuhan &amp; Risiko, 1 Asisten CEO, dan 4 Direktur Fungsi.
     </p>
@@ -258,7 +258,7 @@ table, pre, code {
       <span class="chip purple">3 Satuan Audit Internal / SKAI (Lt.6)</span>
       <span class="chip">2 VP Kepatuhan &amp; Asisten CEO (Lt.6)</span>
       <span class="chip pink">4 Direktur Fungsi (Lt.5)</span>
-      <span class="chip ai">+18 Agen AI Tertanam di Meja Kerja</span>
+      <span class="chip ai">+18 Agen AI Aktif Tertanam di Meja Kerja (30 Terdaftar)</span>
     </div>
   </header>
 
@@ -384,7 +384,7 @@ table, pre, code {
           • <b>AG-15 Capital &amp; IR</b> (Hubungan Investor)<br>
           • <b>AG-16 HR &amp; Vendor Ops</b> (Operasi SDM Inti)<br>
           • <b>AG-17 Document Generator</b> (Draf Notulen &amp; Surat)<br>
-          • <b>AG-18 AI Orchestrator</b> (Pengawas 18 Agen AI)
+          • <b>AG-18 AI Orchestrator</b> (Pengawas 18 Agen AI Aktif (30 Terdaftar))
         </div>
       </div>
     </div>
@@ -580,7 +580,7 @@ write('live-pill','Dibaca '+time(d.checked));if(d.roster&&d.roster!=='5f6682c469
 let desc=t&&d.hold!=null&&d.public!=null?`Skenario induk: keluarga ${+d.hold}%, publik ${+d.public}%. Anak usaha: induk ${+t[0]}%, keluarga langsung ${+t[1]}%, publik ${+t[2]}%. Porsi ekonomi keluarga ${+t[3]}%.`:'Model kepemilikan berbeda per entitas. Periksa register resmi.';if(!d.roster||d.roster==='5f6682c469f4ace733203e0181b0bc243b53235787f0e2fc54372a1e97b92ffc')write('model38',desc+' Bukan konfirmasi status Tbk, IPO atau kendali hukum.');
 if($('score-kpis'))$('score-kpis').innerHTML=[['Entitas',d.entities,'Aktif dalam register'],['Akun buku besar',d.coa,'Bagan akun grup'],['Peta jalan',d.done+' / '+d.roadmap,'Milestone selesai'],['Agen AI',d.agents,'Definisi aktif, bukan jumlah eksekusi']].map(([n,v,t])=>`<div class="card"><small>${n}</small><div class="kpi">${v}</div><small>${t}</small></div>`).join('');
 let age=(x,h)=>{let a=Date.parse(d.checked)-Date.parse(x);return !Number.isFinite(a)||a<0||a>h*3600000?'Perlu verifikasi':'Dalam batas waktu'};(function sync42(d){for(const o of document.querySelectorAll('option[data-unit42]')){const n=d.units?.[o.value];if(typeof n==='string'&&n.startsWith('PT '))o.textContent=o.value+' · '+n+o.dataset.unit42}})(d);write('fresh38',Number.isInteger(d.stale24)&&Number.isInteger(d.completed48)?'Harga pasar: '+d.stale24+' dari '+d.feeds+' sumber perlu diperiksa (24 jam). Pembaruan terbaru: '+time(d.market)+'. Agen dengan pekerjaan selesai dalam 48 jam: '+d.completed48+' dari '+d.agents+' (pemeriksaan SQL tidak dihitung). Terakhir selesai: '+time(d.lastAgent)+'.':'Cakupan harga dan pekerjaan agen belum tersedia.');if($('fresh38')&&Number.isInteger(d.runtime)&&Number.isInteger(d.integrations))$('fresh38').textContent+=' Konektor dengan bukti runtime: '+d.runtime+' dari '+d.integrations+'.';last49=d.forced+'/'+d.tables;render49();}
-catch{if(ticket!==serial)return;for(const id of ['live-pill','score-kpis','fresh38','sec-matrix','gh-status','model38'])write(id,'Sumber belum tersedia. Jangan gunakan angka lama.');last49='—';render49()}};window.refresh38();setInterval(()=>{if(!document.hidden)window.refresh38()},300000)})()</script></body>
+catch{if(ticket!==serial)return;for(const id of ['live-pill','score-kpis','fresh38','sec-matrix','gh-status','model38'])write(id,'Sumber belum tersedia. Jangan gunakan angka lama.');last49='—';render49()}};window.refresh38();setInterval(()=>{if(!document.hidden)window.refresh38()},300000)})()</script><script src="/assets/gio-live-angka.js?v=20261226"></script><script src="/assets/gio-db-sinkron.js?v=20261226sinkron5"></script></body>
 </html>
 
 <!-- align39 -->

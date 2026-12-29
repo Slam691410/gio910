@@ -34,7 +34,7 @@
       <div class="kfin-tabs" id="kfin-tabs">
         <button class="kfin-tab is-active" data-tab="gl">1 \xB7 Closing 3101 &amp; COA</button>
         <button class="kfin-tab" data-tab="pajak">2 \xB7 PPN &amp; e-Faktur</button>
-        <button class="kfin-tab" data-tab="payroll">3 \xB7 Payroll 259</button>
+        <button class="kfin-tab" data-tab="payroll">3 \xB7 Payroll 183</button>
         <button class="kfin-tab" data-tab="deposit">4 \xB7 Deposit 2101 &amp; Rekon</button>
         <button class="kfin-tab" data-tab="po">5 \xB7 Procurement PO</button>
         <button class="kfin-tab" data-tab="audit">6 \xB7 Audit, RBAC &amp; CopyHub</button>
@@ -45,7 +45,7 @@
   `,document.body.appendChild(p);let k="gl";function w(s){s.innerHTML=`
       <div style="max-width:460px;margin:20px auto;background:#131f36;border:1px solid #22365c;border-radius:12px;padding:18px">
         <strong style="color:#7dd3fc;font-size:15px">Masuk Sesi Supabase Diperlukan</strong>
-        <p style="color:#9fb0d0;font-size:12.5px">Data keuangan 3101, e-Faktur, Payroll 259, dan Audit RBAC dilindungi sesi Postgres. Masuk di Portal utama atau gunakan ID/OTP cepat di bawah:</p>
+        <p style="color:#9fb0d0;font-size:12.5px">Data keuangan 3101, e-Faktur, Payroll 183, dan Audit RBAC dilindungi sesi Postgres. Masuk di Portal utama atau gunakan ID/OTP cepat di bawah:</p>
         <div style="display:grid;gap:8px;margin-top:10px">
           <input id="kfin-q-id" class="kfin-inp" placeholder="ID / Email (mis. OWN1, M5, D1-02, M8)" value="OWN1" />
           <div style="display:flex;gap:8px">

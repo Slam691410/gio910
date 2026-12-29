@@ -20,7 +20,7 @@ Folder `dao/` berisi panduan dan seluruh script siap pakai untuk menjalankan **d
 
 ### Langkah Pemasangan Hybrid DAO
 1. **Aktifkan Edge Sync (`dao/hybrid/dao-hybrid-sync.ts`):**
-   - Pastikan Edge Function **`gio910-api`** aktif di Supabase (`dttclgkjfiwcovvqrckw`).
+   - Pastikan Edge Function **`gio910-api`** aktif di Supabase (`aaukdcbmlfuavavoyawj`).
    - Set Edge Secret `DAO_ENS_SPACE = gio910gerai.eth` dan `DAO_SAFE_ADDR = <alamat Safe Anda>` di Dashboard Supabase.
    - Uji endpoint **`GET /api/dao/proposals`** atau **`POST /api/dao/vote`** melalui proxy Vercel `/api/connectors?sub=dao`.
 2. **Buat Space Snapshot untuk `gio910gerai.eth`:**

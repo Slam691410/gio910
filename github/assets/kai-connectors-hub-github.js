@@ -227,10 +227,10 @@
         ],
       },
       org: {
-        title: "Notion Directory · Payroll 259 Personel",
+        title: "Notion Directory · Payroll 183 Personel",
         desc: "Sinkronkan direktori unit kerja & rekap payroll 259 personel.",
         buttons: [
-          { label: "Ekspor Payroll 259 → Sheets", cls: "prim", slug: "google_sheets", action: "sync_ledger", payload: { module: "payroll" } },
+          { label: "Ekspor Payroll 183 → Sheets", cls: "prim", slug: "google_sheets", action: "sync_ledger", payload: { module: "payroll" } },
           { label: "Catat Pembaruan ke Notion", cls: "", promptTitle: "Judul Pembaruan Organisasi:", slug: "notion", action: "add_entry" },
         ],
       },
@@ -569,7 +569,7 @@
               <select id="gch-sh-mod" class="gch-sel">
                 <option value="gl">Google Sheets: Neraca Saldo &amp; Closing 3101</option>
                 <option value="pajak">Google Sheets: PPN &amp; e-Faktur</option>
-                <option value="payroll">Google Sheets: Payroll 259 Personel</option>
+                <option value="payroll">Google Sheets: Payroll 183 Personel</option>
                 <option value="deposits">Google Sheets: Deposit Tenant 2101</option>
                 <option value="po">Google Sheets: Procurement PO Vendor</option>
                 <option value="copyhub">Google Sheets: Transaksi Copy Hub MEMBER30</option>
