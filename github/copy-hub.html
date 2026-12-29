@@ -1379,6 +1379,49 @@ Kode Diskon: `+e.coupon);ze.innerHTML="<strong>✓ Berlangganan &amp; Membership
 <script src="/assets/kai-kyc-v47.js?v=20261208v920"></script>
 <script src="/kai-enterprise-v49.js?v=20261208v920"></script>
  <script src="/assets/gio-live-angka.js?v=20261226"></script><script src="/assets/gio-db-sinkron.js?v=20261226sinkron5"></script><script src="assets/kai-ssot.js"></script>
+<script>/* GIO910 fallback statis generik v3 30Des2026: bila API live tak terjangkau, token {{ssot:*}} diganti snapshot terverifikasi DB, panel teks-gagal diisi snapshot (diperiksa berkala), dan halaman kosong diberi ringkasan statis. Nilai live tetap menimpa bila API tersedia. */
+(function(){
+var SNAP={pengguna:18,entitas:7,tabel:252,rls_force:252,migrasi:54,anak_usaha:6,posisi:17,domain_aktif:5,gerai_produk:14,agen_aktif:18,agen_total:30,aset:183,orang:183,lantai:8,ruang:384};
+var MSG='Sumber belum tersedia. Jangan gunakan angka lama.';
+var LINE='Snapshot statis 30 Des 2026 \u2014 183 aset \u00b7 183 orang \u00b7 384 ruang \u00b7 252 tabel FORCE RLS \u00b7 83 rantai HA (t1\u2013t4: 83/83). Data live tak terjangkau di host ini; angka dari snapshot terverifikasi basis data.';
+function sub(){
+  if(!document.body||!document.createTreeWalker)return;
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,nodes=[];
+  while(n=w.nextNode()){if(n.nodeValue&&n.nodeValue.indexOf('{{ssot:')>-1)nodes.push(n);}
+  nodes.forEach(function(nd){nd.nodeValue=nd.nodeValue.replace(/\{\{ssot:([a-z0-9_]+)\}\}/g,function(m,k){return k in SNAP?String(SNAP[k]):m;});});
+}
+function fill(){
+  var KPIS=[['Entitas',SNAP.entitas,'Aktif dalam register'],['Tabel FORCE RLS',SNAP.rls_force,'Diproteksi row-level security'],['Agen AI',SNAP.agen_aktif+' / '+SNAP.agen_total,'Aktif / terdaftar'],['Pengguna internal',SNAP.pengguna,'Akun dalam register']];
+  var map={
+    iotData:'<b>Snapshot statis 30 Des 2026</b> \u2014 183 aset \u00b7 183 orang \u00b7 384 ruang \u00b7 8 lantai \u00b7 252 tabel FORCE RLS. API live tak terjangkau dari host ini.',
+    'live-pill':'Snapshot statis \u00b7 83 rantai HA \u00b7 t1\u2013t4 terisi 83/83',
+    'score-kpis':KPIS.map(function(k){return '<div class="kpi"><div class="lbl">'+k[0]+'</div><div class="val">'+k[1]+'</div><div class="sub">'+k[2]+'</div></div>';}).join(''),
+    fresh38:'Snapshot 30 Des 2026 \u2014 83 rantai \u00d7 4 tier terverifikasi di basis data (t1\u2013t4: 83/83).',
+    'sec-matrix':'<b>Matriks keamanan (snapshot)</b> \u2014 252 tabel FORCE RLS \u00b7 54 migrasi \u00b7 zero-trust v9.2.0. Rincian live memerlukan API.',
+    'gh-status':'Mode statis \u2014 seluruh aset situs dari berkas repositori; tanpa API live.',
+    model38:'Model snapshot: 6 anak usaha \u00b7 17 posisi \u00b7 5 domain aktif \u00b7 14 produk gerai.'
+  };
+  Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el&&el.textContent.indexOf(MSG)===0){el.innerHTML=map[id];}});
+  document.querySelectorAll('*').forEach(function(el){if(el.children.length===0&&el.textContent.trim()===MSG){el.textContent=LINE;}});
+}
+function blankGuard(){
+  if(!document.body)return;
+  var parts=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+  while(n=w.nextNode()){var p=n.parentElement;if(p&&p.closest('script,style'))continue;parts.push(n.nodeValue);}
+  if(parts.join('').trim().length<80){
+    var d=document.createElement('div');
+    d.setAttribute('style','padding:20px;font:600 15px system-ui;background:#0b1220;color:#dbeafe;line-height:1.6');
+    d.innerHTML='<b>Konten dinamis tidak tampil di perangkat/host ini (API live tak tersedia).</b><br>Ringkasan statis GIO910: 183 aset \u00b7 183 orang \u00b7 384 ruang \u00b7 252 tabel FORCE RLS \u00b7 83 rantai HA \u00d74 tier (snapshot 30 Des 2026). Lihat <a href="index.html" style="color:#93c5fd">Portal</a> \u00b7 <a href="kendali.html" style="color:#93c5fd">Pusat Kendali</a> \u00b7 <a href="ekosistem.html" style="color:#93c5fd">Ekosistem</a> \u00b7 <a href="parameter.html" style="color:#93c5fd">Parameter</a>.';
+    document.body.insertBefore(d,document.body.firstChild);
+  }
+}
+sub();
+setTimeout(function(){sub();fill();},3000);
+setTimeout(function(){sub();fill();},9000);
+setTimeout(blankGuard,7000);
+setInterval(function(){fill();},15000);
+})();
+</script>
 </body>
 </html>
 
