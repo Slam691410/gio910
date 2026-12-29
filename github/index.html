@@ -12104,6 +12104,34 @@ let desc=t&&d.hold!=null&&d.public!=null?`Skenario induk: keluarga ${+d.hold}%, 
 if($('score-kpis'))$('score-kpis').innerHTML=[['Entitas',d.entities,'Aktif dalam register'],['Akun buku besar',d.coa,'Bagan akun grup'],['Peta jalan',d.done+' / '+d.roadmap,'Milestone selesai'],['Agen AI',d.agents,'Definisi aktif, bukan jumlah eksekusi']].map(([n,v,t])=>`<div class="card"><small>${n}</small><div class="kpi">${v}</div><small>${t}</small></div>`).join('');
 let age=(x,h)=>{let a=Date.parse(d.checked)-Date.parse(x);return !Number.isFinite(a)||a<0||a>h*3600000?'Perlu verifikasi':'Dalam batas waktu'};(function sync42(d){for(const o of document.querySelectorAll('option[data-unit42]')){const n=d.units?.[o.value];if(typeof n==='string'&&n.startsWith('PT '))o.textContent=o.value+' · '+n+o.dataset.unit42}})(d);write('fresh38',Number.isInteger(d.stale24)&&Number.isInteger(d.completed48)?'Harga pasar: '+d.stale24+' dari '+d.feeds+' sumber perlu diperiksa (24 jam). Pembaruan terbaru: '+time(d.market)+'. Agen dengan pekerjaan selesai dalam 48 jam: '+d.completed48+' dari '+d.agents+' (pemeriksaan SQL tidak dihitung). Terakhir selesai: '+time(d.lastAgent)+'.':'Cakupan harga dan pekerjaan agen belum tersedia.');if($('fresh38')&&Number.isInteger(d.runtime)&&Number.isInteger(d.integrations))$('fresh38').textContent+=' Konektor dengan bukti runtime: '+d.runtime+' dari '+d.integrations+'.';last49=d.forced+'/'+d.tables;render49();}
 catch{if(ticket!==serial)return;for(const id of ['iotData','live-pill','score-kpis','fresh38','sec-matrix','gh-status','model38'])write(id,'Sumber belum tersedia. Jangan gunakan angka lama.');last49='—';render49()}};window.refresh38();setInterval(()=>{if(!document.hidden)window.refresh38()},300000)})()</script><script src="/assets/denah-baru.js?v=20261226denahbaru2"></script><script src="/assets/gio-live-angka.js?v=20261226"></script><script src="/assets/gio-db-sinkron.js?v=20261226sinkron5"></script><script src="assets/kai-ssot.js"></script>
+<script>/* GIO910 fallback statis 30Des2026: token {{ssot:*}} + panel ringkasan bila API live tak terjangkau di host ini. Nilai = snapshot web.ssot.v1 terverifikasi DB hari yang sama; kai-ssot.js tetap menimpa dengan nilai live bila tersedia. */
+(function(){
+var SNAP={pengguna:18,entitas:7,tabel:252,rls_force:252,migrasi:54,anak_usaha:6,posisi:17,domain_aktif:5,gerai_produk:14,agen_aktif:18,agen_total:30,aset:183,orang:183,lantai:8,ruang:384};
+function sub(){
+  if(!document.body||!document.createTreeWalker)return;
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,nodes=[];
+  while(n=w.nextNode()){if(n.nodeValue&&n.nodeValue.indexOf('{{ssot:')>-1)nodes.push(n);}
+  nodes.forEach(function(nd){nd.nodeValue=nd.nodeValue.replace(/\{\{ssot:([a-z0-9_]+)\}\}/g,function(m,k){return k in SNAP?String(SNAP[k]):m;});});
+}
+var MSG='Sumber belum tersedia. Jangan gunakan angka lama.';
+function fill(){
+  var KPIS=[['Entitas',SNAP.entitas,'Aktif dalam register'],['Tabel FORCE RLS',SNAP.rls_force,'Diproteksi row-level security'],['Agen AI',SNAP.agen_aktif+' / '+SNAP.agen_total,'Aktif / terdaftar'],['Pengguna internal',SNAP.pengguna,'Akun dalam register']];
+  var map={
+    iotData:'<b>Snapshot statis 30 Des 2026</b> — 183 aset \u00b7 183 orang \u00b7 384 ruang \u00b7 8 lantai \u00b7 252 tabel FORCE RLS. API live tak terjangkau dari host ini; angka berikut dari snapshot terverifikasi basis data.',
+    'live-pill':'Snapshot statis \u00b7 83 rantai HA \u00b7 t1\u2013t4 terisi 83/83',
+    'score-kpis':KPIS.map(function(k){return '<div class="kpi"><div class="lbl">'+k[0]+'</div><div class="val">'+k[1]+'</div><div class="sub">'+k[2]+'</div></div>';}).join(''),
+    fresh38:'Snapshot 30 Des 2026 \u2014 83 rantai \u00d7 4 tier terverifikasi di basis data (t1\u2013t4: 83/83).',
+    'sec-matrix':'<b>Matriks keamanan (snapshot)</b> \u2014 252 tabel FORCE RLS \u00b7 54 migrasi \u00b7 zero-trust v9.2.0. Rincian live memerlukan API.',
+    'gh-status':'Mode statis \u2014 seluruh aset situs dari berkas repositori; tanpa API live.',
+    model38:'Model snapshot: 6 anak usaha \u00b7 17 posisi \u00b7 5 domain aktif \u00b7 14 produk gerai.'
+  };
+  Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el&&el.textContent.indexOf(MSG)===0){el.innerHTML=map[id];}});
+}
+sub();
+setTimeout(function(){sub();fill();},3000);
+setTimeout(function(){sub();fill();},9000);
+})();
+</script>
 </body>
 </html>
 
