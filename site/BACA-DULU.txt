@@ -1,4 +1,4 @@
-SALINAN PORTAL v13 v7 — ENTRY: https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html
-v7 (30 Des 2026): transformasi JS sadar-konteks — string sesudah + tidak disentuh (fetch SSOT SB+/rest/v1 utuh), pola penuh sampai quote, 0 string rusak (v6 punya 381), node --check 43/43.
-Runtime rewriter gio-rw-v7: URL biz.id/raw.githubusercontent/githack dari data JS -> htmlpreview (html) / raw.githack (aset).
-STATUS: /api/* Vercel 402 + Supabase Functions 402 egress (GIO-61); REST Supabase hidup.
+SALINAN PORTAL v13 v8 — ENTRY: https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html
+v8: runtime rewriter gio-rw-v8 menambah resolusi href/src relatif (ekosistem.html dll) terhadap root situs -> htmlpreview/githack; pindai DOM penuh saat DOMContentLoaded.
+v7: transformasi JS sadar-konteks (0 string rusak, SSOT fetch utuh). v4: gambar biz.id->repo, /api->produksi.
+STATUS: /api/* Vercel 402 Payment Required + Supabase Functions 402 egress (GIO-61). REST Supabase hidup.
