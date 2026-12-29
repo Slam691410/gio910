@@ -238,13 +238,13 @@
 
   function muatLive() {
     var headers = { apikey: KEY, Authorization: "Bearer " + KEY };
-    var urlCfg = SB + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/rest/index.htmlv1/configurations?select=key,value&key=in.(DOKUMEN_TAKSONOMI_V1,DOKUMEN_JENIS_REGISTER_V1,EKOSISTEM_REGISTRY_V1)";
-    var urlDoc = SB + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/rest/index.htmlv1/documents?select=title,document_type,category,entity_code,confidentiality&order=updated_at.desc&limit=50";
+    var urlCfg = SB + "/rest/v1/configurations?select=key,value&key=in.(DOKUMEN_TAKSONOMI_V1,DOKUMEN_JENIS_REGISTER_V1,EKOSISTEM_REGISTRY_V1)";
+    var urlDoc = SB + "/rest/v1/documents?select=title,document_type,category,entity_code,confidentiality&order=updated_at.desc&limit=50";
     return Promise.all([
       fetch(urlCfg, { headers: headers }),
       fetch(urlDoc, { headers: headers })
     ]).then(function (rs) {
-      if (!rs[0].ok || !rs[1].ok) throw new Error("HTTP " + rs[0].status + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html" + rs[1].status);
+      if (!rs[0].ok || !rs[1].ok) throw new Error("HTTP " + rs[0].status + "/" + rs[1].status);
       return Promise.all([rs[0].json(), rs[1].json()]);
     }).then(function (j) {
       var cfg = {};

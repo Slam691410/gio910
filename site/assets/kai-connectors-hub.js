@@ -119,7 +119,7 @@
 
       const pill = document.getElementById("kuh-conn-text");
       if (pill && data.summary) {
-        pill.textContent = "Konektor " + data.summary.on + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html" + data.summary.total + " ON";
+        pill.textContent = "Konektor " + data.summary.on + "/" + data.summary.total + " ON";
       }
       if (data.role === "Pemilik" || data.role === "Manajemen" || data.role === "Auditor") {
         try {

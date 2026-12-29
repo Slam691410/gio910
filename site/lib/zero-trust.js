@@ -7,8 +7,8 @@
  */
 
 const ALLOWED_ORIGINS = new Set([
-  "https://htmlpreview.github.io/?https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html",
-  "https://htmlpreview.github.io/?https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html",
+  "https://raw.githack.com/Slam691410/gio910/main/site/",
+  "https://raw.githack.com/Slam691410/gio910/main/site/",
   "https://gio910-jv38.vercel.app",
   "https://gio910.vercel.app",
   "https://gio910gerai.vercel.app",
@@ -37,7 +37,7 @@ function resolveAllowedOrigin(req) {
   if (origin && ALLOWED_ORIGINS.has(origin)) {
     return origin;
   }
-  return "https://htmlpreview.github.io/?https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html";
+  return "https://raw.githack.com/Slam691410/gio910/main/site/";
 }
 
 function applyZeroTrustCors(req, res, methods = "GET, POST, OPTIONS") {
@@ -58,7 +58,7 @@ function applyZeroTrustCors(req, res, methods = "GET, POST, OPTIONS") {
 function isAllowedWebAsset(rawName) {
   const name = String(rawName || "").trim();
   if (!name || name.length > 160) return false;
-  if (name.includes("..") || name.includes("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html") || name.includes("\\") || name.includes("\0")) {
+  if (name.includes("..") || name.includes("/") || name.includes("\\") || name.includes("\0")) {
     return false;
   }
   const lower = name.toLowerCase();
