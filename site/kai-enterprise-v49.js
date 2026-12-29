@@ -66,7 +66,7 @@
     var s = getAuth();
     if (s && s.token) {
       try {
-        await fetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/logout", {
+        await fetch("https://gio910gerai.vercel.app/api/auth/logout", {
           method: "POST",
           headers: { "Content-Type": "application/json", "X-Session-Token": s.token, "x-gio-session": s.token }
         });
@@ -95,7 +95,7 @@
     var s = getAuth();
     if (!s || !s.token || !UUID_RE.test(s.token)) { kycCache = null; renderLauncher(); return; }
     try {
-      var r = await fetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlkyc/me", {
+      var r = await fetch("https://gio910gerai.vercel.app/api/kyc/me", {
         headers: { "x-gio-session": s.token, "X-Session-Token": s.token }
       });
       if (r.ok) {
@@ -222,7 +222,7 @@
         if (!email) return setMsg(false, "Masukkan email akun PT GIO910 terlebih dahulu.");
         setMsg(true, "Mengirim kode OTP aktivasi e-KYC…");
         try {
-          var r = await fetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/send-otp", {
+          var r = await fetch("https://gio910gerai.vercel.app/api/auth/send-otp", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email: email })
@@ -241,7 +241,7 @@
         if (!email || !/^\d{6}$/.test(code)) return setMsg(false, "Masukkan email & kode OTP 6 digit yang valid.");
         setMsg(true, "Memverifikasi OTP aktivasi & membuka formulir KTP/KIA/Paspor…");
         try {
-          var r = await fetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/verify-otp", {
+          var r = await fetch("https://gio910gerai.vercel.app/api/auth/verify-otp", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email: email, code: code, otp: code })

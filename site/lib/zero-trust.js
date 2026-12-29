@@ -7,8 +7,8 @@
  */
 
 const ALLOWED_ORIGINS = new Set([
-  "https://gio910.biz.id",
-  "https://www.gio910.biz.id",
+  "https://htmlpreview.github.io/?https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html",
+  "https://htmlpreview.github.io/?https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html",
   "https://gio910-jv38.vercel.app",
   "https://gio910.vercel.app",
   "https://gio910gerai.vercel.app",
@@ -37,7 +37,7 @@ function resolveAllowedOrigin(req) {
   if (origin && ALLOWED_ORIGINS.has(origin)) {
     return origin;
   }
-  return "https://gio910.biz.id";
+  return "https://htmlpreview.github.io/?https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html";
 }
 
 function applyZeroTrustCors(req, res, methods = "GET, POST, OPTIONS") {

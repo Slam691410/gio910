@@ -1,5 +1,4 @@
-SALINAN PORTAL v13 — ENTRY POINT:
-https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html
-Halaman .html dirender htmlpreview (github.io, JS), aset via raw.githack.com (text/html & mime benar).
-JANGAN pakai jsDelivr CDN untuk html: disajikan sebagai teks mentah (screenshot 30 Des 02:01 WIB).
-Sumber: folder github/. Transformasi 30 Des 2026, diverifikasi node --check 43/43 JS.
+SALINAN PORTAL v13 v4 — ENTRY: https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html
+v4 (30 Des 2026): gambar gio910.biz.id (402 DEPLOYMENT_DISABLED) dialihkan ke salinan repo via raw.githack; src/href relatif dialihkan ke githack/htmlpreview; /api/* diarahkan ke gio910gerai.vercel.app (sembuh otomatis bila deployment Vercel aktif lagi).
+STATUS API: Vercel 402 Payment Required + Supabase Functions 402 egress quota — tembok billing pemilik (GIO-61). CORS lambda hanya https://gio910.biz.id.
+JANGAN pakai jsDelivr untuk html (teks mentah). Sumber: folder github/.

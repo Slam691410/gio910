@@ -706,7 +706,7 @@
       };
       if (temp) {
         fr.style.cssText = "position:fixed;left:-9999px;top:0;width:1024px;height:600px;opacity:0;pointer-events:none;";
-        fr.src = (window.__KAI_GAS_EXEC_URL__ ? window.__KAI_GAS_EXEC_URL__ + (window.__KAI_GAS_EXEC_URL__.indexOf("?") >= 0 ? "&" : "?") + "page=" + encodeURIComponent(pageId) : (pageId==="organisasi"||pageId==="org"?"organisasi.html":"pages/"+pageId+".html"));
+        fr.src = (window.__KAI_GAS_EXEC_URL__ ? window.__KAI_GAS_EXEC_URL__ + (window.__KAI_GAS_EXEC_URL__.indexOf("?") >= 0 ? "&" : "?") + "page=" + encodeURIComponent(pageId) : (pageId==="organisasi"||pageId==="org"?"organisasi.html":"https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/pages/index.html"+pageId+".html"));
         fr.addEventListener("load", () => setTimeout(ask, 180));
         document.body.appendChild(fr);
       } else {
@@ -1828,9 +1828,9 @@
       const b = e.target.closest("[data-cg]");
       if (!b) return;
       const a = b.getAttribute("data-cg");
-      if (a === "schema") window.open("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors?sub=stack-file&name=schema.sql", "_blank");
-      if (a === "edge") window.open("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors?sub=stack-file&name=gio910-api.ts", "_blank");
-      if (a === "vercel") window.open("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors?sub=stack-file&name=vercel.toml", "_blank");
+      if (a === "schema") window.open("https://gio910gerai.vercel.app/api/connectors?sub=stack-file&name=schema.sql", "_blank");
+      if (a === "edge") window.open("https://gio910gerai.vercel.app/api/connectors?sub=stack-file&name=gio910-api.ts", "_blank");
+      if (a === "vercel") window.open("https://gio910gerai.vercel.app/api/connectors?sub=stack-file&name=vercel.toml", "_blank");
       if (a === "copyhub") window.open("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/copy-hub.html", "_blank");
       if (a === "conn") {
         wrap.classList.remove("is-open");
@@ -3161,7 +3161,7 @@
           const entries = Object.entries(parsed || {}).slice(0, 20);
           entries.forEach(([itemId, val]) => {
             const st = typeof val === "string" ? val : (val && (val.status || val.Status) || "Aktif");
-            B.apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlregisters", {
+            B.apiFetch("POST", "https://gio910gerai.vercel.app/api/registers", {
               item_id: k + ":" + itemId,
               register_type: k === "kai-mitigasi-status-v1" ? "mitigasi" : "register",
               status: String(st),
@@ -3178,7 +3178,7 @@
         try {
           nonces = (JSON.parse(localStorage.getItem("kai-cards-v1") || "[]") || []).map((c) => c.nonce).filter(Boolean);
         } catch (_) {}
-        B.apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/card-revoke", { nonces }).then(() => {
+        B.apiFetch("POST", "https://gio910gerai.vercel.app/api/auth/card-revoke", { nonces }).then(() => {
           const out = document.getElementById("kai-card-out");
           if (out) out.innerHTML = "<p class='kai-backup-ok'>Kartu dicabut di server Supabase Postgres &amp; perangkat ini.</p>";
         }).catch(() => {});
@@ -3186,7 +3186,7 @@
       const biayaTab = e.target && e.target.closest ? e.target.closest('[data-otab="biaya"]') : null;
       if (biayaTab && B.getActiveToken()) {
         setTimeout(() => {
-          B.apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlfinance/summary").then((r) => {
+          B.apiFetch("GET", "https://gio910gerai.vercel.app/api/finance/summary").then((r) => {
             const kasEl = document.getElementById("kai-kas");
             if (kasEl && r && r.summary && r.summary.totals) {
               kasEl.textContent = "Rp" + Math.round(Number(r.summary.totals.kas1101 || 0)).toLocaleString("id-ID");

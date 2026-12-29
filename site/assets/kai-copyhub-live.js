@@ -69,7 +69,7 @@
   window.__KAI_COPYHUB_GAS_DISPATCH__ = async function dispatchCopyHub(route, token, p) {
     p = p || {};
     if (route === "auth.otpRequest") {
-      const r = await api("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/send-otp", { email: p.email, id: p.id });
+      const r = await api("POST", "https://gio910gerai.vercel.app/api/auth/send-otp", { email: p.email, id: p.id });
       return {
         ok: true,
         delivery: r.delivery === "in-app-db" ? "preview" : r.delivery,
@@ -78,7 +78,7 @@
       };
     }
     if (route === "auth.login") {
-      return api("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/verify-otp", {
+      return api("POST", "https://gio910gerai.vercel.app/api/auth/verify-otp", {
         email: p.email,
         code: p.otp,
         faceImage: p.faceImage ? "[captured]" : undefined,
@@ -87,7 +87,7 @@
       });
     }
     if (route === "auth.loginPin") {
-      return api("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/login-pin", {
+      return api("POST", "https://gio910gerai.vercel.app/api/auth/login-pin", {
         id: p.id,
         email: p.email,
         pin: p.pin,
@@ -95,17 +95,17 @@
       });
     }
     if (route === "auth.loginManualZip" || route === "auth.loginManual") {
-      return api("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/login-manual", p);
+      return api("POST", "https://gio910gerai.vercel.app/api/auth/login-manual", p);
     }
     if (route === "absen.challenge") {
-      return api("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlabsen/challenge", undefined, token || getActiveToken());
+      return api("GET", "https://gio910gerai.vercel.app/api/absen/challenge", undefined, token || getActiveToken());
     }
     if (route === "auth.logout") {
-      try { await api("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/logout", {}, token || getActiveToken()); } catch (_) {}
+      try { await api("POST", "https://gio910gerai.vercel.app/api/auth/logout", {}, token || getActiveToken()); } catch (_) {}
       return { ok: true };
     }
     if (route === "absen.submit") {
-      const d = await api("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlabsen", p, token || getActiveToken());
+      const d = await api("POST", "https://gio910gerai.vercel.app/api/absen", p, token || getActiveToken());
       return d.absensi || d;
     }
     throw new Error("Route live belum dipetakan: " + route);
@@ -158,7 +158,7 @@
       setVal("api-url-inp", merged.supabaseApiUrl);
       setVal("p-supa-anon", merged.supabaseAnonKey);
       setVal("p-vercel-url", merged.vercelUrl);
-      setVal("p-conn-proxy", merged.connectorsProxy || "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors");
+      setVal("p-conn-proxy", merged.connectorsProxy || "https://gio910gerai.vercel.app/api/connectors");
       setVal("maps-key-inp", merged.mapsKey);
       setVal("p-freename-dom", merged.freenameDomain);
       setVal("p-ens-space", merged.ensSpace);
@@ -172,7 +172,7 @@
   }
 
   // Hydrate Copy Hub Parameters & 13 Connectors directly from Supabase
-  api("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlcopyhub/params")
+  api("GET", "https://gio910gerai.vercel.app/api/copyhub/params")
     .then((r) => {
       if (r && r.success) applyRemoteHubParams(r.params, r.connectors);
       const st = document.getElementById("hub-params-sync-status");
@@ -192,7 +192,7 @@
         supabaseApiUrl: (document.getElementById("api-url-inp")?.value || "").trim(),
         supabaseAnonKey: (document.getElementById("p-supa-anon")?.value || "").trim(),
         vercelUrl: (document.getElementById("p-vercel-url")?.value || "").trim(),
-        connectorsProxy: (document.getElementById("p-conn-proxy")?.value || "").trim() || "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors",
+        connectorsProxy: (document.getElementById("p-conn-proxy")?.value || "").trim() || "https://gio910gerai.vercel.app/api/connectors",
         mapsKey: (document.getElementById("maps-key-inp")?.value || "").trim(),
         freenameDomain: (document.getElementById("p-freename-dom")?.value || "").trim() || "geraiinovasiolahan.gio910",
         ensSpace: (document.getElementById("p-ens-space")?.value || "").trim() || "gio910gerai.eth",
@@ -212,7 +212,7 @@
         st.style.color = "#93c5fd";
         st.textContent = "Menyinkronkan parameter ke Supabase Postgres…";
       }
-      api("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlcopyhub/params", payload, tok)
+      api("POST", "https://gio910gerai.vercel.app/api/copyhub/params", payload, tok)
         .then((res) => {
           if (st) {
             st.style.color = "#6ee7b7";
@@ -229,7 +229,7 @@
     });
   }
 
-  api("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlcopyhub/config").then((r) => {
+  api("GET", "https://gio910gerai.vercel.app/api/copyhub/config").then((r) => {
     if (!r || !r.config) return;
     try {
       for (const key of ["kai_copyhub_pay_cfg_v1", "kai_pay_cfg_v1"]) {
@@ -257,7 +257,7 @@
       const dest = (document.getElementById("pay-dest-inp")?.value || "").trim();
       const discPct = Number(document.getElementById("pay-disc-inp")?.value || 30);
       const unlockCode = (document.getElementById("pay-code-inp")?.value || "").trim();
-      api("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlcopyhub/config", { dest, discPct, unlockCode }, tok).catch(() => {});
+      api("POST", "https://gio910gerai.vercel.app/api/copyhub/config", { dest, discPct, unlockCode }, tok).catch(() => {});
     }, true);
   }
 
@@ -269,7 +269,7 @@
       const wa = (document.getElementById("sub-wa")?.value || "").trim();
       const paket = (document.getElementById("sub-paket")?.value || "Paket 1 · Source Code Penuh").trim();
       if (!nama || !email || !wa) return;
-      api("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlcopyhub/subscribe", { nama, email, wa, paket }).then((res) => {
+      api("POST", "https://gio910gerai.vercel.app/api/copyhub/subscribe", { nama, email, wa, paket }).then((res) => {
         if (res && res.member) {
           try {
             localStorage.setItem("kai_copyhub_member_v1", JSON.stringify(res.member));
@@ -312,7 +312,7 @@
         out.style.color = "#93c5fd";
         out.textContent = "Mencatat jadwal ke Google Calendar + Meet…";
         try {
-          const r = await api("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlcopyhub/schedule", {
+          const r = await api("POST", "https://gio910gerai.vercel.app/api/copyhub/schedule", {
             name: box.querySelector("#chs-name").value.trim() || "Tamu Copy Hub",
             email: box.querySelector("#chs-email").value.trim(),
             slot: box.querySelector("#chs-slot").value,
@@ -342,7 +342,7 @@
       let mem = null;
       try { mem = JSON.parse(localStorage.getItem("kai_copyhub_member_v1") || localStorage.getItem("kai_membership_v1") || "null"); } catch (_) {}
       if (!unlockCode) return;
-      api("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlcopyhub/checkout", {
+      api("POST", "https://gio910gerai.vercel.app/api/copyhub/checkout", {
         pkgKey,
         coupon: coupon || (mem && mem.coupon) || "",
         memberCode: mem && mem.memberId,
@@ -369,7 +369,7 @@
       const inp = document.getElementById("kai-chat-inp");
       const msg = (inp && inp.value || "").trim();
       if (!msg) return;
-      api("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlcopyhub/chat", { message: msg, sessionKey: sessKey }).then((res) => {
+      api("POST", "https://gio910gerai.vercel.app/api/copyhub/chat", { message: msg, sessionKey: sessKey }).then((res) => {
         const box = document.getElementById("kai-chat-msgs");
         if (res && res.reply && box) {
           const d = document.createElement("div");
@@ -388,7 +388,7 @@
       if (ev) { ev.preventDefault(); ev.stopPropagation(); }
       document.getElementById("kai-admin-modal")?.classList.remove("is-open");
       document.getElementById("kai-absen-modal")?.classList.remove("is-open");
-      window.__KAI_SECURITY__.openLayeredAttendanceModal({ endpoint: "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlabsen" }).catch((err) => {
+      window.__KAI_SECURITY__.openLayeredAttendanceModal({ endpoint: "https://gio910gerai.vercel.app/api/absen" }).catch((err) => {
         const msg = err && err.message ? err.message : "Silakan login akun terlebih dahulu.";
         const adm = document.getElementById("kai-admin-modal");
         if (adm) {
@@ -596,7 +596,7 @@
           if (!pid || !s) return;
           if (!confirm("Hapus artikel ini dari Copy Hub?")) return;
           try {
-            await api("DELETE", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlcopyhub/blog?id=" + encodeURIComponent(pid), undefined, s.token);
+            await api("DELETE", "https://gio910gerai.vercel.app/api/copyhub/blog?id=" + encodeURIComponent(pid), undefined, s.token);
             await refreshBlog();
           } catch (e) {
             alert(e.message || "Gagal menghapus artikel.");
@@ -607,7 +607,7 @@
 
     async function refreshBlog() {
       try {
-        const res = await api("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlcopyhub/blog");
+        const res = await api("GET", "https://gio910gerai.vercel.app/api/copyhub/blog");
         renderPosts(res.posts || []);
         const slugQ = new URLSearchParams(location.search).get("post");
         if (slugQ && Array.isArray(res.posts)) {
@@ -641,7 +641,7 @@
       st.style.color = "#93c5fd";
       st.textContent = syncWordPress ? "Menyimpan ke Postgres & menyinkronkan ke WordPress…" : "Menyimpan artikel ke Supabase Postgres…";
       try {
-        const r = await api("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlcopyhub/blog", { title, category, excerpt, content, syncWordPress }, adm.token);
+        const r = await api("POST", "https://gio910gerai.vercel.app/api/copyhub/blog", { title, category, excerpt, content, syncWordPress }, adm.token);
         document.getElementById("blog-pub-title").value = "";
         document.getElementById("blog-pub-excerpt").value = "";
         document.getElementById("blog-pub-content").value = "";

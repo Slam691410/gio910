@@ -180,7 +180,7 @@ table, pre, code {
   window.fetch = function(input, init) {
     const url = typeof input === "string" ? input : (input && input.url) || "";
     const tok = getTok();
-    if (tok && (url.includes("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.html") || url.includes("gio910-hub") || url.includes("gio910-commerce-ops") || url.includes("gio910-api") || url.includes("gio910-ops") || url.includes("gio910-investment"))) {
+    if (tok && (url.includes("https://gio910gerai.vercel.app/api/") || url.includes("gio910-hub") || url.includes("gio910-commerce-ops") || url.includes("gio910-api") || url.includes("gio910-ops") || url.includes("gio910-investment"))) {
       init = Object.assign({}, init || {});
       const h = new Headers(init.headers || (input instanceof Request ? input.headers : undefined) || {});
       if (url.includes("gio910-api")) {
@@ -826,15 +826,15 @@ table, pre, code {
     const $=(id)=>document.getElementById(id),val=(id)=>($(id)?.value||"").trim(),rp=(n)=>"Rp "+Number(n||0).toLocaleString("id-ID");
     let STATE={token:"",masterKey:"",data:null,rmFilter:"all"};
     function toast(m){const el=$("toast");el.textContent=m;el.classList.remove("hidden");clearTimeout(window.__t);window.__t=setTimeout(()=>el.classList.add("hidden"),4200);}
-    const AUTH_API="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth";
+    const AUTH_API="https://gio910gerai.vercel.app/api/auth";
     const UUID_RE=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
     function persistSharedSession(token,user){if(!token||!UUID_RE.test(token))return;try{const exp=Date.now()+8*3600*1000;localStorage.setItem("rcos_session_token",token);localStorage.setItem("gio910_shared_session_v1",JSON.stringify({token,user:user||null,exp}));const m=JSON.parse(sessionStorage.getItem("kai_supa_sessions_v1")||"{}");m[token]={user:user||null,savedAt:Date.now()};sessionStorage.setItem("kai_supa_sessions_v1",JSON.stringify(m));if(user){sessionStorage.setItem("hi_session_v1",JSON.stringify({token,user,exp}));}}catch(_){}}
     function clearSharedSession(){try{localStorage.removeItem("rcos_session_token");localStorage.removeItem("gio910_shared_session_v1");sessionStorage.removeItem("hi_session_v1");sessionStorage.removeItem("kai_supa_sessions_v1");}catch(_){}}
     function detectExistingSession(){try{const mh=String(location.hash||"").match(/(?:^#|&)sso=([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i);if(mh&&mh[1]){persistSharedSession(mh[1],null);const ch=String(location.hash||"").replace(/(^#|&)sso=[0-9a-f-]+/i,"").replace(/^&/,"#");history.replaceState(null,"",location.pathname+location.search+(ch==="#"?"":ch));return mh[1];}}catch(_){}try{const h=JSON.parse(sessionStorage.getItem("hi_session_v1")||"null");if(h&&h.token&&UUID_RE.test(h.token)){persistSharedSession(h.token,h.user||null);return h.token;}}catch(_){}try{const m=JSON.parse(sessionStorage.getItem("kai_supa_sessions_v1")||"{}");const k=Object.keys(m);if(k.length&&UUID_RE.test(k[k.length-1])){persistSharedSession(k[k.length-1],m[k[k.length-1]]?.user||null);return k[k.length-1];}}catch(_){}try{const sh=JSON.parse(localStorage.getItem("gio910_shared_session_v1")||"null");if(sh&&sh.token&&UUID_RE.test(sh.token)&&(!sh.exp||sh.exp>Date.now())){persistSharedSession(sh.token,sh.user||null);return sh.token;}}catch(_){}const lt=localStorage.getItem("rcos_session_token")||"";return UUID_RE.test(lt)?lt:"";}
     function authHeaders(x={}){const h={"Content-Type":"application/json",...x};if(STATE.masterKey)h["X-Master-Key"]=STATE.masterKey;else if(STATE.token)h["X-Session-Token"]=STATE.token;return h;}
-    async function opsFetch(p,o={}){const r=await fetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlops"+p,{...o,headers:authHeaders(o.headers||{})});const d=await r.json().catch(()=>({ok:false,error:"HTTP "+r.status}));if(!r.ok||d.ok===false)throw new Error(d.error||"HTTP "+r.status);return d;}
+    async function opsFetch(p,o={}){const r=await fetch("https://gio910gerai.vercel.app/api/ops"+p,{...o,headers:authHeaders(o.headers||{})});const d=await r.json().catch(()=>({ok:false,error:"HTTP "+r.status}));if(!r.ok||d.ok===false)throw new Error(d.error||"HTTP "+r.status);return d;}
     async function downloadCsv(u,fn){try{const r=await fetch(u,{headers:authHeaders()});if(!r.ok)throw new Error("HTTP "+r.status);const a=document.createElement("a");a.href=URL.createObjectURL(await r.blob());a.download=fn;a.click();toast("Unduhan "+fn+" dimulai!");}catch(e){toast("CSV Error: "+e.message);}}
-    async function checkHealth(){try{const d=await(await fetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlops/health")).json();$("health-pill").textContent=d.ok?"API Live · "+d.version:"API Gangguan";$("health-pill").className="pill "+(d.ok?"ok":"err");}catch(_){$("health-pill").textContent="Offline";$("health-pill").className="pill err";}}
+    async function checkHealth(){try{const d=await(await fetch("https://gio910gerai.vercel.app/api/ops/health")).json();$("health-pill").textContent=d.ok?"API Live · "+d.version:"API Gangguan";$("health-pill").className="pill "+(d.ok?"ok":"err");}catch(_){$("health-pill").textContent="Offline";$("health-pill").className="pill err";}}
     async function loadCommandCenter(){try{const d=await opsFetch("/command-center");STATE.data=d;if(STATE.token&&d.actor){persistSharedSession(STATE.token,{id:d.actor.userId||"",ID:d.actor.userId||"",Nama:d.actor.name,name:d.actor.name,Email:d.actor.email,email:d.actor.email,Tier:d.actor.role,role:d.actor.role});}$("auth-gate").classList.add("hidden");$("app-shell").classList.remove("hidden");$("btn-logout").classList.remove("hidden");$("actor-badge").textContent=`${d.actor.name} (${d.actor.role})`;$("actor-badge").className="pill ok";renderOverview(d);loadTabDetails();}catch(e){$("auth-gate").classList.remove("hidden");$("app-shell").classList.add("hidden");if(STATE.token||STATE.masterKey){$("login-err").textContent="Sesi tidak valid / kedaluwarsa: "+e.message+" — silakan masuk kembali dengan Password/PIN atau OTP 1-Klik.";clearSharedSession();STATE.token="";}}}
     function renderOverview(d){
       const h=d.health||{};
@@ -904,7 +904,7 @@ table, pre, code {
     $("sale-form").addEventListener("submit",async ev=>{ev.preventDefault();try{const r=await opsFetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/pos/index.htmlsale",{method:"POST",body:JSON.stringify({product_id:val("s-prod"),qty:Number(val("s-qty")),cabang:val("s-cab"),metode:val("s-met")})});toast(`POS sukses ${rp(r.result.total)} · Stok ${r.result.remaining_stock} · GL #${r.result.journal_id}`);loadCommandCenter();}catch(e){toast(e.message);}});
     $("dms-form").addEventListener("submit",async ev=>{ev.preventDefault();const f=$("d-file").files[0];if(!f)return toast("Pilih file.");try{const s=await opsFetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/dms/index.htmlsigned-upload",{method:"POST",body:JSON.stringify({bucket:val("d-bucket"),entity_code:val("d-ent"),title:val("d-title"),filename:f.name,expiry_date:val("d-exp")||null})});const p=await fetch(s.signed_url,{method:"PUT",headers:{"Content-Type":f.type||"application/octet-stream"},body:f});if(!p.ok)throw new Error("HTTP "+p.status);toast("File diunggah ke "+s.bucket+"!");loadCommandCenter();}catch(e){toast(e.message);}});
     $("ch-issue-form").addEventListener("submit",async ev=>{ev.preventDefault();try{const r=await opsFetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/copyhub/index.htmlissue-token",{method:"POST",body:JSON.stringify({order_ref:val("ch-ord"),buyer_email:val("ch-email"),buyer_name:val("ch-name"),amount_idr:Number(val("ch-amt"))})});$("ch-out").classList.remove("hidden");$("ch-out").textContent=JSON.stringify(r,null,2);toast("Token: "+r.token_code);}catch(e){toast(e.message);}});
-    $("btn-ch-verify").addEventListener("click",async()=>{const r=await fetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlops/copyhub/verify-token",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:val("ch-test-tok")})});$("ch-out").classList.remove("hidden");$("ch-out").textContent=`HTTP ${r.status}\n`+JSON.stringify(await r.json(),null,2);});
+    $("btn-ch-verify").addEventListener("click",async()=>{const r=await fetch("https://gio910gerai.vercel.app/api/ops/copyhub/verify-token",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:val("ch-test-tok")})});$("ch-out").classList.remove("hidden");$("ch-out").textContent=`HTTP ${r.status}\n`+JSON.stringify(await r.json(),null,2);});
     $("btn-dispatch-notif").addEventListener("click",async()=>{try{const r=await opsFetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/notifications/index.htmldispatch",{method:"POST",body:"{}"});$("notif-out").classList.remove("hidden");$("notif-out").textContent=JSON.stringify(r,null,2);toast("Dispatch selesai!");}catch(e){toast(e.message);}});
     $("btn-run-watch").addEventListener("click",async()=>{try{const r=await opsFetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/cron/index.htmldaily",{method:"POST",body:"{}"});$("watch-out").classList.remove("hidden");$("watch-out").textContent=JSON.stringify(r,null,2);toast("Watchdog SHA-256 selesai!");loadCommandCenter();}catch(e){toast(e.message);}});
     async function loadIntegrationHub(){try{const h=await opsFetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/integrations/index.htmlhub");if($("deliveries-tbody")){$("deliveries-tbody").innerHTML=(h.deliveries||[]).map(x=>`<tr><td>${new Date(x.created_at).toLocaleString("id-ID")}</td><td><code>${x.provider}</code></td><td><code>${x.event_name}</code></td><td>${x.target_or_source||"-"}</td><td><span class="pill ${x.signature_valid?"ok":"err"}">${x.signature_valid?"VALID":"INVALID"}</span></td><td><span class="pill ${x.status==="delivered"?"ok":"warn"}">${x.http_status} ${x.status}</span></td></tr>`).join("")||`<tr><td colspan="6">Belum ada webhook delivery.</td></tr>`;}}catch(_){}}
@@ -929,8 +929,8 @@ table, pre, code {
       { label: "📊 Tab 11: Konsolidasi 7 PT & Bulk Importer", hint: "Tab", run: () => switchTab("consolidation") },
       { label: "🔌 Tab 12: Hub 14 Konektor & Live Fleet Probe", hint: "Tab", run: () => switchTab("integrations") },
       { label: "🏛️ Tab 13: Struktur Grup (Privat/Tbk), 18 Pendanaan & Stakeholder 360°", hint: "Tab", run: () => switchTab("governance") },
-      { label: "⬇ Unduh Buku Besar GL (CSV)", hint: "Export", run: () => downloadCsv("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlops/accounting/gl-csv?entity=ALL", "GIO910-GL-Journal-v60.csv") },
-      { label: "⬇ Unduh AR Aging Matrix (CSV)", hint: "Export", run: () => downloadCsv("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlops/property/ar-aging-csv", "GIO910-AR-Aging-v60.csv") },
+      { label: "⬇ Unduh Buku Besar GL (CSV)", hint: "Export", run: () => downloadCsv("https://gio910gerai.vercel.app/api/ops/accounting/gl-csv?entity=ALL", "GIO910-GL-Journal-v60.csv") },
+      { label: "⬇ Unduh AR Aging Matrix (CSV)", hint: "Export", run: () => downloadCsv("https://gio910gerai.vercel.app/api/ops/property/ar-aging-csv", "GIO910-AR-Aging-v60.csv") },
       { label: "⬇ Unduh Snapshot Eksekutif (JSON)", hint: "Export", run: () => exportSnapshotJson() },
       { label: "🖨️ Cetak / Simpan Executive PDF", hint: "Print", run: () => window.print() },
       { label: "📊 Buka Investment OS v7.0 (183 Aset · Skrining · Valuasi · IC)", hint: "App", run: () => location.href = "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/investasi.html" }, { label: "🛒 Buka PT Gerai Storefront & Kasir POS", hint: "App", run: () => location.href = "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/gerai.html" },
@@ -1032,7 +1032,7 @@ table, pre, code {
     // === RCOS v9.2.0 CORPORATE GOVERNANCE, OPEN FUNDING & 360 STAKEHOLDERS ===
     let GOV_STATE = null;
     async function hubGovFetch(path, opts = {}) {
-      const r = await fetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlhub/governance" + path, { ...opts, headers: authHeaders(opts.headers || {}) });
+      const r = await fetch("https://gio910gerai.vercel.app/api/hub/governance" + path, { ...opts, headers: authHeaders(opts.headers || {}) });
       const d = await r.json().catch(() => ({ ok: false, error: "HTTP " + r.status }));
       if (!r.ok || d.ok === false) throw new Error(d.error || "HTTP " + r.status);
       return d;
@@ -1260,7 +1260,7 @@ table, pre, code {
   </script>
   <script>
   (function(){
-    const OPS_URL = "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlcommerce";
+    const OPS_URL = "https://gio910gerai.vercel.app/api/commerce";
     function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
     function rp(n){ return "Rp " + Math.round(Number(n||0)).toLocaleString("id-ID"); }
     async function opsReq(path, opts){
@@ -1391,7 +1391,7 @@ table, pre, code {
   const tok = localStorage.getItem("gio910_session_token") || localStorage.getItem("kai_session_token") || localStorage.getItem("rcos_token") || localStorage.getItem("gio_token") || "";
   const hdr = tok ? { "x-gio-session": tok, "Authorization": "Bearer " + tok } : {};
   const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c]));
-  fetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmldao/proposals", { headers: hdr }).then(async (r) => {
+  fetch("https://gio910gerai.vercel.app/api/dao/proposals", { headers: hdr }).then(async (r) => {
     if (r.status === 401) {
       box.innerHTML = '<div style="padding:12px;border-radius:10px;background:rgba(30,41,59,.7);border:1px solid #334155;color:#cbd5e1">🔐 Login Biometrik e-KYC RCOS untuk memantau &amp; mengesahkan proposal lintas 7 entitas PT GIO910.</div>';
       return;

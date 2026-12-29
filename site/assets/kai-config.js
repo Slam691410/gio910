@@ -1,24 +1,24 @@
 /* Konfigurasi Proyek Terpadu GIO910 — RCOS v8.8.0 Full Integrated Ecosystem (7 PT · 51 COA PSAK 65/71 · 252/252 FORCE RLS · 54 Migrasi · 40 Edge Functions · 183 Aset · 183 SDM · 11 Multi-Geofence · 4-Mode POS · Period Lock · 7-Layer Brand · 1-Pintu API & SSO) */
 window.__KAI_UNIFIED_VERSION__ = '2026.12.01-v880-full-integrated';
 window.__KAI_GATEWAY_BASE__ = '/api';
-window.__KAI_AUTH_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth';
-window.__KAI_OPS_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlops';
-window.__KAI_INVEST_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlinvest';
-window.__KAI_HUB_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlhub';
-window.__KAI_PARAMS_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlparams';
-window.__KAI_STORE_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlstore';
-window.__KAI_CAREER_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlcareer';
-window.__KAI_GERAI_TRUST_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlgerai-trust';
-window.__KAI_SUSU_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlsusu';
-window.__KAI_AUTOPILOT_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlautopilot';
-window.__KAI_GOVERNANCE_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlgovernance';
-window.__KAI_ENTERPRISE_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlenterprise';
-window.__KAI_CORP_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlcorp';
-window.__KAI_DECISION_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmldecision';
-window.__KAI_BRAND_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlbrand';
-window.__KAI_CONNECTORS_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors';
-window.__KAI_GATEWAY_REGISTRY__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlgateway';
-window.__KAI_COMMERCE_OPS_API__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlcommerce';
+window.__KAI_AUTH_API__ = 'https://gio910gerai.vercel.app/api/auth';
+window.__KAI_OPS_API__ = 'https://gio910gerai.vercel.app/api/ops';
+window.__KAI_INVEST_API__ = 'https://gio910gerai.vercel.app/api/invest';
+window.__KAI_HUB_API__ = 'https://gio910gerai.vercel.app/api/hub';
+window.__KAI_PARAMS_API__ = 'https://gio910gerai.vercel.app/api/params';
+window.__KAI_STORE_API__ = 'https://gio910gerai.vercel.app/api/store';
+window.__KAI_CAREER_API__ = 'https://gio910gerai.vercel.app/api/career';
+window.__KAI_GERAI_TRUST_API__ = 'https://gio910gerai.vercel.app/api/gerai-trust';
+window.__KAI_SUSU_API__ = 'https://gio910gerai.vercel.app/api/susu';
+window.__KAI_AUTOPILOT_API__ = 'https://gio910gerai.vercel.app/api/autopilot';
+window.__KAI_GOVERNANCE_API__ = 'https://gio910gerai.vercel.app/api/governance';
+window.__KAI_ENTERPRISE_API__ = 'https://gio910gerai.vercel.app/api/enterprise';
+window.__KAI_CORP_API__ = 'https://gio910gerai.vercel.app/api/corp';
+window.__KAI_DECISION_API__ = 'https://gio910gerai.vercel.app/api/decision';
+window.__KAI_BRAND_API__ = 'https://gio910gerai.vercel.app/api/brand';
+window.__KAI_CONNECTORS_API__ = 'https://gio910gerai.vercel.app/api/connectors';
+window.__KAI_GATEWAY_REGISTRY__ = 'https://gio910gerai.vercel.app/api/gateway';
+window.__KAI_COMMERCE_OPS_API__ = 'https://gio910gerai.vercel.app/api/commerce';
 window.__KAI_POS_URL__ = 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/pos.html';
 window.__KAI_SUPABASE_URL__ = window.__KAI_SUPABASE_URL__ || 'https://aaukdcbmlfuavavoyawj.supabase.co';
 window.__KAI_SUPABASE_API_URL__ = window.__KAI_SUPABASE_API_URL__ || 'https://aaukdcbmlfuavavoyawj.supabase.co/functions/v1/gio910-api';
@@ -27,7 +27,7 @@ window.__KAI_SUPABASE_INVEST_URL__ = window.__KAI_SUPABASE_INVEST_URL__ || 'http
 window.__KAI_SUPABASE_AUTH_URL__ = window.__KAI_SUPABASE_AUTH_URL__ || 'https://aaukdcbmlfuavavoyawj.supabase.co/functions/v1/gio910-auth';
 window.__KAI_SUPABASE_HUB_URL__ = window.__KAI_SUPABASE_HUB_URL__ || 'https://aaukdcbmlfuavavoyawj.supabase.co/functions/v1/gio910-hub';
 window.__KAI_SUPABASE_ANON_KEY__ = '';
-window.__KAI_VERCEL_URL__ = window.__KAI_VERCEL_URL__ || (typeof location !== 'undefined' && /vercel\.app|gio910\.biz\.id/.test(location.hostname) ? location.origin : 'https://gio910.biz.id');
+window.__KAI_VERCEL_URL__ = window.__KAI_VERCEL_URL__ || (typeof location !== 'undefined' && /vercel\.app|gio910\.biz\.id/.test(location.hostname) ? location.origin : 'https://htmlpreview.github.io/?https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html');
 window.__KAI_RCOS_FLAGS__ = {
   version: '2026.12.01-v880-full-integrated',
   engine: 'rcos-v8.8.0-full-integrated',
@@ -49,31 +49,31 @@ window.__KAI_RCOS_FLAGS__ = {
   accountingPeriodLock: true,
   web3Mode: 'sandbox_paused',
   copyHubTokenMode: 'per_order_unique_hashed_token',
-  authProxyBase: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth',
-  opsProxyBase: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlops',
-  investProxyBase: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlinvest',
-  hubProxyBase: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlhub',
-  paramsProxyBase: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlparams',
-  storeProxyBase: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlstore',
-  careerProxyBase: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlcareer',
-  geraiTrustProxyBase: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlgerai-trust',
-  susuProxyBase: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlsusu',
-  autopilotProxyBase: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlautopilot',
-  governanceProxyBase: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlgovernance',
-  enterpriseProxyBase: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlenterprise',
-  corpProxyBase: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlcorp',
-  decisionProxyBase: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmldecision',
-  brandProxyBase: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlbrand',
-  commerceOpsUrl: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlcommerce',
-  gatewayEndpoint: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlgateway',
+  authProxyBase: 'https://gio910gerai.vercel.app/api/auth',
+  opsProxyBase: 'https://gio910gerai.vercel.app/api/ops',
+  investProxyBase: 'https://gio910gerai.vercel.app/api/invest',
+  hubProxyBase: 'https://gio910gerai.vercel.app/api/hub',
+  paramsProxyBase: 'https://gio910gerai.vercel.app/api/params',
+  storeProxyBase: 'https://gio910gerai.vercel.app/api/store',
+  careerProxyBase: 'https://gio910gerai.vercel.app/api/career',
+  geraiTrustProxyBase: 'https://gio910gerai.vercel.app/api/gerai-trust',
+  susuProxyBase: 'https://gio910gerai.vercel.app/api/susu',
+  autopilotProxyBase: 'https://gio910gerai.vercel.app/api/autopilot',
+  governanceProxyBase: 'https://gio910gerai.vercel.app/api/governance',
+  enterpriseProxyBase: 'https://gio910gerai.vercel.app/api/enterprise',
+  corpProxyBase: 'https://gio910gerai.vercel.app/api/corp',
+  decisionProxyBase: 'https://gio910gerai.vercel.app/api/decision',
+  brandProxyBase: 'https://gio910gerai.vercel.app/api/brand',
+  commerceOpsUrl: 'https://gio910gerai.vercel.app/api/commerce',
+  gatewayEndpoint: 'https://gio910gerai.vercel.app/api/gateway',
   commandCenterPath: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/rcos.html',
   investmentOsPath: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/investasi.html',
   posTerminalPath: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/pos.html',
   geraiStorePath: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/gerai.html',
   careerPortalPath: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/karir.html',
   parameterHubPath: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/parameter.html',
-  primaryDomain: 'https://gio910.biz.id',
-  fleetDomains: ['https://gio910.biz.id', 'https://gio910-portal-cermin.vercel.app', 'https://gio910.vercel.app', 'https://gio910gerai.vercel.app'],
+  primaryDomain: 'https://htmlpreview.github.io/?https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html',
+  fleetDomains: ['https://htmlpreview.github.io/?https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html', 'https://gio910-portal-cermin.vercel.app', 'https://gio910.vercel.app', 'https://gio910gerai.vercel.app'],
   wordpressSites: {
     gerai: 'https://gio910gerai.wordpress.com',
     restApiGerai: 'https://public-api.wordpress.com/wp/v2/sites/gio910gerai.wordpress.com/posts'
@@ -81,7 +81,7 @@ window.__KAI_RCOS_FLAGS__ = {
   liveWebhooks: ['vercel', 'copyhub_payment']
 };
 window.__KAI_CONNECTORS__ = window.__KAI_CONNECTORS__ || {
-  proxyEndpoint: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors',
+  proxyEndpoint: 'https://gio910gerai.vercel.app/api/connectors',
   totalConnectors: 14,
   activeCount: 13,
   activeSlugs: ['dropbox', 'figma', 'gmail', 'google_calendar', 'google_docs', 'google_drive', 'google_sheets', 'google_slides', 'linear', 'notion', 'supabase', 'vercel', 'wordpress', 'github'],
@@ -99,19 +99,19 @@ window.__KAI_HUB_PARAMS__ = window.__KAI_HUB_PARAMS__ || {
   supabaseHubUrl: window.__KAI_SUPABASE_HUB_URL__,
   supabaseAnonKey: '',
   vercelUrl: window.__KAI_VERCEL_URL__,
-  primaryDomain: 'https://gio910.biz.id',
+  primaryDomain: 'https://htmlpreview.github.io/?https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html',
   wordpressUrl: 'https://gio910gerai.wordpress.com',
   shortlinkUrl: 'https://s.id/gio910?s=qr',
   qrAssetPath: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/assets/index.htmlqr-gio910.png',
   kitCetakPath: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/kit-cetak.html',
-  authProxy: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth',
-  opsProxy: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlops',
-  investProxy: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlinvest',
-  paramsProxy: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlparams',
-  storeProxy: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlstore',
-  careerProxy: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlcareer',
-  connectorsProxy: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors',
-  gatewayRegistry: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlgateway',
+  authProxy: 'https://gio910gerai.vercel.app/api/auth',
+  opsProxy: 'https://gio910gerai.vercel.app/api/ops',
+  investProxy: 'https://gio910gerai.vercel.app/api/invest',
+  paramsProxy: 'https://gio910gerai.vercel.app/api/params',
+  storeProxy: 'https://gio910gerai.vercel.app/api/store',
+  careerProxy: 'https://gio910gerai.vercel.app/api/career',
+  connectorsProxy: 'https://gio910gerai.vercel.app/api/connectors',
+  gatewayRegistry: 'https://gio910gerai.vercel.app/api/gateway',
   mapsKey: '',
   freenameDomain: 'geraiinovasiolahan.gio910',
   ensSpace: 'gio910gerai.eth',
@@ -130,9 +130,9 @@ window.__KAI_UNIFIED_MODULES__ = [
   { id: 'karir', label: 'Karir 25 Divisi & Trading Sim', path: 'karir.html', desc: 'Kuota Lowongan 25 Divisi, Kuis Penempatan Adaptif & Live Candlestick Trading Simulator Rp 100 Jt' },
   { id: 'copyhub', label: 'Copy Hub · 5 Mode (SSO)', path: 'copy-hub.html', desc: 'Panduan 5 mode & Token Lisensi Unik Per-Pesanan HMAC-SHA256 (dilindungi SSO)' },
   { id: 'kitcetak', label: 'Kit Cetak QR · Vending, PUDO & 7 PT', path: 'kit-cetak.html', desc: 'Studio Cetak A4/A5/A6 & Kartu Nama 7 PT (90×55mm) dengan QR resmi s.id/gio910' },
-  { id: 'mobile', label: 'Mobile Portal', path: 'gas-mobile/Index.html', desc: 'Portal Kantor AI responsif untuk perangkat seluler (native Vercel + Supabase)' },
-  { id: 'daohybrid', label: 'Hybrid DAO (Sandbox)', path: 'dao/hybrid/dao-hybrid-widget.html', desc: 'Mode Sandbox dilindungi SSO hingga Safe Multi-Sig produksi terdaftar' },
-  { id: 'daofull', label: 'Full DAO (Sandbox)', path: 'dao/full/dao-full-console.html', desc: 'Mode Sandbox dilindungi SSO — kontrak on-chain menunggu persetujuan Pemilik' },
+  { id: 'mobile', label: 'Mobile Portal', path: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/gas-mobile/Index.html', desc: 'Portal Kantor AI responsif untuk perangkat seluler (native Vercel + Supabase)' },
+  { id: 'daohybrid', label: 'Hybrid DAO (Sandbox)', path: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/dao/hybrid/dao-hybrid-widget.html', desc: 'Mode Sandbox dilindungi SSO hingga Safe Multi-Sig produksi terdaftar' },
+  { id: 'daofull', label: 'Full DAO (Sandbox)', path: 'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/dao/full/dao-full-console.html', desc: 'Mode Sandbox dilindungi SSO — kontrak on-chain menunggu persetujuan Pemilik' },
   { id: 'seo', label: 'Widget SEO & CRM', path: 'seo/widget-ig-freename-kontak.html', desc: 'Video IG Reel, Rujukan Freename & Leads Kontak ke Supabase CRM' }
 ];
 window.__KAI_MEDIA_CONFIG__ = window.__KAI_MEDIA_CONFIG__ || {

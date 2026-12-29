@@ -396,9 +396,9 @@ table, pre, code {
   </div>
 
   <script>
-    const OPS_BASE = "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlcommerce";
-    const HUB_BASE = "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlhub";
-    const AUTH_BASE = "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth";
+    const OPS_BASE = "https://gio910gerai.vercel.app/api/commerce";
+    const HUB_BASE = "https://gio910gerai.vercel.app/api/hub";
+    const AUTH_BASE = "https://gio910gerai.vercel.app/api/auth";
     const S = { token: "", data: null, cart: [] };
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     const fmtRp = (n) => "Rp " + Math.round(Number(n || 0)).toLocaleString("id-ID");
@@ -433,7 +433,7 @@ table, pre, code {
       gmsg.textContent = "Memverifikasi sesi SSO..."; gmsg.className = "msg";
       try {
         let tok = "";
-        for (const ep of [AUTH_BASE + "/login", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/login-manual"]) {
+        for (const ep of [AUTH_BASE + "/login", "https://gio910gerai.vercel.app/api/auth/login-manual"]) {
           try {
             const r = await fetch(ep, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password }) });
             const j = await r.json().catch(() => ({}));
