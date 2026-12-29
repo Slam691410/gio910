@@ -1,4 +1,4 @@
-GIO910 - salinan situs site/ - v12, 30 Des 2026 (WIB)
+GIO910 - salinan situs site/ - v13, 30 Des 2026 (WIB)
 
 Skema failover mengikuti FAILOVER EKOSISTEM v4 di kendali.html:
 - 83 rantai x 4 tier dari tabel public.gio_ha_chain (89 baris di DB; 6 baris legacy
@@ -11,6 +11,9 @@ Skema failover mengikuti FAILOVER EKOSISTEM v4 di kendali.html:
 - gas-mobile: fallback muncul bila aplikasi belum selesai dimuat 3,5 detik.
 - dao/full/index.html & dao/hybrid/index.html: stub pengarah ke konsol/widget DAO.
 - Tautan zip T4 di kendali diperbaiki (sebelumnya nama berkas menyertakan "(t4_service.py)").
+
+- Audit tautan v13: 809 referensi diperiksa, semua relatif-lolos diabolutkan ke cermin; 38 prefix dobel htmlpreview diperbaiki; stub portal.html/pro.html/pages/login.html; fallback shell denah3d & gas-unduh.
+- Zip T4 v13 berisi situs RELATIF (prefix cermin GitHub dilepas): jalan luring penuh di mesin sendiri, tanpa GitHub.
 
 Jujur: T2 GitLab Pages + T3 Cloudflare Pages masih menunggu token pemilik (sesuai catatan
 halaman kendali sendiri). Supabase/Dropbox bukan host render (text/plain / attachment).
