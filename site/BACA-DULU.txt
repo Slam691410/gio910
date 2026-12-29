@@ -1,4 +1,4 @@
-GIO910 - salinan situs site/ - v11, 30 Des 2026 (WIB)
+GIO910 - salinan situs site/ - v12, 30 Des 2026 (WIB)
 
 Skema failover mengikuti FAILOVER EKOSISTEM v4 di kendali.html:
 - 83 rantai x 4 tier dari tabel public.gio_ha_chain (89 baris di DB; 6 baris legacy
@@ -7,7 +7,7 @@ Skema failover mengikuti FAILOVER EKOSISTEM v4 di kendali.html:
 - Tangga hosting portal: T1 gio910.biz.id -> T2 cermin Vercel -> T3 alias Vercel -> T4 Paket Mandiri.
 - Paket T4 Mandiri: gio910-pusat-kendali-mandiri-t4.zip (t4_service.py + situs + snapshot).
   Salinan resmi juga di Dropbox vault 02-Code-Mirror dan folder BCP Drive.
-- Bilah failover di index/kendali: probe T1-T3; promosi ke T1 hanya bila T1 benar-benar 200.
+- Bilah failover di index/kendali: status T1-T3 dari probe muat aset (200 saja yang ber-titik); promosi ke T1 otomatis hanya bila T1 benar-benar 200.
 - gas-mobile: fallback muncul bila aplikasi belum selesai dimuat 3,5 detik.
 - dao/full/index.html & dao/hybrid/index.html: stub pengarah ke konsol/widget DAO.
 - Tautan zip T4 di kendali diperbaiki (sebelumnya nama berkas menyertakan "(t4_service.py)").
