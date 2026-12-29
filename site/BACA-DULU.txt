@@ -1,3 +1,16 @@
-SALINAN PORTAL v13 v10 — ENTRY: https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html
-v10: failover runtime — fetch/XHR relatif & iframe diarahkan ke tier repo (raw.githack) / Vercel (/api); subdomain kendali/analisa -> halaman lokal; file .sol dipulihkan; script cdn-cgi mati dibuang.
-Skema multi-tier mengikuti pola repo: T1 Supabase -> T2 Vercel /api/heal -> T3 probe browser -> T4 cache (kendali). /api & Functions saat ini 402 billing (GIO-61).
+GIO910 - salinan situs site/ - v11, 30 Des 2026 (WIB)
+
+Skema failover mengikuti FAILOVER EKOSISTEM v4 di kendali.html:
+- 83 rantai x 4 tier dari tabel public.gio_ha_chain (89 baris di DB; 6 baris legacy
+  tanpa grup: cms, cs, email, payment, qr, workspace - 89-6=83).
+- Snapshot 83 rantai: rantai-snapshot.json (ditarik live 30 Des 2026).
+- Tangga hosting portal: T1 gio910.biz.id -> T2 cermin Vercel -> T3 alias Vercel -> T4 Paket Mandiri.
+- Paket T4 Mandiri: gio910-pusat-kendali-mandiri-t4.zip (t4_service.py + situs + snapshot).
+  Salinan resmi juga di Dropbox vault 02-Code-Mirror dan folder BCP Drive.
+- Bilah failover di index/kendali: probe T1-T3; promosi ke T1 hanya bila T1 benar-benar 200.
+- gas-mobile: fallback muncul bila aplikasi belum selesai dimuat 3,5 detik.
+- dao/full/index.html & dao/hybrid/index.html: stub pengarah ke konsol/widget DAO.
+- Tautan zip T4 di kendali diperbaiki (sebelumnya nama berkas menyertakan "(t4_service.py)").
+
+Jujur: T2 GitLab Pages + T3 Cloudflare Pages masih menunggu token pemilik (sesuai catatan
+halaman kendali sendiri). Supabase/Dropbox bukan host render (text/plain / attachment).

@@ -1,0 +1,837 @@
+{
+ "sumber": "public.gio_ha_chain (Supabase main aaukdcbmlfuavavoyawj) — 83 rantai bergrup; 6 baris legacy tanpa grup (cms,cs,email,payment,qr,workspace) tidak termasuk",
+ "ditarik": "2026-12-30",
+ "total": 83,
+ "rantai": [
+  {
+   "kode": "database",
+   "t1": "Supabase",
+   "t2": "Neon",
+   "t3": "CockroachDB",
+   "t4": "Postgres di server sendiri — database live penuh",
+   "jenis": "penyedia",
+   "tier_aktif": "Supabase",
+   "implemented": true
+  },
+  {
+   "kode": "deck_presentasi",
+   "t1": "Google Slides",
+   "t2": "Canva",
+   "t3": "Pitch",
+   "t4": "PPTX/PDF lokal",
+   "jenis": "penyedia",
+   "tier_aktif": "Google Slides",
+   "implemented": false
+  },
+  {
+   "kode": "design_system",
+   "t1": "Figma",
+   "t2": "Penpot",
+   "t3": "Sketch",
+   "t4": "Token JSON di repo sendiri",
+   "jenis": "penyedia",
+   "tier_aktif": "Figma",
+   "implemented": false
+  },
+  {
+   "kode": "dns",
+   "t1": "Cloudflare DNS",
+   "t2": "AWS Route 53",
+   "t3": "Hurricane Electric DNS",
+   "t4": "Server DNS sendiri (BIND) — DNS penuh",
+   "jenis": "penyedia",
+   "tier_aktif": "Cloudflare DNS",
+   "implemented": true
+  },
+  {
+   "kode": "dokumen_kerja",
+   "t1": "Google Docs",
+   "t2": "Zoho Writer",
+   "t3": "OnlyOffice",
+   "t4": "Markdown di repo sendiri",
+   "jenis": "penyedia",
+   "tier_aktif": "Google Docs",
+   "implemented": false
+  },
+  {
+   "kode": "email_smtp",
+   "t1": "Resend",
+   "t2": "Gmail",
+   "t3": "SendGrid",
+   "t4": "Mail server sendiri (Postfix) — kirim email asli",
+   "jenis": "penyedia",
+   "tier_aktif": "Resend",
+   "implemented": false
+  },
+  {
+   "kode": "hosting",
+   "t1": "Vercel Holding Primary (gio910.biz.id)",
+   "t2": "Vercel Mirror Independen (gio910-portal-cermin.vercel.app)",
+   "t3": "Vercel Alias Cadangan (gio910.vercel.app)",
+   "t4": "Arsip Mandiri Supabase / Server T4",
+   "jenis": "penyedia",
+   "tier_aktif": "Vercel Alias Cadangan (gio910.vercel.app)",
+   "implemented": true
+  },
+  {
+   "kode": "jadwal_kalender",
+   "t1": "Google Calendar",
+   "t2": "Zoho Calendar",
+   "t3": "Cal.com",
+   "t4": "ICS lokal + pg_cron",
+   "jenis": "penyedia",
+   "tier_aktif": "Google Calendar",
+   "implemented": false
+  },
+  {
+   "kode": "mc_data",
+   "t1": "Supabase",
+   "t2": "Paket Dropbox",
+   "t3": "Paket Drive",
+   "t4": "Paket lokal terenkripsi",
+   "jenis": "penyedia",
+   "tier_aktif": "Supabase",
+   "implemented": true
+  },
+  {
+   "kode": "mc_host",
+   "t1": "Vercel Primary (kendali.gio910.biz.id)",
+   "t2": "Vercel Mirror (gio910-pusat-kendali.vercel.app)",
+   "t3": "Vercel Proyek Cermin (gio910-portal-cermin.vercel.app/kendali/)",
+   "t4": "Paket Mandiri T4 v3.2.1 (ZIP Luring + Arsip Storage)",
+   "jenis": "penyedia",
+   "tier_aktif": "Vercel Primary (kendali.gio910.biz.id)",
+   "implemented": true
+  },
+  {
+   "kode": "mc_pemicu",
+   "t1": "pg_cron Supabase",
+   "t2": "Vercel Cron",
+   "t3": "GitLab CI",
+   "t4": "Tombol Manual",
+   "jenis": "penyedia",
+   "tier_aktif": "pg_cron Supabase",
+   "implemented": true
+  },
+  {
+   "kode": "mc_rahasia",
+   "t1": "Vault Supabase",
+   "t2": "Paket Total",
+   "t3": "Env Vercel",
+   "t4": "Media fisik tersegel",
+   "jenis": "penyedia",
+   "tier_aktif": "Vault Supabase",
+   "implemented": true
+  },
+  {
+   "kode": "obj-arbitrum",
+   "t1": "Alchemy",
+   "t2": "Offchain Labs",
+   "t3": "PublicNode",
+   "t4": "Node Arbitrum sendiri — query live",
+   "jenis": "penyedia",
+   "tier_aktif": "Alchemy",
+   "implemented": true
+  },
+  {
+   "kode": "obj-avalanche",
+   "t1": "Alchemy",
+   "t2": "Ava Labs",
+   "t3": "PublicNode",
+   "t4": "Node Avalanche sendiri — query live",
+   "jenis": "penyedia",
+   "tier_aktif": "Alchemy",
+   "implemented": true
+  },
+  {
+   "kode": "obj-base",
+   "t1": "Alchemy",
+   "t2": "Base",
+   "t3": "PublicNode",
+   "t4": "Node Base sendiri — query live",
+   "jenis": "penyedia",
+   "tier_aktif": "Alchemy",
+   "implemented": true
+  },
+  {
+   "kode": "obj-base-sepolia",
+   "t1": "Alchemy",
+   "t2": "Base Sepolia",
+   "t3": "PublicNode",
+   "t4": "Node Base Sepolia sendiri — query live",
+   "jenis": "penyedia",
+   "tier_aktif": "Alchemy",
+   "implemented": true
+  },
+  {
+   "kode": "obj-bitcoin",
+   "t1": "Blockstream",
+   "t2": "Mempool.space",
+   "t3": "Blockchair",
+   "t4": "Node Bitcoin sendiri (Bitcoin Core) — query live",
+   "jenis": "penyedia",
+   "tier_aktif": "Blockstream",
+   "implemented": true
+  },
+  {
+   "kode": "obj-bpjs-kerja",
+   "t1": "BPJS Ketenagakerjaan",
+   "t2": "Jamsostek Mobile",
+   "t3": "JDIH",
+   "t4": "Server dokumen BPJS TK sendiri — dokumen penuh",
+   "jenis": "jalur",
+   "tier_aktif": "BPJS Ketenagakerjaan",
+   "implemented": false
+  },
+  {
+   "kode": "obj-bpjs-kesehatan",
+   "t1": "BPJS Kesehatan",
+   "t2": "Mobile JKN",
+   "t3": "JDIH",
+   "t4": "Server dokumen BPJS sendiri — dokumen penuh",
+   "jenis": "jalur",
+   "tier_aktif": "BPJS Kesehatan",
+   "implemented": false
+  },
+  {
+   "kode": "obj-bsc",
+   "t1": "Alchemy",
+   "t2": "Binance",
+   "t3": "PublicNode",
+   "t4": "Node BNB sendiri — query live",
+   "jenis": "penyedia",
+   "tier_aktif": "Alchemy",
+   "implemented": true
+  },
+  {
+   "kode": "obj-bursa-efek",
+   "t1": "BEI",
+   "t2": "RTI Business",
+   "t3": "KSEI",
+   "t4": "Server data bursa sendiri — data penuh",
+   "jenis": "jalur",
+   "tier_aktif": "BEI",
+   "implemented": false
+  },
+  {
+   "kode": "obj-dao-voting",
+   "t1": "Snapshot",
+   "t2": "Tally",
+   "t3": "Forum DAO",
+   "t4": "Server voting sendiri — voting penuh",
+   "jenis": "penyedia",
+   "tier_aktif": "Snapshot",
+   "implemented": false
+  },
+  {
+   "kode": "obj-dfi-multilateral",
+   "t1": "World Bank / ADB",
+   "t2": "Kemenkeu",
+   "t3": "PT SMI",
+   "t4": "Server data pendanaan sendiri — data penuh",
+   "jenis": "penyedia",
+   "tier_aktif": "World Bank / ADB",
+   "implemented": true
+  },
+  {
+   "kode": "obj-ethereum",
+   "t1": "Alchemy",
+   "t2": "Infura",
+   "t3": "Cloudflare ETH RPC",
+   "t4": "Node Ethereum sendiri — query live",
+   "jenis": "penyedia",
+   "tier_aktif": "Alchemy",
+   "implemented": true
+  },
+  {
+   "kode": "obj-eximbank",
+   "t1": "LPEI",
+   "t2": "Kemenkeu",
+   "t3": "Bank mitra",
+   "t4": "Server data pendanaan sendiri — data penuh",
+   "jenis": "penyedia",
+   "tier_aktif": "LPEI",
+   "implemented": false
+  },
+  {
+   "kode": "obj-explorer-api",
+   "t1": "Etherscan",
+   "t2": "OKLink",
+   "t3": "Blockscout",
+   "t4": "Node penjelajah sendiri — jelajah penuh",
+   "jenis": "penyedia",
+   "tier_aktif": "Etherscan",
+   "implemented": true
+  },
+  {
+   "kode": "obj-fund-bank-kmk",
+   "t1": "Bank (BCA/Mandiri/BRI)",
+   "t2": "LPEI",
+   "t3": "OJK",
+   "t4": "Server data pendanaan sendiri — data penuh",
+   "jenis": "instrumen",
+   "tier_aktif": "Bank (BCA/Mandiri/BRI)",
+   "implemented": false
+  },
+  {
+   "kode": "obj-fund-bank-sind",
+   "t1": "Bank sindikasi (BRI/Mandiri/BCA)",
+   "t2": "OJK",
+   "t3": "Bank Indonesia",
+   "t4": "Server data pendanaan sendiri — data penuh",
+   "jenis": "instrumen",
+   "tier_aktif": "Bank sindikasi (BRI/Mandiri/BCA)",
+   "implemented": false
+  },
+  {
+   "kode": "obj-fund-conv-mezz",
+   "t1": "BEI",
+   "t2": "KSEI",
+   "t3": "RTI Business",
+   "t4": "Server data pendanaan sendiri — data penuh",
+   "jenis": "instrumen",
+   "tier_aktif": "BEI",
+   "implemented": false
+  },
+  {
+   "kode": "obj-fund-dire-eba",
+   "t1": "BEI",
+   "t2": "KSEI",
+   "t3": "RTI Business",
+   "t4": "Server data pendanaan sendiri — data penuh",
+   "jenis": "instrumen",
+   "tier_aktif": "BEI",
+   "implemented": false
+  },
+  {
+   "kode": "obj-fund-esg-green",
+   "t1": "BEI",
+   "t2": "OJK",
+   "t3": "KSEI",
+   "t4": "Server data pendanaan sendiri — data penuh",
+   "jenis": "instrumen",
+   "tier_aktif": "BEI",
+   "implemented": false
+  },
+  {
+   "kode": "obj-fund-gov-tax",
+   "t1": "DJP Online",
+   "t2": "Kemenkeu",
+   "t3": "BKPM",
+   "t4": "Server data pendanaan sendiri — data penuh",
+   "jenis": "instrumen",
+   "tier_aktif": "DJP Online",
+   "implemented": false
+  },
+  {
+   "kode": "obj-fund-hmetd",
+   "t1": "BEI",
+   "t2": "KSEI",
+   "t3": "RTI Business",
+   "t4": "Server data pendanaan sendiri — data penuh",
+   "jenis": "instrumen",
+   "tier_aktif": "BEI",
+   "implemented": false
+  },
+  {
+   "kode": "obj-fund-ipo-idx",
+   "t1": "BEI",
+   "t2": "KSEI",
+   "t3": "RTI Business",
+   "t4": "Server data pendanaan sendiri — data penuh",
+   "jenis": "instrumen",
+   "tier_aktif": "BEI",
+   "implemented": false
+  },
+  {
+   "kode": "obj-fund-jv-kso",
+   "t1": "AHU Kemenkumham",
+   "t2": "OSS RBA",
+   "t3": "Notaris/PPAT",
+   "t4": "Server data pendanaan sendiri — data penuh",
+   "jenis": "instrumen",
+   "tier_aktif": "AHU Kemenkumham",
+   "implemented": false
+  },
+  {
+   "kode": "obj-fund-leasing",
+   "t1": "OJK",
+   "t2": "APPI",
+   "t3": "Bank",
+   "t4": "Server data pendanaan sendiri — data penuh",
+   "jenis": "instrumen",
+   "tier_aktif": "OJK",
+   "implemented": false
+  },
+  {
+   "kode": "obj-fund-mtn-priv",
+   "t1": "KSEI",
+   "t2": "BEI",
+   "t3": "OJK",
+   "t4": "Server data pendanaan sendiri — data penuh",
+   "jenis": "instrumen",
+   "tier_aktif": "KSEI",
+   "implemented": false
+  },
+  {
+   "kode": "obj-fund-obligasi",
+   "t1": "BEI",
+   "t2": "PEFINDO",
+   "t3": "KSEI",
+   "t4": "Server data pendanaan sendiri — data penuh",
+   "jenis": "instrumen",
+   "tier_aktif": "BEI",
+   "implemented": false
+  },
+  {
+   "kode": "obj-fund-pe-hold",
+   "t1": "BEI",
+   "t2": "KSEI",
+   "t3": "RTI Business",
+   "t4": "Server data pendanaan sendiri — data penuh",
+   "jenis": "instrumen",
+   "tier_aktif": "BEI",
+   "implemented": false
+  },
+  {
+   "kode": "obj-fund-pmthmetd",
+   "t1": "BEI",
+   "t2": "KSEI",
+   "t3": "RTI Business",
+   "t4": "Server data pendanaan sendiri — data penuh",
+   "jenis": "instrumen",
+   "tier_aktif": "BEI",
+   "implemented": false
+  },
+  {
+   "kode": "obj-fund-rwa-web3",
+   "t1": "IDX aset digital",
+   "t2": "OJK",
+   "t3": "Bappebti",
+   "t4": "Server data pendanaan sendiri — data penuh",
+   "jenis": "instrumen",
+   "tier_aktif": "IDX aset digital",
+   "implemented": false
+  },
+  {
+   "kode": "obj-fund-scf-ojk",
+   "t1": "OJK",
+   "t2": "Platform SCF (Santara/Bizhare)",
+   "t3": "BEI",
+   "t4": "Server data pendanaan sendiri — data penuh",
+   "jenis": "instrumen",
+   "tier_aktif": "OJK",
+   "implemented": false
+  },
+  {
+   "kode": "obj-fund-vc-preipo",
+   "t1": "IDX akselerator",
+   "t2": "OJK",
+   "t3": "Kemenparekraf",
+   "t4": "Server data pendanaan sendiri — data penuh",
+   "jenis": "instrumen",
+   "tier_aktif": "IDX akselerator",
+   "implemented": false
+  },
+  {
+   "kode": "obj-fund-vendor-off",
+   "t1": "Bank",
+   "t2": "LPEI",
+   "t3": "OJK",
+   "t4": "Server data pendanaan sendiri — data penuh",
+   "jenis": "instrumen",
+   "tier_aktif": "Bank",
+   "implemented": false
+  },
+  {
+   "kode": "obj-gerbang-bayar",
+   "t1": "Midtrans",
+   "t2": "Xendit",
+   "t3": "DOKU",
+   "t4": "Transfer bank langsung — uang bergerak asli",
+   "jenis": "penyedia",
+   "tier_aktif": "Midtrans",
+   "implemented": true
+  },
+  {
+   "kode": "obj-gnosis",
+   "t1": "Alchemy",
+   "t2": "Gnosis",
+   "t3": "PublicNode",
+   "t4": "Node Gnosis sendiri — query live",
+   "jenis": "penyedia",
+   "tier_aktif": "Alchemy",
+   "implemented": true
+  },
+  {
+   "kode": "obj-harga-fx",
+   "t1": "Bank Indonesia JISDOR",
+   "t2": "OJK",
+   "t3": "Yahoo Finance",
+   "t4": "API langsung bank sentral — kurs live",
+   "jenis": "penyedia",
+   "tier_aktif": "Bank Indonesia JISDOR",
+   "implemented": true
+  },
+  {
+   "kode": "obj-harga-kripto",
+   "t1": "CoinGecko",
+   "t2": "CoinMarketCap",
+   "t3": "Kraken",
+   "t4": "API langsung bursa (Binance/Coinbase) — harga live",
+   "jenis": "penyedia",
+   "tier_aktif": "CoinGecko",
+   "implemented": true
+  },
+  {
+   "kode": "obj-harga-saham",
+   "t1": "RTI Business",
+   "t2": "BEI",
+   "t3": "Yahoo Finance",
+   "t4": "API langsung IDX/broker — harga live",
+   "jenis": "penyedia",
+   "tier_aktif": "RTI Business",
+   "implemented": false
+  },
+  {
+   "kode": "obj-infrastruktur",
+   "t1": "PT SMI",
+   "t2": "Kemenkeu",
+   "t3": "Bank sindikasi",
+   "t4": "Server data pendanaan sendiri — data penuh",
+   "jenis": "penyedia",
+   "tier_aktif": "PT SMI",
+   "implemented": false
+  },
+  {
+   "kode": "obj-karbon",
+   "t1": "IDXCarbon",
+   "t2": "KemenLHK",
+   "t3": "OJK",
+   "t4": "Server data karbon sendiri — data penuh",
+   "jenis": "penyedia",
+   "tier_aktif": "IDXCarbon",
+   "implemented": false
+  },
+  {
+   "kode": "obj-kliring",
+   "t1": "KSEI",
+   "t2": "BEI",
+   "t3": "OJK",
+   "t4": "Server data KSEI sendiri — data penuh",
+   "jenis": "jalur",
+   "tier_aktif": "KSEI",
+   "implemented": false
+  },
+  {
+   "kode": "obj-linea",
+   "t1": "Alchemy",
+   "t2": "ConsenSys",
+   "t3": "PublicNode",
+   "t4": "Node Linea sendiri — query live",
+   "jenis": "penyedia",
+   "tier_aktif": "Alchemy",
+   "implemented": true
+  },
+  {
+   "kode": "obj-makro-ekonomi",
+   "t1": "Bank Indonesia",
+   "t2": "BPS",
+   "t3": "Kemenkeu",
+   "t4": "Server data makro sendiri — data penuh",
+   "jenis": "penyedia",
+   "tier_aktif": "Bank Indonesia",
+   "implemented": true
+  },
+  {
+   "kode": "obj-optimism",
+   "t1": "Alchemy",
+   "t2": "OP Labs",
+   "t3": "PublicNode",
+   "t4": "Node Optimism sendiri — query live",
+   "jenis": "penyedia",
+   "tier_aktif": "Alchemy",
+   "implemented": true
+  },
+  {
+   "kode": "obj-pemeringkat",
+   "t1": "PEFINDO",
+   "t2": "Fitch",
+   "t3": "Moody",
+   "t4": "Server data peringkat sendiri — data penuh",
+   "jenis": "penyedia",
+   "tier_aktif": "PEFINDO",
+   "implemented": false
+  },
+  {
+   "kode": "obj-peta-lokasi",
+   "t1": "OpenStreetMap",
+   "t2": "Google Maps",
+   "t3": "MapLibre",
+   "t4": "Server tile peta sendiri — peta penuh",
+   "jenis": "penyedia",
+   "tier_aktif": "OpenStreetMap",
+   "implemented": true
+  },
+  {
+   "kode": "obj-polygon",
+   "t1": "Alchemy",
+   "t2": "Polygon Labs",
+   "t3": "PublicNode",
+   "t4": "Node Polygon sendiri — query live",
+   "jenis": "penyedia",
+   "tier_aktif": "Alchemy",
+   "implemented": true
+  },
+  {
+   "kode": "obj-regulator-bh",
+   "t1": "AHU Kemenkumham",
+   "t2": "OSS RBA",
+   "t3": "JDIH",
+   "t4": "Server dokumen AHU sendiri — dokumen penuh",
+   "jenis": "jalur",
+   "tier_aktif": "AHU Kemenkumham",
+   "implemented": false
+  },
+  {
+   "kode": "obj-regulator-izin",
+   "t1": "OSS RBA",
+   "t2": "BKPM",
+   "t3": "JDIH",
+   "t4": "Server dokumen OSS sendiri — dokumen penuh",
+   "jenis": "jalur",
+   "tier_aktif": "OSS RBA",
+   "implemented": false
+  },
+  {
+   "kode": "obj-regulator-jasa-keu",
+   "t1": "OJK",
+   "t2": "BEI",
+   "t3": "JDIH",
+   "t4": "Server dokumen OJK sendiri — dokumen penuh",
+   "jenis": "jalur",
+   "tier_aktif": "OJK",
+   "implemented": false
+  },
+  {
+   "kode": "obj-regulator-pajak",
+   "t1": "DJP Online",
+   "t2": "Coretax",
+   "t3": "JDIH",
+   "t4": "Server dokumen pajak sendiri — dokumen penuh",
+   "jenis": "jalur",
+   "tier_aktif": "DJP Online",
+   "implemented": false
+  },
+  {
+   "kode": "obj-regulator-tanah",
+   "t1": "BPN ATR",
+   "t2": "Sentuh Tanahku",
+   "t3": "JDIH",
+   "t4": "Server dokumen BPN sendiri — dokumen penuh",
+   "jenis": "jalur",
+   "tier_aktif": "BPN ATR",
+   "implemented": false
+  },
+  {
+   "kode": "obj-riset-nasional",
+   "t1": "BRIN",
+   "t2": "Google Docs",
+   "t3": "Notion",
+   "t4": "Server arsip riset sendiri — arsip penuh",
+   "jenis": "penyedia",
+   "tier_aktif": "BRIN",
+   "implemented": false
+  },
+  {
+   "kode": "obj-safe-treasury",
+   "t1": "Hardware wallet (Ledger)",
+   "t2": "Wallet non-kustodian",
+   "t3": "Exchange teregulasi",
+   "t4": "Hardware wallet — transaksi on-chain asli",
+   "jenis": "penyedia",
+   "tier_aktif": "Hardware wallet (Ledger)",
+   "implemented": true
+  },
+  {
+   "kode": "obj-scroll",
+   "t1": "Alchemy",
+   "t2": "Scroll",
+   "t3": "PublicNode",
+   "t4": "Node Scroll sendiri — query live",
+   "jenis": "penyedia",
+   "tier_aktif": "Alchemy",
+   "implemented": true
+  },
+  {
+   "kode": "obj-sepolia",
+   "t1": "Alchemy",
+   "t2": "Infura",
+   "t3": "PublicNode",
+   "t4": "Node Ethereum sendiri — query live",
+   "jenis": "penyedia",
+   "tier_aktif": "Alchemy",
+   "implemented": true
+  },
+  {
+   "kode": "obj-solana",
+   "t1": "Helius",
+   "t2": "QuickNode",
+   "t3": "Solana PublicNode",
+   "t4": "Node Solana sendiri (validator) — query live",
+   "jenis": "penyedia",
+   "tier_aktif": "Helius",
+   "implemented": true
+  },
+  {
+   "kode": "obj-sonic",
+   "t1": "Alchemy",
+   "t2": "Sonic Labs",
+   "t3": "PublicNode",
+   "t4": "Node Sonic sendiri — query live",
+   "jenis": "penyedia",
+   "tier_aktif": "Alchemy",
+   "implemented": true
+  },
+  {
+   "kode": "obj-statistik-nasional",
+   "t1": "BPS",
+   "t2": "Bank Indonesia",
+   "t3": "Kemenkeu",
+   "t4": "Server data statistik sendiri — data penuh",
+   "jenis": "penyedia",
+   "tier_aktif": "BPS",
+   "implemented": false
+  },
+  {
+   "kode": "obj-swf-indonesia",
+   "t1": "INA",
+   "t2": "Kemenkeu",
+   "t3": "Bank Indonesia",
+   "t4": "Server data pendanaan sendiri — data penuh",
+   "jenis": "penyedia",
+   "tier_aktif": "INA",
+   "implemented": false
+  },
+  {
+   "kode": "obj-tanda-tangan",
+   "t1": "Privy",
+   "t2": "Google Docs",
+   "t3": "VIDA",
+   "t4": "Server TTE sendiri — tanda tangan penuh",
+   "jenis": "penyedia",
+   "tier_aktif": "Privy",
+   "implemented": true
+  },
+  {
+   "kode": "obj-ton",
+   "t1": "TonAPI",
+   "t2": "Toncenter",
+   "t3": "TON PublicNode",
+   "t4": "Node TON sendiri — query live",
+   "jenis": "penyedia",
+   "tier_aktif": "TonAPI",
+   "implemented": true
+  },
+  {
+   "kode": "obj-umkm",
+   "t1": "KUR bank penyalur",
+   "t2": "PNM",
+   "t3": "OJK",
+   "t4": "Server data pendanaan sendiri — data penuh",
+   "jenis": "instrumen",
+   "tier_aktif": "KUR bank penyalur",
+   "implemented": false
+  },
+  {
+   "kode": "obj-vault-ipfs",
+   "t1": "IPFS.io",
+   "t2": "Dropbox",
+   "t3": "Google Drive",
+   "t4": "NAS sendiri — simpan & layani file asli",
+   "jenis": "penyedia",
+   "tier_aktif": "IPFS.io",
+   "implemented": true
+  },
+  {
+   "kode": "obj-zksync",
+   "t1": "Alchemy",
+   "t2": "Matter Labs",
+   "t3": "PublicNode",
+   "t4": "Node zkSync sendiri — query live",
+   "jenis": "penyedia",
+   "tier_aktif": "Alchemy",
+   "implemented": true
+  },
+  {
+   "kode": "payment_qris",
+   "t1": "QRIS via bank (BCA/Mandiri)",
+   "t2": "Switching Artajasa",
+   "t3": "Switching Alto",
+   "t4": "Transfer bank langsung — settlement asli",
+   "jenis": "penyedia",
+   "tier_aktif": "Switching Artajasa",
+   "implemented": false
+  },
+  {
+   "kode": "pelacak_tugas",
+   "t1": "Linear",
+   "t2": "Google Sheets",
+   "t3": "Jira",
+   "t4": "Tabel Postgres sendiri",
+   "jenis": "penyedia",
+   "tier_aktif": "Linear",
+   "implemented": false
+  },
+  {
+   "kode": "qr_shortlink",
+   "t1": "Domain sendiri",
+   "t2": "Cloudflare Redirect",
+   "t3": "Short.io",
+   "t4": "QR cetak langsung",
+   "jenis": "penyedia",
+   "tier_aktif": "Domain sendiri",
+   "implemented": true
+  },
+  {
+   "kode": "source_control",
+   "t1": "GitHub",
+   "t2": "GitLab",
+   "t3": "Bitbucket",
+   "t4": "Server git sendiri — repositori penuh",
+   "jenis": "penyedia",
+   "tier_aktif": "GitHub",
+   "implemented": true
+  },
+  {
+   "kode": "whatsapp_cs",
+   "t1": "WhatsApp Utama",
+   "t2": "Formulir Web",
+   "t3": "Telegram Bot",
+   "t4": "Telepon langsung",
+   "jenis": "penyedia",
+   "tier_aktif": "WhatsApp Utama",
+   "implemented": false
+  },
+  {
+   "kode": "wordpress",
+   "t1": "WordPress.com",
+   "t2": "Mirror Statis",
+   "t3": "Ghost Pro",
+   "t4": "Arsip statis di VPS sendiri",
+   "jenis": "penyedia",
+   "tier_aktif": "Mirror Statis",
+   "implemented": true
+  },
+  {
+   "kode": "workspace_docs",
+   "t1": "Notion",
+   "t2": "Google Drive",
+   "t3": "Dropbox",
+   "t4": "Markdown di repo sendiri",
+   "jenis": "penyedia",
+   "tier_aktif": "Notion",
+   "implemented": false
+  }
+ ]
+}
