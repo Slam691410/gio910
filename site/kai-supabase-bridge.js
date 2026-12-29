@@ -568,11 +568,11 @@
         return d.user;
       }
       case "pengguna.email":
-        return (await apiFetch("POST", "https://gio910gerai.vercel.app/api/karyawan/" + encodeURIComponent(p.id) + "/email", { email: p.email }, token)).user;
+        return (await apiFetch("POST", "/api/karyawan/" + encodeURIComponent(p.id) + "/email", { email: p.email }, token)).user;
       case "pengguna.status":
-        return (await apiFetch("POST", "https://gio910gerai.vercel.app/api/karyawan/" + encodeURIComponent(p.id) + "/status", { aktif: p.aktif }, token)).user;
+        return (await apiFetch("POST", "/api/karyawan/" + encodeURIComponent(p.id) + "/status", { aktif: p.aktif }, token)).user;
       case "pengguna.offlinePin":
-        return (await apiFetch("POST", "https://gio910gerai.vercel.app/api/karyawan/" + encodeURIComponent(p.id) + "/pin", { aktif: p.aktif, pin: p.pin }, token));
+        return (await apiFetch("POST", "/api/karyawan/" + encodeURIComponent(p.id) + "/pin", { aktif: p.aktif, pin: p.pin }, token));
 
       case "tugas.list": {
         const d = await apiFetch("GET", "https://gio910gerai.vercel.app/api/tugas?limit=300", undefined, token);
@@ -586,7 +586,7 @@
         return (await apiFetch("POST", "https://gio910gerai.vercel.app/api/tugas", p, token)).tugas;
       case "tugas.update": {
         const st = TASK_ST_FROM_ID[p.status] || p.status || "open";
-        return (await apiFetch("POST", "https://gio910gerai.vercel.app/api/tugas/" + encodeURIComponent(p.id) + "/status", { status: st, evidence: p.buktiSelesai }, token)).tugas;
+        return (await apiFetch("POST", "/api/tugas/" + encodeURIComponent(p.id) + "/status", { status: st, evidence: p.buktiSelesai }, token)).tugas;
       }
 
       case "keuangan.list": {
@@ -599,7 +599,7 @@
       case "keuangan.create":
         return mapCashRow((await apiFetch("POST", "https://gio910gerai.vercel.app/api/keuangan", p, token)).kas);
       case "keuangan.update": {
-        const r = await apiFetch("POST", "https://gio910gerai.vercel.app/api/keuangan/" + encodeURIComponent(p.id) + "/status", { status: p.status, rekonsiliasi: p.rekonsiliasi }, token);
+        const r = await apiFetch("POST", "/api/keuangan/" + encodeURIComponent(p.id) + "/status", { status: p.status, rekonsiliasi: p.rekonsiliasi }, token);
         return mapCashRow(r.kas);
       }
 
@@ -613,7 +613,7 @@
       case "intake.create":
         return mapIntakeRow((await apiFetch("POST", "https://gio910gerai.vercel.app/api/intake", p, token)).intake);
       case "intake.status":
-        return mapIntakeRow((await apiFetch("POST", "https://gio910gerai.vercel.app/api/intake/" + encodeURIComponent(p.id) + "/status", { aksi: p.aksi, alasan: p.alasan, dasarPersetujuan: p.dasarPersetujuan }, token)).intake);
+        return mapIntakeRow((await apiFetch("POST", "/api/intake/" + encodeURIComponent(p.id) + "/status", { aksi: p.aksi, alasan: p.alasan, dasarPersetujuan: p.dasarPersetujuan }, token)).intake);
 
       case "absen.list":
         return ((await apiFetch("GET", "https://gio910gerai.vercel.app/api/absen", undefined, token)).absensi || []).map(mapAbsenRow);
@@ -636,7 +636,7 @@
       }
       case "absen.verify": {
         const vid = p._uuid || p.id;
-        const res = mapAbsenRow((await apiFetch("POST", "https://gio910gerai.vercel.app/api/absen/" + encodeURIComponent(vid) + "/verify", { status: p.status }, token)).absensi);
+        const res = mapAbsenRow((await apiFetch("POST", "/api/absen/" + encodeURIComponent(vid) + "/verify", { status: p.status }, token)).absensi);
         if (window.__KAI_HOLDING_OS__) window.__KAI_HOLDING_OS__.refresh(false);
         return res;
       }
@@ -674,13 +674,13 @@
       case "finance.tagihan":
         return (await apiFetch("GET", "https://gio910gerai.vercel.app/api/finance/tagihan", undefined, token)).tagihan;
       case "finance.tagihanPay":
-        return apiFetch("POST", "https://gio910gerai.vercel.app/api/finance/tagihan/" + encodeURIComponent(p.id) + "/pay", { amount: p.amount }, token);
+        return apiFetch("POST", "/api/finance/tagihan/" + encodeURIComponent(p.id) + "/pay", { amount: p.amount }, token);
       case "finance.pajak":
         return (await apiFetch("GET", "https://gio910gerai.vercel.app/api/finance/pajak", undefined, token)).faktur;
       case "finance.pajakCreate":
         return (await apiFetch("POST", "https://gio910gerai.vercel.app/api/finance/pajak", p, token)).faktur;
       case "finance.pajakStatus":
-        return (await apiFetch("POST", "https://gio910gerai.vercel.app/api/finance/pajak/" + encodeURIComponent(p.id) + "/status", { status: p.status }, token)).faktur;
+        return (await apiFetch("POST", "/api/finance/pajak/" + encodeURIComponent(p.id) + "/status", { status: p.status }, token)).faktur;
       case "finance.payroll": {
         const qs = p.search ? "?search=" + encodeURIComponent(p.search) : "";
         return apiFetch("GET", "https://gio910gerai.vercel.app/api/finance/payroll" + qs, undefined, token);
@@ -698,7 +698,7 @@
       case "finance.procurementCreate":
         return (await apiFetch("POST", "https://gio910gerai.vercel.app/api/finance/procurement", p, token)).order;
       case "finance.procurementApprove":
-        return (await apiFetch("POST", "https://gio910gerai.vercel.app/api/finance/procurement/" + encodeURIComponent(p.id) + "/approve", p, token)).order;
+        return (await apiFetch("POST", "/api/finance/procurement/" + encodeURIComponent(p.id) + "/approve", p, token)).order;
       case "copyhub.orders":
         return apiFetch("GET", "https://gio910gerai.vercel.app/api/copyhub/orders", undefined, token);
 

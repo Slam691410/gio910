@@ -22,7 +22,7 @@ async function login(p){
  const headers={'Content-Type':'application/json'},ak=String(window.__KAI_SUPABASE_ANON_KEY__||'');if(ak){headers.apikey=ak;headers.Authorization='Bearer '+ak;}
  let pending=null,done=false;
  try{
-  const r=await fetch(base+'https://gio910gerai.vercel.app/api/auth/verify-otp',{method:'POST',headers,body:JSON.stringify({email:p.email,code:p.otp,type:'email'})}),auth=await r.json();
+  const r=await fetch(base+'/api/auth/verify-otp',{method:'POST',headers,body:JSON.stringify({email:p.email,code:p.otp,type:'email'})}),auth=await r.json();
   if(!r.ok||!UUID.test(auth.token||'')||!auth.user)throw Error(auth.error||'OTP tidak sah; verifikasi dihentikan.');
   pending=auth;
   const result=await sec.openLayeredAttendanceModal({session:{token:auth.token,user:auth.user},kind:'in',endpoint:'https://gio910gerai.vercel.app/api/absen',lat:Number(p.lat),lng:Number(p.lng),defaultNote:p.lokasiLabel||'',capture:{faceImage:p.faceImage,faceEmbedding:embedding,livenessScore:live,ts:Number(meta.ts)}});
@@ -30,7 +30,7 @@ async function login(p){
   const out={...auth,...result,token:auth.token,user:auth.user,attendance:row,authMethod:'otp-layered-face-voice-or-password-gps'};
   sessionStorage.setItem(KEY,JSON.stringify({token:auth.token,user:auth.user,exp:Date.now()+28800000,savedAt:Date.now(),attendanceId:row.id,authMethod:out.authMethod}));
   done=true;emit('attendance',{id:row.id,date:row.att_date});window.dispatchEvent(new CustomEvent('gio-entry-complete',{detail:{attendance:row,kyc:result.kyc,message:result.message}}));return out;
- }finally{if(pending&&!done){try{await fetch(base+'https://gio910gerai.vercel.app/api/auth/logout',{method:'POST',headers:{...headers,'x-gio-session':pending.token},body:'{}'})}catch(_){}}}
+ }finally{if(pending&&!done){try{await fetch(base+'/api/auth/logout',{method:'POST',headers:{...headers,'x-gio-session':pending.token},body:'{}'})}catch(_){}}}
 }
 window.__KAI_ENTRY__={login,getSession:read,getLiveState:video=>states.get(video)||{score:0,passed:false},clear,notifyKyc:()=>emit('kyc-updated',null)};window.addEventListener('gio-kyc-updated',()=>emit('kyc-updated',null));window.addEventListener('pagehide',()=>{for(const stop of monitors.values())stop();monitors.clear()});
 const realFetch=window.fetch.bind(window);window.fetch=function(input,init){const method=String(init?.method||(input instanceof Request?input.method:'GET')).toUpperCase(),target=new URL(input instanceof Request?input.url:String(input),location.href),result=realFetch(input,init);if(method==='POST'&&target.pathname.includes('https://gio910gerai.vercel.app/api/kyc/'))result.then(r=>{if(r.ok){emit('kyc-updated',null);window.__KAI_KYC__?.refreshMyStatus?.()}}).catch(()=>{});return result};window.addEventListener("gio-attendance-confirmed",e=>{const row=e.detail?.attendance;if(row?.id)emit("attendance",{id:row.id,date:row.att_date})});emit('hello',null);

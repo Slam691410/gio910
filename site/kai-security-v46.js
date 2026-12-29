@@ -295,7 +295,7 @@
         headers["apikey"] = ak;
         headers["Authorization"] = "Bearer " + ak;
       }
-      const r = await fetch(base + "https://gio910gerai.vercel.app/api/health", {
+      const r = await fetch(base + "/api/health", {
         method: "GET",
         cache: "no-store",
         headers,

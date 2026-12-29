@@ -1130,7 +1130,7 @@
     state.quota.n++;
     write("kai-quota-v1", state.quota);
     if (state.quota.n === 701) {
-      banner("Kuota panggilan hari ini sudah 70% (" + state.quota.n + "https://raw.githack.com/Slam691410/gio910/main/site/1.000). Saat dipakai di Apps Script, pantau kuota di Project Settings.");
+      banner("Kuota panggilan hari ini sudah 70% (" + state.quota.n + "/1.000). Saat dipakai di Apps Script, pantau kuota di Project Settings.");
     }
   }
 
@@ -2567,8 +2567,8 @@
     const on = read("kai-check-v1", {});
     const onN = ONBOARD.filter((_, i) => on["on-" + (i + 1)]).length;
     const offN = OFFBOARD.filter((_, i) => on["off-" + (i + 1)]).length;
-    const a = $("#kai-on-sum", pane); if (a) a.textContent = onN + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html" + ONBOARD.length + " selesai";
-    const b = $("#kai-off-sum", pane); if (b) b.textContent = offN + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html" + OFFBOARD.length + " selesai";
+    const a = $("#kai-on-sum", pane); if (a) a.textContent = onN + "/" + ONBOARD.length + " selesai";
+    const b = $("#kai-off-sum", pane); if (b) b.textContent = offN + "/" + OFFBOARD.length + " selesai";
   }
 
   /* ============================================================

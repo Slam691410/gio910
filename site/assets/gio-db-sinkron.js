@@ -126,7 +126,7 @@
       aturan.push([/\b4 Lantai\b/gi, f.denah_lantai + " Lantai (B1–Lt." + (f.denah_lantai - 1) + ")"]);
     }
     if (f.total_tabel != null && f.tabel_force_rls != null) {
-      aturan.push([/\b\d+\s*\/\s*\d+\s*(FORCE\s*)?RLS\b/g, f.total_tabel + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html" + f.tabel_force_rls + " FORCE RLS"]);
+      aturan.push([/\b\d+\s*\/\s*\d+\s*(FORCE\s*)?RLS\b/g, f.total_tabel + "/" + f.tabel_force_rls + " FORCE RLS"]);
     }
     if (f.agen_aktif != null) {
       aturan.push([/(\d+)\s*agen AI aktif/gi, f.agen_aktif + " agen AI aktif"]);
@@ -173,9 +173,9 @@
       pasangKartuDenah(
         "<b>🏢 Denah Kantor — data live DB aauk</b><br>" +
         lt + " · " + f.denah_orang + " orang · " + f.denah_agen + " agen · " + f.denah_ruang + " ruang" +
-        " · Agen aktif " + f.agen_aktif + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html" + f.agen_total +
+        " · Agen aktif " + f.agen_aktif + "/" + f.agen_total +
                 "<br>DB aauk: " + (f.total_tabel || "-") + " tabel · " + (f.tabel_realtime || "-") + " realtime · " + (f.posisi_inti || "-") + " posisi inti · " + (f.platform_rujukan || "-") + " platform · " + (f.vendor_rujukan || "-") + " vendor · " + (f.aset_rujukan || "-") + " aset" +
-        "<br><a href=\"https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/denah3d.html\">Buka peta denah 3D & absen di satu pintu →</a>"
+        "<br><a href=\"/denah3d.html\">Buka peta denah 3D & absen di satu pintu →</a>"
       );
     }
   }
@@ -185,7 +185,7 @@
     var pill = buatPill();
     pasangKartuDenah("🏢 <b>Denah Kantor</b> — memuat data live dari DB aauk…");
     var headers = { "apikey": KEY, "Authorization": "Bearer " + KEY };
-    fetch(SB + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/rest/index.htmlv1/gio_live_facts?select=facts", { headers: headers })
+    fetch(SB + "/rest/v1/gio_live_facts?select=facts", { headers: headers })
       .then(function (r) {
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.json();
@@ -200,9 +200,9 @@
           var d = new Date(f.tersinkron_pada);
           jam = " · " + d.toLocaleTimeString("id-ID", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit", second: "2-digit" }) + " WIB";
         } catch (e) {}
-        pill.textContent = "DB aauk ● live — tersinkron" + jam + " · Agen aktif " + f.agen_aktif + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html" + f.agen_total + " · Konfig " + f.total_konfigurasi;
+        pill.textContent = "DB aauk ● live — tersinkron" + jam + " · Agen aktif " + f.agen_aktif + "/" + f.agen_total + " · Konfig " + f.total_konfigurasi;
         pill.style.color = "#7dd3fc";
-        return fetch(SB + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/rest/index.htmlv1/configurations?select=value&key=eq.FIGMA_DESIGN_TOKENS", { headers: headers });
+        return fetch(SB + "/rest/v1/configurations?select=value&key=eq.FIGMA_DESIGN_TOKENS", { headers: headers });
       })
       .then(function (r) { return r && r.ok ? r.json() : []; })
       .then(function (j) {
@@ -219,7 +219,7 @@
         document.body.setAttribute("data-gio-db-status", "statis");
         pill.textContent = "DB aauk ● statis — sinkron menunggu kuota egress";
         pill.style.color = "#9fb0d0";
-        pasangKartuDenah("🏢 <b>Denah Kantor</b> — data live menunggu sinkron DB aauk (kuota egress). <a href=\"https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/denah3d.html\">Buka peta denah & absen di satu pintu →</a>");
+        pasangKartuDenah("🏢 <b>Denah Kantor</b> — data live menunggu sinkron DB aauk (kuota egress). <a href=\"/denah3d.html\">Buka peta denah & absen di satu pintu →</a>");
       });
   }
 
