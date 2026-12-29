@@ -1,4 +1,4 @@
-SALINAN PORTAL v13 v8 — ENTRY: https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html
-v8: runtime rewriter gio-rw-v8 menambah resolusi href/src relatif (ekosistem.html dll) terhadap root situs -> htmlpreview/githack; pindai DOM penuh saat DOMContentLoaded.
-v7: transformasi JS sadar-konteks (0 string rusak, SSOT fetch utuh). v4: gambar biz.id->repo, /api->produksi.
-STATUS: /api/* Vercel 402 Payment Required + Supabase Functions 402 egress (GIO-61). REST Supabase hidup.
+SALINAN PORTAL v13 v9 — ENTRY: https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html
+v9: runtime rewriter pindai semua a[href]/img di subtree (anchor relatif hasil widget JS ikut ter-resolve ke htmlpreview/githack).
+v7: transformasi JS sadar-konteks 0 rusak. v4: gambar biz.id->repo, /api->produksi.
+/api/* & Functions tetap 402 billing pemilik (GIO-61); REST Supabase hidup.
