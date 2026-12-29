@@ -1,0 +1,36 @@
+name: Deploy GitHub Pages (situs v13 dari folder github/)
+
+# Jalur hosting alternatif bebas Vercel: situs statis di folder github/
+# diterbitkan sebagai GitHub Pages artifact. Fungsi serverless di github/api/
+# TIDAK berjalan di Pages (statis saja) — halaman portal tetap tampil.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "github/**"
+      - ".github/workflows/pages-v13.yml"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-v13
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: github
+      - id: deployment
+        uses: actions/deploy-pages@v4
