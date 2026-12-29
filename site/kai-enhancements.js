@@ -703,7 +703,7 @@
       };
       if (temp) {
         fr.style.cssText = "position:fixed;left:-9999px;top:0;width:1024px;height:600px;opacity:0;pointer-events:none;";
-        fr.src = (window.__KAI_GAS_EXEC_URL__ ? window.__KAI_GAS_EXEC_URL__ + (window.__KAI_GAS_EXEC_URL__.indexOf("?") >= 0 ? "&" : "?") + "page=" + encodeURIComponent(pageId) : (pageId==="organisasi"||pageId==="org"?"organisasi.html":"pages/"+pageId+".html"));
+        fr.src = (window.__KAI_GAS_EXEC_URL__ ? window.__KAI_GAS_EXEC_URL__ + (window.__KAI_GAS_EXEC_URL__.indexOf("?") >= 0 ? "&" : "?") + "page=" + encodeURIComponent(pageId) : (pageId==="organisasi"||pageId==="org"?"organisasi.html":"https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/pages/index.html"+pageId+".html"));
         fr.addEventListener("load", () => setTimeout(ask, 180));
         document.body.appendChild(fr);
       } else {

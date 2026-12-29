@@ -209,7 +209,7 @@ table, pre, code {
   window.fetch = function(input, init) {
     const url = typeof input === "string" ? input : (input && input.url) || "";
     const tok = getTok();
-    if (tok && (url.includes("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.html") || url.includes("gio910-hub") || url.includes("gio910-commerce-ops") || url.includes("gio910-api") || url.includes("gio910-ops") || url.includes("gio910-investment"))) {
+    if (tok && (url.includes("https://gio910gerai.vercel.app/api/") || url.includes("gio910-hub") || url.includes("gio910-commerce-ops") || url.includes("gio910-api") || url.includes("gio910-ops") || url.includes("gio910-investment"))) {
       init = Object.assign({}, init || {});
       const h = new Headers(init.headers || (input instanceof Request ? input.headers : undefined) || {});
       if (url.includes("gio910-api")) {
@@ -351,14 +351,14 @@ table, pre, code {
 <script>
 (() => {
   "use strict";
-  const API = "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlinvest";
+  const API = "https://gio910gerai.vercel.app/api/invest";
   const S = { tab: "catalog", data: null, fGrp: "ALL", fIps: "ALL", fRisk: "ALL", q: "", selDealId: null };
   const $ = (id) => document.getElementById(id);
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const rp = (n) => "Rp " + Math.round(Number(n || 0)).toLocaleString("id-ID");
   const pct = (n, d = 2) => (Number(n || 0)).toLocaleString("id-ID", { maximumFractionDigits: d }) + "%";
   function toast(msg) { const el = $("toast"); el.textContent = msg; el.style.display = "block"; clearTimeout(toast._t); toast._t = setTimeout(() => el.style.display = "none", 4200); }
-  const AUTH_API = "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth";
+  const AUTH_API = "https://gio910gerai.vercel.app/api/auth";
   const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   function persistInvSession(token, user) {
     if (!token || !UUID_RE.test(token)) return;
@@ -989,7 +989,7 @@ table, pre, code {
   const tok = localStorage.getItem("gio910_session_token") || localStorage.getItem("kai_session_token") || localStorage.getItem("rcos_token") || localStorage.getItem("gio_token") || "";
   const hdr = tok ? { "x-gio-session": tok, "Authorization": "Bearer " + tok } : {};
   const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c]));
-  fetch("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmldao/proposals", { headers: hdr }).then(async (r) => {
+  fetch("https://gio910gerai.vercel.app/api/dao/proposals", { headers: hdr }).then(async (r) => {
     if (r.status === 401) {
       box.innerHTML = '<div style="padding:12px;border-radius:10px;background:rgba(30,41,59,.7);border:1px solid #334155;color:#cbd5e1">🔐 Login Biometrik e-KYC terlebih dahulu untuk melihat daftar proposal DAO live &amp; memberikan suara.</div>';
       return;
@@ -1026,7 +1026,7 @@ write('live-pill','Dibaca '+time(d.checked));if(d.roster&&d.roster!=='5f6682c469
 let desc=t&&d.hold!=null&&d.public!=null?`Skenario induk: keluarga ${+d.hold}%, publik ${+d.public}%. Anak usaha: induk ${+t[0]}%, keluarga langsung ${+t[1]}%, publik ${+t[2]}%. Porsi ekonomi keluarga ${+t[3]}%.`:'Model kepemilikan berbeda per entitas. Periksa register resmi.';if(!d.roster||d.roster==='5f6682c469f4ace733203e0181b0bc243b53235787f0e2fc54372a1e97b92ffc')write('model38',desc+' Bukan konfirmasi status Tbk, IPO atau kendali hukum.');
 if($('score-kpis'))$('score-kpis').innerHTML=[['Entitas',d.entities,'Aktif dalam register'],['Akun buku besar',d.coa,'Bagan akun grup'],['Peta jalan',d.done+' / '+d.roadmap,'Milestone selesai'],['Agen AI',d.agents,'Definisi aktif, bukan jumlah eksekusi']].map(([n,v,t])=>`<div class="card"><small>${n}</small><div class="kpi">${v}</div><small>${t}</small></div>`).join('');
 let age=(x,h)=>{let a=Date.parse(d.checked)-Date.parse(x);return !Number.isFinite(a)||a<0||a>h*3600000?'Perlu verifikasi':'Dalam batas waktu'};(function sync42(d){for(const o of document.querySelectorAll('option[data-unit42]')){const n=d.units?.[o.value];if(typeof n==='string'&&n.startsWith('PT '))o.textContent=o.value+' · '+n+o.dataset.unit42}})(d);write('fresh38',Number.isInteger(d.stale24)&&Number.isInteger(d.completed48)?'Harga pasar: '+d.stale24+' dari '+d.feeds+' sumber perlu diperiksa (24 jam). Pembaruan terbaru: '+time(d.market)+'. Agen dengan pekerjaan selesai dalam 48 jam: '+d.completed48+' dari '+d.agents+' (pemeriksaan SQL tidak dihitung). Terakhir selesai: '+time(d.lastAgent)+'.':'Cakupan harga dan pekerjaan agen belum tersedia.');if($('fresh38')&&Number.isInteger(d.runtime)&&Number.isInteger(d.integrations))$('fresh38').textContent+=' Konektor dengan bukti runtime: '+d.runtime+' dari '+d.integrations+'.';last49=d.forced+'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html'+d.tables;render49();}
-catch{if(ticket!==serial)return;for(const id of ['live-pill','score-kpis','fresh38','sec-matrix','gh-status','model38'])write(id,'Sumber belum tersedia. Jangan gunakan angka lama.');last49='—';render49()}};window.refresh38();setInterval(()=>{if(!document.hidden)window.refresh38()},300000)})()</script><script src="https://raw.githack.com/Slam691410/gio910/main/site/assets/gio-live-angka.js?v=20261226"></script><script src="https://raw.githack.com/Slam691410/gio910/main/site/assets/gio-db-sinkron.js?v=20261226sinkron5"></script><script src="assets/kai-ssot.js"></script>
+catch{if(ticket!==serial)return;for(const id of ['live-pill','score-kpis','fresh38','sec-matrix','gh-status','model38'])write(id,'Sumber belum tersedia. Jangan gunakan angka lama.');last49='—';render49()}};window.refresh38();setInterval(()=>{if(!document.hidden)window.refresh38()},300000)})()</script><script src="https://raw.githack.com/Slam691410/gio910/main/site/assets/gio-live-angka.js?v=20261226"></script><script src="https://raw.githack.com/Slam691410/gio910/main/site/assets/gio-db-sinkron.js?v=20261226sinkron5"></script><script src="https://raw.githack.com/Slam691410/gio910/main/site/assets/kai-ssot.js"></script>
 </body>
 </html>
 <!-- align39 -->

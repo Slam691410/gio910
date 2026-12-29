@@ -11,7 +11,7 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const u = new URL(req.url);
-  if (u.origin !== self.location.origin || u.pathname.startsWith('https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.html')) return;
+  if (u.origin !== self.location.origin || u.pathname.startsWith('https://gio910gerai.vercel.app/api/')) return;
   event.respondWith(
     fetch(req).then((resp) => {
       if (resp && resp.status === 200 && resp.type === 'basic') {

@@ -440,10 +440,10 @@
           Seluruh backend &amp; hosting portal telah bermigrasi penuh ke <b>Supabase (<code>gio910-api</code> + Postgres 252 Tabel FORCE RLS + Realtime)</b>, <b>Vercel (Hosting, Edge CDN &amp; Serverless <code>/api/*</code>)</b>, serta <b>14 Konektor Terpadu</b> (13 Aktif · 1 Menunggu Reconnect: Figma) — tanpa Google Apps Script maupun Cloudflare.
         </p>
         <div style="display:flex;flex-wrap:wrap;gap:8px">
-          <a class="btn-prim" href="https://raw.githack.com/Slam691410/gio910/main/site/api/connectors?sub=stack-file&name=schema.sql" download="schema.sql">⬇ Unduh schema.sql (Supabase)</a>
-          <a class="btn-sec" href="https://raw.githack.com/Slam691410/gio910/main/site/api/connectors?sub=stack-file&name=gio910-api.ts" download="gio910-api.ts">⬇ Unduh gio910-api.ts (Edge)</a>
-          <a class="btn-sec" href="https://raw.githack.com/Slam691410/gio910/main/site/api/connectors?sub=stack-file&name=vercel.toml" download="vercel.toml">⬇ Unduh vercel.toml (Vercel)</a>
-          <a class="btn-sec" href="https://raw.githack.com/Slam691410/gio910/main/site/api/connectors?sub=stack-file&name=DEPLOY_SUPABASE_VERCEL.md" download="DEPLOY_SUPABASE_VERCEL.md">⬇ Panduan Deploy (.md)</a>
+          <a class="btn-prim" href="https://gio910gerai.vercel.app/api/connectors?sub=stack-file&name=schema.sql" download="schema.sql">⬇ Unduh schema.sql (Supabase)</a>
+          <a class="btn-sec" href="https://gio910gerai.vercel.app/api/connectors?sub=stack-file&name=gio910-api.ts" download="gio910-api.ts">⬇ Unduh gio910-api.ts (Edge)</a>
+          <a class="btn-sec" href="https://gio910gerai.vercel.app/api/connectors?sub=stack-file&name=vercel.toml" download="vercel.toml">⬇ Unduh vercel.toml (Vercel)</a>
+          <a class="btn-sec" href="https://gio910gerai.vercel.app/api/connectors?sub=stack-file&name=DEPLOY_SUPABASE_VERCEL.md" download="DEPLOY_SUPABASE_VERCEL.md">⬇ Panduan Deploy (.md)</a>
           <a class="btn-prim" href="../copy-hub.html" target="_top" style="background:#34d399;color:#052e22">Buka Copy Hub &amp; Paket ZIP ↗</a>
           <a class="btn-sec" href="../ekosistem.html" target="_top">Hub 14 Konektor &amp; Ekosistem ↗</a>
         </div>
@@ -946,7 +946,7 @@
             var pin = window.prompt("Masukkan PIN akses untuk " + uid.trim().toUpperCase() + ":");
             if (!pin) return;
             try {
-              var lr = await fetch(apiBase + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/login-pin", {
+              var lr = await fetch(apiBase + "https://gio910gerai.vercel.app/api/auth/login-pin", {
                 method: "POST",
                 headers: { "Content-Type": "application/json", apikey: anon, Authorization: "Bearer " + anon },
                 body: JSON.stringify({ id: uid.trim().toUpperCase(), pin: pin.trim() })
@@ -973,7 +973,7 @@
           var ytVal = document.getElementById("yt-quick-inp").value.trim();
           var ytList = ytVal ? [{ title: "Video Panduan Portal", url: ytVal, desc: "Video resmi Holding Investasi." }] : (cfg.videos || []);
           try {
-            var sr = await fetch(apiBase + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlmedia", {
+            var sr = await fetch(apiBase + "https://gio910gerai.vercel.app/api/media", {
               method: "POST",
               headers: { "Content-Type": "application/json", apikey: anon, Authorization: "Bearer " + anon, "x-gio-session": tok },
               body: JSON.stringify({ youtubeVideos: ytList, downloads: dlOut })
@@ -1003,7 +1003,7 @@
           var apiBase = String(window.__KAI_SUPABASE_API_URL__ || "").replace(/\/+$/, "");
           var anon = String(window.__KAI_SUPABASE_ANON_KEY__ || "").trim();
           if (!apiBase) return;
-          fetch(apiBase + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlmedia", {
+          fetch(apiBase + "https://gio910gerai.vercel.app/api/media", {
             headers: anon ? { apikey: anon, Authorization: "Bearer " + anon } : {}
           })
             .then(function (r) { return r.json(); })

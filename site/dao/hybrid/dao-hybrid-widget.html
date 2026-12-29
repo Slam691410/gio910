@@ -127,7 +127,7 @@
 
           let dbProps = [];
           try {
-            const rDb = await fetch(API + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmldao/proposals", { headers: headers() });
+            const rDb = await fetch(API + "https://gio910gerai.vercel.app/api/dao/proposals", { headers: headers() });
             const dDb = await rDb.json();
             dbProps = (dDb.proposals || []).filter((p) => p.mode !== "onchain");
           } catch (_) {}
@@ -210,7 +210,7 @@
               const choice = btn.getAttribute("data-db-vote");
               btn.disabled = true;
               try {
-                await fetch(API + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmldao/vote", {
+                await fetch(API + "https://gio910gerai.vercel.app/api/dao/vote", {
                   method: "POST",
                   headers: headers(),
                   body: JSON.stringify({ proposal_code: code, choice }),
@@ -229,7 +229,7 @@
           if (!title) { msg.textContent = "Isi judul proposal terlebih dahulu."; return; }
           msg.textContent = "Menyimpan ke Postgres & menyinkronkan ke Google Sheets + Notion…";
           try {
-            const r = await fetch(API + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmldao/proposals", {
+            const r = await fetch(API + "https://gio910gerai.vercel.app/api/dao/proposals", {
               method: "POST",
               headers: headers(),
               body: JSON.stringify({
@@ -257,7 +257,7 @@
         document.getElementById("btn-export-sheets").addEventListener("click", async () => {
           const note = document.getElementById("sync-note");
           try {
-            const r = await fetch(API + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors/action", {
+            const r = await fetch(API + "https://gio910gerai.vercel.app/api/connectors/action", {
               method: "POST",
               headers: headers(),
               body: JSON.stringify({ connector: "google_sheets", action: "sync_ledger", payload: { module: "dao" } }),

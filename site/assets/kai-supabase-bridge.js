@@ -29,7 +29,7 @@
 
   const SHARED_SESS_KEY = "gio910_shared_session_v1";
   const RCOS_TOK_KEY = "rcos_session_token";
-  const AUTH_SSO_URL = "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth";
+  const AUTH_SSO_URL = "https://gio910gerai.vercel.app/api/auth";
 
   function readSharedSession() {
     try {
@@ -242,7 +242,7 @@
     }
     const t0 = performance.now();
     try {
-      const data = await apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlhealth");
+      const data = await apiFetch("GET", "https://gio910gerai.vercel.app/api/health");
       healthState = {
         checkedAt: Date.now(),
         ok: Boolean(data && (data.status === "healthy" || data.success)),
@@ -367,7 +367,7 @@
 
   let cachedProfiles = null;
   async function loadLiveProfiles(token) {
-    const d = await apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/profiles", undefined, token);
+    const d = await apiFetch("GET", "https://gio910gerai.vercel.app/api/auth/profiles", undefined, token);
     if (Array.isArray(d.profiles)) {
       cachedProfiles = d.profiles;
       return d.profiles;
@@ -409,7 +409,7 @@
     // Live OTP Request (Postgres + Email SA / In-App DB Preview)
     if (route === "auth.otpRequest") {
       try {
-        const res = await apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/send-otp", {
+        const res = await apiFetch("POST", "https://gio910gerai.vercel.app/api/auth/send-otp", {
           email: String(p.email || "").trim().toLowerCase(),
           id: p.id ? String(p.id).trim() : undefined,
           type: "email",
@@ -432,7 +432,7 @@
     if (route === "auth.login") {
       const email = String(p.email || "").trim().toLowerCase();
       try {
-        const res = await apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/verify-otp", {
+        const res = await apiFetch("POST", "https://gio910gerai.vercel.app/api/auth/verify-otp", {
           email,
           code: String(p.otp || ""),
           type: "email",
@@ -455,7 +455,7 @@
     // Live Manual Login (ID + Password + File ZIP Terenkripsi)
     if (route === "auth.loginManualZip" || route === "auth.loginManual") {
       try {
-        const res = await apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/login-manual", p || {});
+        const res = await apiFetch("POST", "https://gio910gerai.vercel.app/api/auth/login-manual", p || {});
         if (res && res.token && UUID_RE.test(res.token)) {
           const profile = res.user || { ID: p.id || res.user_id, Nama: p.id || "Pengguna", Tier: "Staf" };
           saveSupaSession(res.token, profile);
@@ -470,14 +470,14 @@
 
     // Challenge suara acak & pusat kantor untuk Absensi Berlapis
     if (route === "absen.challenge") {
-      return apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlabsen/challenge", undefined, token);
+      return apiFetch("GET", "https://gio910gerai.vercel.app/api/absen/challenge", undefined, token);
     }
 
     // Live PIN Login (Email or ID e.g. OWN1/M1/M5/S7-01)
     if (route === "auth.loginPin") {
       const idOrEmail = await resolveEmailForId(p.email || p.id);
       try {
-        const res = await apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/login-pin", {
+        const res = await apiFetch("POST", "https://gio910gerai.vercel.app/api/auth/login-pin", {
           id: p.id ? String(p.id).trim() : undefined,
           email: idOrEmail.includes("@") ? idOrEmail : undefined,
           pin: String(p.pin || ""),
@@ -499,7 +499,7 @@
     if (route === "auth.loginCard" || route === "auth.loginFile") {
       try {
         const payload = (p && (p.sig || p.card || p.kode)) ? p : { card: p };
-        const res = await apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/login-file", payload);
+        const res = await apiFetch("POST", "https://gio910gerai.vercel.app/api/auth/login-file", payload);
         if (res && res.token && UUID_RE.test(res.token)) {
           const profile = res.user || { ID: "OWN1", Nama: "Pemilik Utama", Tier: "Pemilik" };
           saveSupaSession(res.token, profile);
@@ -514,7 +514,7 @@
 
     // Public Media CMS & Copy Hub
     if (route === "media.get") {
-      return (await apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlmedia")).media;
+      return (await apiFetch("GET", "https://gio910gerai.vercel.app/api/media")).media;
     }
 
     const supaSess = getSupaSession(token);
@@ -532,7 +532,7 @@
     switch (route) {
       case "auth.me":
         try {
-          const me = await apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/me", undefined, token);
+          const me = await apiFetch("GET", "https://gio910gerai.vercel.app/api/auth/me", undefined, token);
           if (me && me.user) {
             saveSupaSession(token, me.user);
             return { user: me.user };
@@ -541,41 +541,41 @@
         return { user: supaSess.user };
 
       case "auth.setPassword":
-        return apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/set-password", p || {}, token);
+        return apiFetch("POST", "https://gio910gerai.vercel.app/api/auth/set-password", p || {}, token);
 
       case "auth.zipIssue":
-        return apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/zip-issue", p || {}, token);
+        return apiFetch("POST", "https://gio910gerai.vercel.app/api/auth/zip-issue", p || {}, token);
 
       case "auth.logout":
-        try { await apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/logout", p || {}, token); } catch (_) {}
+        try { await apiFetch("POST", "https://gio910gerai.vercel.app/api/auth/logout", p || {}, token); } catch (_) {}
         dropSupaSession(token);
         return { ok: true };
 
       case "auth.cardIssue":
-        return apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/card-issue", p || {}, token);
+        return apiFetch("POST", "https://gio910gerai.vercel.app/api/auth/card-issue", p || {}, token);
 
       case "auth.cardRevoke":
-        return apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/card-revoke", p || {}, token);
+        return apiFetch("POST", "https://gio910gerai.vercel.app/api/auth/card-revoke", p || {}, token);
 
       case "pengguna.list": {
-        const d = await apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlkaryawan?limit=300", undefined, token);
+        const d = await apiFetch("GET", "https://gio910gerai.vercel.app/api/karyawan?limit=300", undefined, token);
         return d.karyawan || [];
       }
       case "pengguna.create": {
-        const d = await apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlkaryawan", {
+        const d = await apiFetch("POST", "https://gio910gerai.vercel.app/api/karyawan", {
           id: p.id, nama: p.nama, email: p.email, role: p.tier, unit: p.unit, fase: p.fase, entitas: p.entitas, statusKepegawaian: p.statusKepegawaian,
         }, token);
         return d.user;
       }
       case "pengguna.email":
-        return (await apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlkaryawan/" + encodeURIComponent(p.id) + "/email", { email: p.email }, token)).user;
+        return (await apiFetch("POST", "https://gio910gerai.vercel.app/api/karyawan/" + encodeURIComponent(p.id) + "/email", { email: p.email }, token)).user;
       case "pengguna.status":
-        return (await apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlkaryawan/" + encodeURIComponent(p.id) + "/status", { aktif: p.aktif }, token)).user;
+        return (await apiFetch("POST", "https://gio910gerai.vercel.app/api/karyawan/" + encodeURIComponent(p.id) + "/status", { aktif: p.aktif }, token)).user;
       case "pengguna.offlinePin":
-        return (await apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlkaryawan/" + encodeURIComponent(p.id) + "/pin", { aktif: p.aktif, pin: p.pin }, token));
+        return (await apiFetch("POST", "https://gio910gerai.vercel.app/api/karyawan/" + encodeURIComponent(p.id) + "/pin", { aktif: p.aktif, pin: p.pin }, token));
 
       case "tugas.list": {
-        const d = await apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmltugas?limit=300", undefined, token);
+        const d = await apiFetch("GET", "https://gio910gerai.vercel.app/api/tugas?limit=300", undefined, token);
         return (d.tugas || []).map((t) => ({
           ...t,
           prioritas: PRIO_TO_ID[t.prioritas] || t.prioritas || "Sedang",
@@ -583,42 +583,42 @@
         }));
       }
       case "tugas.create":
-        return (await apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmltugas", p, token)).tugas;
+        return (await apiFetch("POST", "https://gio910gerai.vercel.app/api/tugas", p, token)).tugas;
       case "tugas.update": {
         const st = TASK_ST_FROM_ID[p.status] || p.status || "open";
-        return (await apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmltugas/" + encodeURIComponent(p.id) + "/status", { status: st, evidence: p.buktiSelesai }, token)).tugas;
+        return (await apiFetch("POST", "https://gio910gerai.vercel.app/api/tugas/" + encodeURIComponent(p.id) + "/status", { status: st, evidence: p.buktiSelesai }, token)).tugas;
       }
 
       case "keuangan.list": {
         const qs = new URLSearchParams();
         if (p.entitas) qs.set("entitas", p.entitas);
         if (p.periode) qs.set("periode", p.periode);
-        const d = await apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlkeuangan" + (qs.toString() ? "?" + qs.toString() : ""), undefined, token);
+        const d = await apiFetch("GET", "https://gio910gerai.vercel.app/api/keuangan" + (qs.toString() ? "?" + qs.toString() : ""), undefined, token);
         return (d.kas || []).map(mapCashRow);
       }
       case "keuangan.create":
-        return mapCashRow((await apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlkeuangan", p, token)).kas);
+        return mapCashRow((await apiFetch("POST", "https://gio910gerai.vercel.app/api/keuangan", p, token)).kas);
       case "keuangan.update": {
-        const r = await apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlkeuangan/" + encodeURIComponent(p.id) + "/status", { status: p.status, rekonsiliasi: p.rekonsiliasi }, token);
+        const r = await apiFetch("POST", "https://gio910gerai.vercel.app/api/keuangan/" + encodeURIComponent(p.id) + "/status", { status: p.status, rekonsiliasi: p.rekonsiliasi }, token);
         return mapCashRow(r.kas);
       }
 
       case "periode.close":
-        return apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlperiode/close", { period: p.period || p.ym }, token);
+        return apiFetch("POST", "https://gio910gerai.vercel.app/api/periode/close", { period: p.period || p.ym }, token);
       case "periode.reopen":
-        return apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlperiode/reopen", { period: p.period || p.ym }, token);
+        return apiFetch("POST", "https://gio910gerai.vercel.app/api/periode/reopen", { period: p.period || p.ym }, token);
 
       case "intake.list":
-        return ((await apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlintake", undefined, token)).intake || []).map(mapIntakeRow);
+        return ((await apiFetch("GET", "https://gio910gerai.vercel.app/api/intake", undefined, token)).intake || []).map(mapIntakeRow);
       case "intake.create":
-        return mapIntakeRow((await apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlintake", p, token)).intake);
+        return mapIntakeRow((await apiFetch("POST", "https://gio910gerai.vercel.app/api/intake", p, token)).intake);
       case "intake.status":
-        return mapIntakeRow((await apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlintake/" + encodeURIComponent(p.id) + "/status", { aksi: p.aksi, alasan: p.alasan, dasarPersetujuan: p.dasarPersetujuan }, token)).intake);
+        return mapIntakeRow((await apiFetch("POST", "https://gio910gerai.vercel.app/api/intake/" + encodeURIComponent(p.id) + "/status", { aksi: p.aksi, alasan: p.alasan, dasarPersetujuan: p.dasarPersetujuan }, token)).intake);
 
       case "absen.list":
-        return ((await apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlabsen", undefined, token)).absensi || []).map(mapAbsenRow);
+        return ((await apiFetch("GET", "https://gio910gerai.vercel.app/api/absen", undefined, token)).absensi || []).map(mapAbsenRow);
       case "absen.submit": {
-        const response = await apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlabsen", p, token);
+        const response = await apiFetch("POST", "https://gio910gerai.vercel.app/api/absen", p, token);
         const raw = response.absensi || response.attendance || response.record;
         if (response.success === false || !raw || !raw.id || !raw.att_date || !raw.att_time) {
           throw new Error("Server belum mengonfirmasi catatan absensi. Kehadiran tidak diubah; periksa status sebelum mengirim ulang.");
@@ -636,110 +636,110 @@
       }
       case "absen.verify": {
         const vid = p._uuid || p.id;
-        const res = mapAbsenRow((await apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlabsen/" + encodeURIComponent(vid) + "/verify", { status: p.status }, token)).absensi);
+        const res = mapAbsenRow((await apiFetch("POST", "https://gio910gerai.vercel.app/api/absen/" + encodeURIComponent(vid) + "/verify", { status: p.status }, token)).absensi);
         if (window.__KAI_HOLDING_OS__) window.__KAI_HOLDING_OS__.refresh(false);
         return res;
       }
 
       case "dokumen.list":
-        return (await apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmldocuments", undefined, token)).documents || [];
+        return (await apiFetch("GET", "https://gio910gerai.vercel.app/api/documents", undefined, token)).documents || [];
       case "dokumen.create":
-        return (await apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmldocuments", p, token)).document;
+        return (await apiFetch("POST", "https://gio910gerai.vercel.app/api/documents", p, token)).document;
 
       case "audit.list": {
         const qs = p.modul ? "?modul=" + encodeURIComponent(p.modul) : "";
-        return ((await apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlaudit-trail" + qs, undefined, token)).audit || []).map(mapAuditRow);
+        return ((await apiFetch("GET", "https://gio910gerai.vercel.app/api/audit-trail" + qs, undefined, token)).audit || []).map(mapAuditRow);
       }
       case "audit.verify":
-        return apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlaudit/verify", undefined, token);
+        return apiFetch("GET", "https://gio910gerai.vercel.app/api/audit/verify", undefined, token);
       case "audit.denials":
-        return (await apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlaudit/denials", undefined, token)).denials || [];
+        return (await apiFetch("GET", "https://gio910gerai.vercel.app/api/audit/denials", undefined, token)).denials || [];
 
       case "registers.list": {
         const qs = p.type ? "?type=" + encodeURIComponent(p.type) : "";
-        return apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlregisters" + qs, undefined, token);
+        return apiFetch("GET", "https://gio910gerai.vercel.app/api/registers" + qs, undefined, token);
       }
       case "registers.save":
-        return apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlregisters", p, token);
+        return apiFetch("POST", "https://gio910gerai.vercel.app/api/registers", p, token);
 
       case "media.save":
-        return (await apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlmedia", p, token)).media;
+        return (await apiFetch("POST", "https://gio910gerai.vercel.app/api/media", p, token)).media;
 
       case "finance.summary":
-        return (await apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlfinance/summary", undefined, token)).summary;
+        return (await apiFetch("GET", "https://gio910gerai.vercel.app/api/finance/summary", undefined, token)).summary;
       case "finance.journals":
-        return (await apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlfinance/journals", undefined, token)).journals;
+        return (await apiFetch("GET", "https://gio910gerai.vercel.app/api/finance/journals", undefined, token)).journals;
       case "finance.post":
-        return apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlfinance/post", p, token);
+        return apiFetch("POST", "https://gio910gerai.vercel.app/api/finance/post", p, token);
       case "finance.tagihan":
-        return (await apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlfinance/tagihan", undefined, token)).tagihan;
+        return (await apiFetch("GET", "https://gio910gerai.vercel.app/api/finance/tagihan", undefined, token)).tagihan;
       case "finance.tagihanPay":
-        return apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlfinance/tagihan/" + encodeURIComponent(p.id) + "/pay", { amount: p.amount }, token);
+        return apiFetch("POST", "https://gio910gerai.vercel.app/api/finance/tagihan/" + encodeURIComponent(p.id) + "/pay", { amount: p.amount }, token);
       case "finance.pajak":
-        return (await apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlfinance/pajak", undefined, token)).faktur;
+        return (await apiFetch("GET", "https://gio910gerai.vercel.app/api/finance/pajak", undefined, token)).faktur;
       case "finance.pajakCreate":
-        return (await apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlfinance/pajak", p, token)).faktur;
+        return (await apiFetch("POST", "https://gio910gerai.vercel.app/api/finance/pajak", p, token)).faktur;
       case "finance.pajakStatus":
-        return (await apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlfinance/pajak/" + encodeURIComponent(p.id) + "/status", { status: p.status }, token)).faktur;
+        return (await apiFetch("POST", "https://gio910gerai.vercel.app/api/finance/pajak/" + encodeURIComponent(p.id) + "/status", { status: p.status }, token)).faktur;
       case "finance.payroll": {
         const qs = p.search ? "?search=" + encodeURIComponent(p.search) : "";
-        return apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlfinance/payroll" + qs, undefined, token);
+        return apiFetch("GET", "https://gio910gerai.vercel.app/api/finance/payroll" + qs, undefined, token);
       }
       case "finance.payrollApprove":
-        return apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlfinance/payroll/approve", p, token);
+        return apiFetch("POST", "https://gio910gerai.vercel.app/api/finance/payroll/approve", p, token);
       case "finance.deposits":
-        return apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlfinance/deposits", undefined, token);
+        return apiFetch("GET", "https://gio910gerai.vercel.app/api/finance/deposits", undefined, token);
       case "finance.depositCreate":
-        return apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlfinance/deposits", p, token);
+        return apiFetch("POST", "https://gio910gerai.vercel.app/api/finance/deposits", p, token);
       case "finance.bankRecon":
-        return apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlfinance/bank-recon", p, token);
+        return apiFetch("POST", "https://gio910gerai.vercel.app/api/finance/bank-recon", p, token);
       case "finance.procurement":
-        return (await apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlfinance/procurement", undefined, token)).orders;
+        return (await apiFetch("GET", "https://gio910gerai.vercel.app/api/finance/procurement", undefined, token)).orders;
       case "finance.procurementCreate":
-        return (await apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlfinance/procurement", p, token)).order;
+        return (await apiFetch("POST", "https://gio910gerai.vercel.app/api/finance/procurement", p, token)).order;
       case "finance.procurementApprove":
-        return (await apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlfinance/procurement/" + encodeURIComponent(p.id) + "/approve", p, token)).order;
+        return (await apiFetch("POST", "https://gio910gerai.vercel.app/api/finance/procurement/" + encodeURIComponent(p.id) + "/approve", p, token)).order;
       case "copyhub.orders":
-        return apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlcopyhub/orders", undefined, token);
+        return apiFetch("GET", "https://gio910gerai.vercel.app/api/copyhub/orders", undefined, token);
 
       case "system.status":
-        return (await apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlsystem-status", undefined, token)).status;
+        return (await apiFetch("GET", "https://gio910gerai.vercel.app/api/system-status", undefined, token)).status;
 
       case "ai.assist":
-        return apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlai/assist", p, token);
+        return apiFetch("POST", "https://gio910gerai.vercel.app/api/ai/assist", p, token);
 
       case "connectors.list":
-        return apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors", undefined, token);
+        return apiFetch("GET", "https://gio910gerai.vercel.app/api/connectors", undefined, token);
 
       case "connectors.action":
-        return apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors/action", p, token);
+        return apiFetch("POST", "https://gio910gerai.vercel.app/api/connectors/action", p, token);
 
       case "connectors.webhook":
-        return apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconnectors/webhook", p, token);
+        return apiFetch("POST", "https://gio910gerai.vercel.app/api/connectors/webhook", p, token);
 
       case "config.list":
-        return apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconfig", undefined, token);
+        return apiFetch("GET", "https://gio910gerai.vercel.app/api/config", undefined, token);
 
       case "config.save":
-        return apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlconfig", p, token);
+        return apiFetch("POST", "https://gio910gerai.vercel.app/api/config", p, token);
 
       case "backup.toDrive":
       case "backup.create":
       case "backup.test":
-        return (await apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlworkspace", { op: route, payload: p || {} }, token)).data;
+        return (await apiFetch("POST", "https://gio910gerai.vercel.app/api/workspace", { op: route, payload: p || {} }, token)).data;
 
       case "dashboard.get": {
         const uRole = String((supaSess.user && supaSess.user.Tier) || "Staf");
         const seeCash = ["Pemilik", "Manajemen", "Staf", "Auditor"].includes(uRole);
         const seeAudit = ["Pemilik", "Manajemen", "Auditor"].includes(uRole);
         const [intakeRes, tugasRes, kasRes, absenRes, docRes, auditRes, finRes] = await Promise.all([
-          seeCash ? apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlintake", undefined, token).catch(() => ({ intake: [] })) : Promise.resolve({ intake: [] }),
-          apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmltugas?limit=300", undefined, token).catch(() => ({ tugas: [] })),
-          seeCash ? apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlkeuangan?limit=500", undefined, token).catch(() => ({ kas: [] })) : Promise.resolve({ kas: [] }),
-          seeCash ? apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlabsen", undefined, token).catch(() => ({ absensi: [] })) : Promise.resolve({ absensi: [] }),
-          apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmldocuments", undefined, token).catch(() => ({ documents: [] })),
-          seeAudit ? apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlaudit-trail", undefined, token).catch(() => ({ audit: [] })) : Promise.resolve({ audit: [] }),
-          seeCash ? apiFetch("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlfinance/summary", undefined, token).catch(() => null) : Promise.resolve(null),
+          seeCash ? apiFetch("GET", "https://gio910gerai.vercel.app/api/intake", undefined, token).catch(() => ({ intake: [] })) : Promise.resolve({ intake: [] }),
+          apiFetch("GET", "https://gio910gerai.vercel.app/api/tugas?limit=300", undefined, token).catch(() => ({ tugas: [] })),
+          seeCash ? apiFetch("GET", "https://gio910gerai.vercel.app/api/keuangan?limit=500", undefined, token).catch(() => ({ kas: [] })) : Promise.resolve({ kas: [] }),
+          seeCash ? apiFetch("GET", "https://gio910gerai.vercel.app/api/absen", undefined, token).catch(() => ({ absensi: [] })) : Promise.resolve({ absensi: [] }),
+          apiFetch("GET", "https://gio910gerai.vercel.app/api/documents", undefined, token).catch(() => ({ documents: [] })),
+          seeAudit ? apiFetch("GET", "https://gio910gerai.vercel.app/api/audit-trail", undefined, token).catch(() => ({ audit: [] })) : Promise.resolve({ audit: [] }),
+          seeCash ? apiFetch("GET", "https://gio910gerai.vercel.app/api/finance/summary", undefined, token).catch(() => null) : Promise.resolve(null),
         ]);
         const intake = intakeRes.intake || [];
         const tugas = tugasRes.tugas || [];
@@ -780,7 +780,7 @@
     if (!getSupaSession(token)) {
       return callLocal("workspace", op, token, payload);
     }
-    const res = await apiFetch("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlworkspace", { op, payload: payload || {} }, token);
+    const res = await apiFetch("POST", "https://gio910gerai.vercel.app/api/workspace", { op, payload: payload || {} }, token);
     return res.data !== undefined ? res.data : res;
   }
 

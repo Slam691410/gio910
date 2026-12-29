@@ -176,7 +176,7 @@ table, pre, code {
   window.fetch = function(input, init) {
     const url = typeof input === "string" ? input : (input && input.url) || "";
     const tok = getTok();
-    if (tok && (url.includes("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.html") || url.includes("gio910-hub") || url.includes("gio910-commerce-ops") || url.includes("gio910-api") || url.includes("gio910-ops") || url.includes("gio910-investment"))) {
+    if (tok && (url.includes("https://gio910gerai.vercel.app/api/") || url.includes("gio910-hub") || url.includes("gio910-commerce-ops") || url.includes("gio910-api") || url.includes("gio910-ops") || url.includes("gio910-investment"))) {
       init = Object.assign({}, init || {});
       const h = new Headers(init.headers || (input instanceof Request ? input.headers : undefined) || {});
       if (url.includes("gio910-api")) {
@@ -273,9 +273,9 @@ table, pre, code {
         <table>
           <thead><tr><th>Proyek</th><th>Peran</th><th>URL Produksi</th><th>Status</th></tr></thead>
           <tbody>
-            <tr><td><code>gio910-portal-cermin</code></td><td>Holding Primary + RCOS</td><td><a style="color:#7dd3fc" href="https://gio910.biz.id/rcos.html" target="_blank" rel="noopener">gio910.biz.id/rcos.html</a></td><td><span class="pill info">Tautan</span></td></tr>
+            <tr><td><code>gio910-portal-cermin</code></td><td>Holding Primary + RCOS</td><td><a style="color:#7dd3fc" href="https://htmlpreview.github.io/?https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/rcos.html" target="_blank" rel="noopener">gio910.biz.id/rcos.html</a></td><td><span class="pill info">Tautan</span></td></tr>
             <tr><td><code>gio910-pusat-kendali</code></td><td>Pusat Kendali HA &amp; BCP (83 Rantai)</td><td><a style="color:#7dd3fc" href="https://kendali.gio910.biz.id/" target="_blank" rel="noopener">kendali.gio910.biz.id</a></td><td><span class="pill info">Tautan</span></td></tr>
-            <tr><td><code>gio910gerai</code></td><td>PT Gerai Storefront &amp; POS</td><td><a style="color:#7dd3fc" href="https://gio910.biz.id/gerai.html" target="_blank" rel="noopener">gio910.biz.id/gerai.html</a></td><td><span class="pill info">Tautan</span></td></tr>
+            <tr><td><code>gio910gerai</code></td><td>PT Gerai Storefront &amp; POS</td><td><a style="color:#7dd3fc" href="https://htmlpreview.github.io/?https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/gerai.html" target="_blank" rel="noopener">gio910.biz.id/gerai.html</a></td><td><span class="pill info">Tautan</span></td></tr>
             <tr><td><code>gio910.biz.id</code></td><td>Custom Domain</td><td><code>A 216.198.79.1</code> / <code>CNAME vercel-dns-017</code></td><td><span class="pill warn">DNS Citrahost</span></td></tr>
           </tbody>
         </table>
@@ -316,7 +316,7 @@ table, pre, code {
   </div>
 
   <script>
-    async function loadTelemetry(){const tb=document.getElementById('conn-tbody');try{let r=await fetch('https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlops/public/scorecard',{signal:AbortSignal.timeout(9000)});if(!r.ok)throw Error();let j=await r.json();if(!Array.isArray(j.connectors)||!j.connectors.length)throw Error();tb.replaceChildren();for(const x of j.connectors){let tr=tb.insertRow();for(let v of [x.name,x.category,x.arena_status,x.runtime_mode,x.summary])tr.insertCell().textContent=v??'—'}}catch{tb.innerHTML='<tr><td colspan="5">Rincian konektor tidak tersedia untuk sesi ini.</td></tr>'}}
+    async function loadTelemetry(){const tb=document.getElementById('conn-tbody');try{let r=await fetch('https://gio910gerai.vercel.app/api/ops/public/scorecard',{signal:AbortSignal.timeout(9000)});if(!r.ok)throw Error();let j=await r.json();if(!Array.isArray(j.connectors)||!j.connectors.length)throw Error();tb.replaceChildren();for(const x of j.connectors){let tr=tb.insertRow();for(let v of [x.name,x.category,x.arena_status,x.runtime_mode,x.summary])tr.insertCell().textContent=v??'—'}}catch{tb.innerHTML='<tr><td colspan="5">Rincian konektor tidak tersedia untuk sesi ini.</td></tr>'}}
     (function setupCrossDomainSso(){
       const UUID_RE=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
       const GIO_HOSTS=new Set(["gio910-portal-cermin.vercel.app","salimslametin.vercel.app","gio910.vercel.app","gio910gerai.vercel.app","gio910.biz.id","www.gio910.biz.id","kendali.gio910.biz.id"]);

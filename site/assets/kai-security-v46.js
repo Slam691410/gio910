@@ -295,7 +295,7 @@
         headers["apikey"] = ak;
         headers["Authorization"] = "Bearer " + ak;
       }
-      const r = await fetch(base + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlhealth", {
+      const r = await fetch(base + "https://gio910gerai.vercel.app/api/health", {
         method: "GET",
         cache: "no-store",
         headers,
@@ -417,12 +417,12 @@
       throw new Error("Password minimal 8 karakter dan wajib mengandung huruf serta angka.");
     }
     if (opts.updatePassword) {
-      await apiCall("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/set-password", {
+      await apiCall("POST", "https://gio910gerai.vercel.app/api/auth/set-password", {
         newPassword: pwd,
         currentPassword: opts.currentPassword,
       }, tok, opts.apiBase);
     }
-    const issued = await apiCall("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/zip-issue", {
+    const issued = await apiCall("POST", "https://gio910gerai.vercel.app/api/auth/zip-issue", {
       password: pwd,
       setIfEmpty: true,
       days: opts.days || 30,
@@ -464,7 +464,7 @@
     if (!online) {
       throw new Error("Status OFFLINE: Pengaturan Password harus dilakukan saat perangkat ONLINE.");
     }
-    return apiCall("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/set-password", {
+    return apiCall("POST", "https://gio910gerai.vercel.app/api/auth/set-password", {
       newPassword: opts.newPassword,
       currentPassword: opts.currentPassword,
     }, opts.token, opts.apiBase);
@@ -515,7 +515,7 @@
     const dec = verified.decrypted;
     const online = await isReallyOnline(apiBase);
     if (online) {
-      const res = await apiCall("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/login-manual", {
+      const res = await apiCall("POST", "https://gio910gerai.vercel.app/api/auth/login-manual", {
         id: cleanId,
         password,
         manifest: m,
@@ -661,7 +661,7 @@
   // ---- VOICE CHALLENGE RECORDER (Lapisan 2 Suara) ----
   async function fetchVoiceChallenge(tokenOverride, apiBaseOverride) {
     try {
-      return await apiCall("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlabsen/challenge", undefined, tokenOverride, apiBaseOverride);
+      return await apiCall("GET", "https://gio910gerai.vercel.app/api/absen/challenge", undefined, tokenOverride, apiBaseOverride);
     } catch (_) {
       const code = Math.random().toString(36).slice(2, 6).toUpperCase();
       return {
@@ -1377,7 +1377,7 @@
       (async () => {
         const bEl = modal.querySelector("#kla-kyc-banner");
         try {
-          const res = await apiCall("GET", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlkyc/me", undefined, sess.token);
+          const res = await apiCall("GET", "https://gio910gerai.vercel.app/api/kyc/me", undefined, sess.token);
           kycInfo = res && res.kyc ? res.kyc : null;
           const hasDoc = Boolean(kycInfo && kycInfo.docType && kycInfo.kycStatus !== "unregistered" && kycInfo.kycStatus !== "rejected");
           if (hasDoc) {
@@ -1511,7 +1511,7 @@
         sendOtpBtn.disabled = true;
         sendOtpBtn.textContent = "Mengirim OTP…";
         try {
-          const r = await apiCall("POST", "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlabsen/otp-request", isEntry ? { id: uidVal } : {}, sess && sess.token ? sess.token : undefined);
+          const r = await apiCall("POST", "https://gio910gerai.vercel.app/api/absen/otp-request", isEntry ? { id: uidVal } : {}, sess && sess.token ? sess.token : undefined);
           if (otpSt) {
             otpSt.style.color = "#6ee7b7";
             otpSt.textContent = r.message || `✓ OTP 6 digit terkirim ke ${r.maskedEmail || "email terdaftar"}.`;
@@ -1634,7 +1634,7 @@
         subBtn.disabled = true;
         subBtn.textContent = "Memverifikasi Biometrik e-KYC ke Supabase…";
         try {
-          const endpoint = isEntry ? "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlauth/biometric-login" : (opts.endpoint || "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/api/index.htmlabsen");
+          const endpoint = isEntry ? "https://gio910gerai.vercel.app/api/auth/biometric-login" : (opts.endpoint || "https://gio910gerai.vercel.app/api/absen");
           const res = await apiCall("POST", endpoint, payload, isEntry ? undefined : sess.token);
           if (isEntry && res && res.token && res.user) {
             try {
