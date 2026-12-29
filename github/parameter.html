@@ -210,12 +210,12 @@
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn pri" onclick="loadAll()">🔄 Muat Ulang Live</button>
-        <a class="btn" href="/api/gateway" target="_blank">📡 JSON /api/gateway</a>
+        <a class="btn" href="./gateway.json" target="_blank">📡 JSON gateway.json</a>
       </div>
     </div>
 
     <div class="kpis" id="kpiStrip">
-      <div class="kpi"><div class="lbl">Shared Env Vercel</div><div class="val" id="kEnv">-</div><div class="sub" id="kRel">Memuat /api/gateway...</div></div>
+      <div class="kpi"><div class="lbl">Shared Env Vercel</div><div class="val" id="kEnv">-</div><div class="sub" id="kRel">Memuat snapshot gateway statis...</div></div>
       <div class="kpi"><div class="lbl">Parameter Runtime DB</div><div class="val" id="kCfg">-</div><div class="sub">public.configurations (vault aman)</div></div>
       <div class="kpi"><div class="lbl">Kredit Karyawan Individual</div><div class="val" id="kEmp">-</div><div class="sub" id="kEmpSub">Memuat 183 SDM...</div></div>
       <div class="kpi"><div class="lbl">Kuota Lowongan Aktif</div><div class="val" id="kQuota">-</div><div class="sub" id="kQuotaSub">divisi GIO910</div></div>
@@ -1479,7 +1479,7 @@
     async function loadAll() {
       try {
         const [gw, ov, car] = await Promise.all([
-          fetch("/api/gateway").then((r) => r.json()),
+          fetch("./gateway.json").then((r) => r.json()),
           api(PARAMS_API + "/overview"),
           api(CAREER_API + "/overview"),
         ]);
