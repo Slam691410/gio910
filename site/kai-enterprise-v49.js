@@ -318,27 +318,27 @@
       '<div class="gad-card">' +
         '<div class="gad-title">3 · Navigasi Ekosistem PT GIO910</div>' +
         '<div class="gad-links">' +
-          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html">🏢 Portal Utama</a>' +
-          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/rcos.html">🧭 RCOS Command</a>' +
-          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/investasi.html">📊 Investment OS</a>' +
-          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/pos.html">🧾 POS Multi-Outlet</a>' +
-          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/parameter.html">⚙️ Pusat Parameter</a>' +
-          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/gerai.html">🛍️ PT Gerai Publik</a>' +
-          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/karir.html">💼 Portal Karir</a>' +
-          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/copy-hub.html">✍️ Copy Hub</a>' +
-          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/ekosistem.html">🌐 Peta Ekosistem</a>' +
-          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/gas-mobile/Index.html">📱 Portal Mobile</a>' +
+          '<a class="gad-link" href="/index.html">🏢 Portal Utama</a>' +
+          '<a class="gad-link" href="/rcos.html">🧭 RCOS Command</a>' +
+          '<a class="gad-link" href="/investasi.html">📊 Investment OS</a>' +
+          '<a class="gad-link" href="/pos.html">🧾 POS Multi-Outlet</a>' +
+          '<a class="gad-link" href="/parameter.html">⚙️ Pusat Parameter</a>' +
+          '<a class="gad-link" href="/gerai.html">🛍️ PT Gerai Publik</a>' +
+          '<a class="gad-link" href="/karir.html">💼 Portal Karir</a>' +
+          '<a class="gad-link" href="/copy-hub.html">✍️ Copy Hub</a>' +
+          '<a class="gad-link" href="/ekosistem.html">🌐 Peta Ekosistem</a>' +
+          '<a class="gad-link" href="/gas-mobile/Index.html">📱 Portal Mobile</a>' +
         '</div>' +
         '<div class="gad-title" style="margin-top:11px">Sub-Modul Portal (Direct)</div>' +
         '<div class="gad-links">' +
-          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/pages/ringkas.html">📈 Ringkasan</a>' +
-          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/organisasi.html">👥 Organisasi</a>' +
-          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/pages/tugas.html">✅ Tugas</a>' +
-          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/pages/inv.html">💎 Investasi 3101</a>' +
-          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/pages/aset.html">🏛️ 183 Aset</a>' +
-          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/pages/dokumen.html">📂 Dokumen</a>' +
-          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/pages/alur.html">🔄 Alur Kerja</a>' +
-          '<a class="gad-link" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/pages/vendor.html">🤝 Vendor &amp; PO</a>' +
+          '<a class="gad-link" href="/pages/ringkas.html">📈 Ringkasan</a>' +
+          '<a class="gad-link" href="/organisasi.html">👥 Organisasi</a>' +
+          '<a class="gad-link" href="/pages/tugas.html">✅ Tugas</a>' +
+          '<a class="gad-link" href="/pages/inv.html">💎 Investasi 3101</a>' +
+          '<a class="gad-link" href="/pages/aset.html">🏛️ 183 Aset</a>' +
+          '<a class="gad-link" href="/pages/dokumen.html">📂 Dokumen</a>' +
+          '<a class="gad-link" href="/pages/alur.html">🔄 Alur Kerja</a>' +
+          '<a class="gad-link" href="/pages/vendor.html">🤝 Vendor &amp; PO</a>' +
         '</div>' +
       '</div>';
 
@@ -363,7 +363,7 @@
     };
 
     var bIn = body.querySelector("#gad-att-in");
-    if (bIn) bIn.onclick = function () { location.href = "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/denah3d.html"; }; if (false) {
+    if (bIn) bIn.onclick = function () { location.href = "/denah3d.html"; }; if (false) {
       var sec = window.__KAI_SECURITY__ || window.KAI_SECURITY_V46;
       if (sec && typeof sec.openLayeredAttendanceModal === "function") {
         sec.openLayeredAttendanceModal({ kind: "in" }).catch(function (e) { if (e && e.message) alert(e.message); });
@@ -371,7 +371,7 @@
     };
 
     var bOut = body.querySelector("#gad-att-out");
-    if (bOut) bOut.onclick = function () { location.href = "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/denah3d.html"; }; if (false) {
+    if (bOut) bOut.onclick = function () { location.href = "/denah3d.html"; }; if (false) {
       var sec = window.__KAI_SECURITY__ || window.KAI_SECURITY_V46;
       if (sec && typeof sec.openLayeredAttendanceModal === "function") {
         sec.openLayeredAttendanceModal({ kind: "out" }).catch(function (e) { if (e && e.message) alert(e.message); });

@@ -222,7 +222,7 @@
     }
     const _sameOrig = typeof window !== "undefined" && window.location && /^https?:$/i.test(window.location.protocol) && (String(window.location.hostname).includes("vercel.app") || String(window.location.hostname).includes("gio910"));
     const _targetBase = (_sameOrig && /^\/api\/(auth|absen|attendance|kyc|connectors|dao|copyhub|workspace|config|health)/.test(path)) ? "" : API_BASE;
-    const res = await fetch(_targetBase + path, opts);
+    const res = await fetch((/^https?:\/\//i.test(String(path||""))?path:(_targetBase + path)), opts);
     let data = null;
     try { data = await res.json(); } catch (_) { data = null; }
     if (!res.ok || (data && data.success === false && res.status >= 400)) {

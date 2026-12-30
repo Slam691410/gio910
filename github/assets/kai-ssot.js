@@ -16,7 +16,7 @@
   var H = { "apikey": KEY, "Authorization": "Bearer " + KEY };
   var V = {};
   window.KAI_SSOT = V;
-  /* Fallback snapshot kanonis bila REST tak terjangkau (mis. 402 kuota egress);
+  /* Fallback snapshot kanonis bila REST tak terjangkau (mis. data live tidak terjangkau);
      nilai live dari DB menimpa saat tersedia. Diselaraskan dengan config web.ssot.v1. */
   var DEFAULTS = {"pengguna":18,"entitas":7,"tabel":252,"rls_force":252,"migrasi":54,"anak_usaha":6,"posisi":17,"domain_aktif":5,"gerai_produk":14,"agen_aktif":18,"agen_total":30,"aset":183,"orang":183,"lantai":8,"ruang":384};
   Object.keys(DEFAULTS).forEach(function (k) { V[k] = DEFAULTS[k]; });

@@ -706,7 +706,7 @@
       };
       if (temp) {
         fr.style.cssText = "position:fixed;left:-9999px;top:0;width:1024px;height:600px;opacity:0;pointer-events:none;";
-        fr.src = (window.__KAI_GAS_EXEC_URL__ ? window.__KAI_GAS_EXEC_URL__ + (window.__KAI_GAS_EXEC_URL__.indexOf("?") >= 0 ? "&" : "?") + "page=" + encodeURIComponent(pageId) : (pageId==="organisasi"||pageId==="org"?"organisasi.html":"https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/pages/index.html"+pageId+".html"));
+        fr.src = (window.__KAI_GAS_EXEC_URL__ ? window.__KAI_GAS_EXEC_URL__ + (window.__KAI_GAS_EXEC_URL__.indexOf("?") >= 0 ? "&" : "?") + "page=" + encodeURIComponent(pageId) : (pageId==="organisasi"||pageId==="org"?"organisasi.html":"pages/"+pageId+".html"));
         fr.addEventListener("load", () => setTimeout(ask, 180));
         document.body.appendChild(fr);
       } else {
@@ -1831,11 +1831,11 @@
       if (a === "schema") window.open("https://gio910gerai.vercel.app/api/connectors?sub=stack-file&name=schema.sql", "_blank");
       if (a === "edge") window.open("https://gio910gerai.vercel.app/api/connectors?sub=stack-file&name=gio910-api.ts", "_blank");
       if (a === "vercel") window.open("https://gio910gerai.vercel.app/api/connectors?sub=stack-file&name=vercel.toml", "_blank");
-      if (a === "copyhub") window.open("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/copy-hub.html", "_blank");
+      if (a === "copyhub") window.open("/copy-hub.html", "_blank");
       if (a === "conn") {
         wrap.classList.remove("is-open");
         if (window.__KAI_OPEN_CONNECTORS_HUB__) window.__KAI_OPEN_CONNECTORS_HUB__("connectors");
-        else window.open("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/ekosistem.html#gio-connectors-mount", "_blank");
+        else window.open("/ekosistem.html#gio-connectors-mount", "_blank");
       }
     });
   }

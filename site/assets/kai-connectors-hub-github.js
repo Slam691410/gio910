@@ -57,7 +57,7 @@
       headers,
       body: body !== undefined && method !== "GET" ? JSON.stringify(body) : undefined,
     };
-    const res = await fetch(SUPA_BASE + path, opts);
+    const res = await fetch((/^https?:\/\//i.test(String(path||""))?path:(SUPA_BASE + path)), opts);
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
       const err = new Error(data.error || ("HTTP " + res.status));

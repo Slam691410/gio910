@@ -333,7 +333,7 @@
       headers["x-gio-session"] = tok;
       if (!/gio910-api/i.test(base)) headers["X-Session-Token"] = tok;
     }
-    const r = await fetch(base + path, {
+    const r = await fetch((/^https?:\/\//i.test(String(path||""))?path:(base + path)), {
       method,
       headers,
       body: body !== undefined && method !== "GET" && method !== "DELETE" ? JSON.stringify(body) : undefined,

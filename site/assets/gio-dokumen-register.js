@@ -160,7 +160,7 @@
       '<p class="gio-dok-sub">Failover tiap domain mengikuti rantai T1–T4 di PETA-FAILOVER-GIO910 (83 rantai).</p>' +
       '<div class="gio-dok-max"><table id="gio-dok-t3"><thead><tr><th>Domain</th><th>Rumah SSOT</th><th>Isi</th><th>Status</th></tr></thead><tbody></tbody></table></div>' +
       '</div>' +
-      '<p class="gio-dok-note">Snapshot statis ' + SNAPSHOT_V + ' disertakan sebagai arsip T2 halaman ini: bila DB aauk tak terjangkau (kuota/egress/offline), halaman tetap menampilkan register lengkap dan pil status berubah “snapshot”. Tidak ada tombol login di sini — satu pintu tetap di <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/denah3d.html" style="color:#7fb3ff">denah3d.html</a>.</p>';
+      '<p class="gio-dok-note">Snapshot statis ' + SNAPSHOT_V + ' disertakan sebagai arsip T2 halaman ini: bila DB aauk tak terjangkau (offline), halaman tetap menampilkan register lengkap dan pil status berubah “snapshot”. Tidak ada tombol login di sini — satu pintu tetap di <a href="/denah3d.html" style="color:#7fb3ff">denah3d.html</a>.</p>';
     return sec;
   }
 

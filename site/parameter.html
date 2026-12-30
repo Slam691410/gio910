@@ -1,6 +1,388 @@
 <!doctype html>
 <html lang="id">
-<head>
+<head><script data-gio-snap="1">(function(){
+  "use strict";
+  if (window.__GIO_SNAP_GUARD__) return;
+  var real = window.fetch;
+  if (typeof real !== "function") return;
+  window.__GIO_SNAP_GUARD__ = 1;
+  var SNAP_NAME = "gio-snapshot.json";
+  var state = { d: null, p: null, failAt: 0 };
+
+  function hasHeader(h, name) {
+    if (!h) return false;
+    name = String(name).toLowerCase();
+    try {
+      if (typeof h.get === "function") return !!(h.has ? h.has(name) : h.get(name));
+      if (Object.prototype.toString.call(h) === "[object Array]") {
+        for (var i = 0; i < h.length; i++) { if (String(h[i][0] || "").toLowerCase() === name) return true; }
+        return false;
+      }
+      for (var k in h) { if (String(k).toLowerCase() === name && h[k] !== undefined) return true; }
+    } catch (_) {}
+    return false;
+  }
+
+  function stripQS(u) { return String(u || "").replace(/[?#].*$/, ""); }
+
+  function candidates() {
+    var out = [], seen = {};
+    function add(u) {
+      if (!u) return;
+      var base = stripQS(u);
+      if (base.indexOf(SNAP_NAME) < 0) base = base.replace(/[^\/]+$/, SNAP_NAME);
+      if (seen[base]) return;
+      seen[base] = 1;
+      out.push(base);
+    }
+    try {
+      var sc = document.querySelectorAll('script[src*="assets/"]');
+      for (var i = 0; i < sc.length && i < 8; i++) {
+        var s = stripQS(sc[i].getAttribute("src") || sc[i].src || "");
+        var m = /^(.*\/assets\/)[^\/]+$/.exec(s);
+        if (m) add(m[1] + SNAP_NAME);
+      }
+    } catch (_) {}
+    try {
+      var href = String(location.href || "");
+      var mh = /htmlpreview\.github\.io\/\?https:\/\/github\.com\/Slam691410\/gio910\/blob\/main\/(site|github)\//.exec(href);
+      if (mh) add("https://raw.githack.com/Slam691410/gio910/main/" + mh[1] + "/assets/" + SNAP_NAME);
+    } catch (_) {}
+    try {
+      var dir = stripQS(location.href).replace(/[^\/]*$/, "");
+      add(dir + "assets/" + SNAP_NAME);
+      add(dir + "../assets/" + SNAP_NAME);
+    } catch (_) {}
+    add("https://raw.githack.com/Slam691410/gio910/main/site/assets/" + SNAP_NAME);
+    add("https://slam691410.github.io/gio910/assets/" + SNAP_NAME);
+    add("https://raw.githubusercontent.com/Slam691410/gio910/main/site/assets/" + SNAP_NAME);
+    return out;
+  }
+
+  function loadSeq(list, idx) {
+    if (idx >= list.length) return Promise.resolve(null);
+    var u = list[idx];
+    var pr;
+    try { pr = real(u, { cache: "force-cache", headers: { Accept: "application/json" } }); }
+    catch (_) { return loadSeq(list, idx + 1); }
+    return Promise.resolve(pr).then(function (r) {
+      if (!r || !r.ok) return loadSeq(list, idx + 1);
+      return Promise.resolve(r.json()).catch(function () { return null; }).then(function (j) {
+        if (j && j.responses && typeof j.responses === "object") return j;
+        return loadSeq(list, idx + 1);
+      });
+    }, function () { return loadSeq(list, idx + 1); });
+  }
+
+  function snapReady() {
+    if (state.d) return Promise.resolve(state.d);
+    if (state.p) return state.p;
+    if (state.failAt && Date.now() - state.failAt < 20000) return Promise.resolve(null);
+    state.p = loadSeq(candidates(), 0).then(function (d) {
+      state.p = null;
+      if (d) { state.d = d; state.failAt = 0; } else { state.failAt = Date.now(); }
+      return d;
+    }, function () { state.p = null; state.failAt = Date.now(); return null; });
+    return state.p;
+  }
+
+  function snapRes(v) {
+    return {
+      ok: true, status: 200, statusText: "OK (snapshot)", __gioSnapshot: true,
+      headers: { get: function (k) { return String(k || "").toLowerCase() === "content-type" ? "application/json" : null; } },
+      json: function () { return Promise.resolve(v); },
+      text: function () { return Promise.resolve(JSON.stringify(v)); },
+      clone: function () { return this; }
+    };
+  }
+
+  function rewriteErr(e) {
+    try {
+      if (e && typeof e.message === "string" && /Failed to fetch|NetworkError|Load failed|Request is not defined|fetch failed/i.test(e.message)) {
+        e.message = "Server data belum bisa dihubungi dari perangkat ini. Periksa koneksi lalu coba lagi.";
+      }
+    } catch (_) {}
+    return e;
+  }
+
+  function rows(R, key, sub) {
+    try {
+      var o = R[key];
+      if (!o) return [];
+      if (Array.isArray(o)) return o;
+      if (sub && Array.isArray(o[sub])) return o[sub];
+      for (var k in o) { if (Array.isArray(o[k])) return o[k]; }
+    } catch (_) {}
+    return [];
+  }
+
+  function mCash(r) {
+    if (!r) return r;
+    return {
+      ID: r.code || r.id, _uuid: r.id,
+      Tanggal: r.tx_date || String(r.created_at || "").slice(0, 10),
+      Jenis: r.kind || "Masuk", Kategori: r.coa || "", coa: r.coa || "",
+      Nominal: Number(r.amount || 0), Keterangan: r.note || "", Oleh: r.created_by_name || "",
+      Status: r.status || "Draft", Rekonsiliasi: r.reconciliation || "Belum",
+      entitas: r.entity || "PT HOLDING (induk)", lampiran: r.attachment || "",
+      periode: r.period || "", dibuatOleh: r.created_by || "", disetujuiOleh: r.approved_by || ""
+    };
+  }
+
+  function mIntake(r) {
+    if (!r) return r;
+    return {
+      ID: r.code || r.id, _uuid: r.id, Judul: r.title || "", Kategori: r.category || "Investasi",
+      Nilai: Number(r.amount || 0), Unit: r.unit || "", Pengaju: r.submitter_name || "",
+      PengajuID: r.submitter_id || "", Status: r.status || "Masuk", Riwayat: r.history || "",
+      TanggalBuat: r.created_date || "", tenggat: r.due_date || "",
+      lampiran: Array.isArray(r.attachments) ? r.attachments : [],
+      dasarPersetujuan: r.approval_basis || "", entitas: r.entity || "PT HOLDING (induk)"
+    };
+  }
+
+  function mAbsen(r) {
+    if (!r) return r;
+    var dist = r.distance_m != null ? Number(r.distance_m) : null;
+    var isOut = !!(r.outside_office || (dist != null && dist > 300) ||
+      (r.work_mode && r.work_mode !== "WFO Kantor Pusat") ||
+      /luar kantor|remote|wfh|dinas|lapangan/i.test(String(r.location || "")));
+    return {
+      ID: r.code || r.id, _uuid: r.id, Tanggal: r.att_date || "", Jam: r.att_time || "",
+      Nama: r.employee_name || "", UserID: r.user_code || r.user_id || "", Jenis: r.kind || "in",
+      Lokasi: r.location || "", LocationNote: r.location_note || "",
+      WorkMode: r.work_mode || (isOut ? "Luar Kantor / Remote" : "WFO Kantor Pusat"),
+      OutsideOffice: isOut, Lat: r.lat, Lng: r.lng, JarakMeter: dist,
+      FaceDigest: r.face_digest || "",
+      LivenessScore: r.liveness_score != null ? Number(r.liveness_score) : null,
+      SecondFactorType: r.second_factor_type || "", VoicePhrase: r.voice_phrase || "",
+      Metode: r.method || "", StatusVerifikasi: r.status || "Menunggu", DiverifikasiOleh: r.verified_by || ""
+    };
+  }
+
+  function mAudit(r) {
+    if (!r) return r;
+    var oldS = r.old_value != null ? (typeof r.old_value === "string" ? r.old_value : JSON.stringify(r.old_value)) : "";
+    var newS = r.new_value != null ? (typeof r.new_value === "string" ? r.new_value : JSON.stringify(r.new_value)) : "";
+    return {
+      Waktu: r.created_at || "",
+      Siapa: r.actor_name || (r.metadata && r.metadata.actor_name) || r.user_id || "Sistem",
+      Aksi: r.action || "", Modul: r.entity_type || "",
+      objekId: r.entity_id || (r.metadata && r.metadata.entity_ref) || "",
+      nilaiLama: oldS, nilaiBaru: newS, Sebelum: oldS, Sesudah: newS,
+      prevHash: r.hash_prev || "", hash: r.hash_curr || ""
+    };
+  }
+
+  function mDoc(r) {
+    if (!r) return r;
+    var o = {};
+    for (var k in r) o[k] = r[k];
+    o.ID = r.id || r.code || r.ID || r.title || "";
+    o.Judul = r.title || "";
+    o.Jenis = r.document_type || "";
+    o.Kategori = r.category || "";
+    o.Entitas = r.entity_code || "";
+    o.Klasifikasi = r.confidentiality || "";
+    o.Oleh = r.author_name || r.entity_code || "";
+    o.Tanggal = r.updated_at || r.created_at || "";
+    o.Isi = r.summary || r.content || ("Klasifikasi: " + (r.confidentiality || "-") + " \u00b7 Kategori: " + (r.category || "-"));
+    return o;
+  }
+
+  function sysStatus(d, R) {
+    var ss = R["system-status"] && R["system-status"].status;
+    var fs = R["finance/summary"] || {};
+    return {
+      ok: true,
+      mode: "snapshot-statistik",
+      ditarik: (ss && ss.ditarik) || (d.__meta && d.__meta.ditarik) || null,
+      tables: {
+        pengguna: rows(R, "karyawan", "karyawan").length,
+        tugas: rows(R, "tugas", "tugas").length,
+        intake: rows(R, "intake", "intake").length,
+        keuangan: rows(R, "keuangan", "kas").length,
+        absen: rows(R, "absen", "absensi").length,
+        dokumen: rows(R, "documents", "documents").length,
+        audit: rows(R, "audit-trail", "audit").length
+      },
+      timezone: "Asia/Jakarta (WIB)",
+      activeSessions: 0,
+      closedPeriods: fs.closedPeriods || [],
+      coaCount: (fs.coa || []).length,
+      storagePath: "assets/" + SNAP_NAME
+    };
+  }
+
+  function dashboardOf(R) {
+    var tg = rows(R, "tugas", "tugas"), ik = rows(R, "intake", "intake");
+    var dk = rows(R, "documents", "documents"), au = rows(R, "audit-trail", "audit");
+    var ab = rows(R, "absen", "absensi");
+    var fs = (R["finance/summary"] && R["finance/summary"].totals) || {};
+    var done = 0, antre = 0, menunggu = 0;
+    for (var i = 0; i < tg.length; i++) { if (/selesai|done/i.test(String(tg[i].status || tg[i].Status || ""))) done++; }
+    for (var j = 0; j < ik.length; j++) { if (/masuk|direview|perlu info/i.test(String(ik[j].status || ""))) antre++; }
+    for (var m = 0; m < ab.length; m++) { if (/menunggu/i.test(String(ab[m].status || ""))) menunggu++; }
+    return {
+      antrean: antre, totalIntake: ik.length, tugasSelesai: done, totalTugas: tg.length,
+      saldoKas: Number(fs.kas1101 || 0), totalMasuk: Number(fs.pendapatanOperasional || 0),
+      totalKeluar: Number(fs.bebanOperasional || 0), biayaBulanIni: 0,
+      dcptTarget: 1462200000, entitasAktif: 7, dokumen: dk.length, absenMenunggu: menunggu,
+      auditTerakhir: au.slice(0, 8).map(mAudit),
+      financeSummary: R["finance/summary"] || null, terbatas: false
+    };
+  }
+
+  function configRowsOf(d) {
+    var cf = d.__rest__ && d.__rest__.configurations;
+    if (cf && typeof cf === "object") {
+      var out = [];
+      for (var k in cf) out.push({ key: k, value: cf[k], category: null });
+      if (out.length) return out;
+    }
+    return (d.responses && d.responses.config && d.responses.config.configs) || [];
+  }
+
+  function cfgByQuery(cf, q) {
+    var m = /(?:^|&)key=eq\.([^&]+)/.exec(q);
+    if (m) {
+      var key = decodeURIComponent(m[1]);
+      if (cf[key] === undefined) return undefined;
+      return [{ key: key, value: cf[key] }];
+    }
+    m = /(?:^|&)key=in\.\(([^)]*)\)/.exec(q);
+    if (m) {
+      var out = [], ks = m[1].split(",");
+      for (var i = 0; i < ks.length; i++) {
+        var kk = decodeURIComponent(ks[i].trim());
+        if (cf[kk] !== undefined) out.push({ key: kk, value: cf[kk] });
+      }
+      return out.length ? out : undefined;
+    }
+    return undefined;
+  }
+
+  function qp(q, name) {
+    var re = new RegExp("(?:^|&)" + name + "=([^&]*)");
+    var m = re.exec(q || "");
+    return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : "";
+  }
+
+  function route(p, R, d, apiKey) {
+    function A(key) { return R[key]; }
+    if (p === "tugas") { var tg = rows(R, "tugas", "tugas"); return apiKey ? { success: true, tugas: tg } : tg; }
+    if (p === "keuangan") { var ks = rows(R, "keuangan", "kas"); return apiKey ? { kas: ks } : ks.map(mCash); }
+    if (p === "intake") { var ik = rows(R, "intake", "intake"); return apiKey ? { intake: ik } : ik.map(mIntake); }
+    if (p === "absen") { var ab = rows(R, "absen", "absensi"); return apiKey ? { absensi: ab } : ab.map(mAbsen); }
+    if (p === "attendance/live") return A("attendance/live");
+    if (p === "documents") return { success: true, documents: rows(R, "documents", "documents").map(mDoc) };
+    if (p === "dokumen") return rows(R, "documents", "documents").map(mDoc);
+    if (p === "audit-trail") return { audit: rows(R, "audit-trail", "audit") };
+    if (p === "audit") return rows(R, "audit-trail", "audit").map(mAudit);
+    if (p === "audit/verify") return A("audit/verify");
+    if (p === "audit/denials") return A("audit/denials");
+    if (p === "karyawan") return { karyawan: rows(R, "karyawan", "karyawan") };
+    if (p === "pengguna") { var kr = rows(R, "karyawan", "karyawan"); return apiKey ? { karyawan: kr } : kr; }
+    if (p === "auth/profiles") { var pf = rows(R, "auth/profiles", "profiles"); return apiKey ? { profiles: pf } : pf; }
+    // Jangan pernah menyamaratakan sesi: auth/me tetap memakai server asli.
+    if (p === "auth/me") return undefined;
+    if (p === "media") return A("media");
+    if (p === "health") return A("health");
+    if (p === "system-status") return { status: sysStatus(d, R) };
+    if (p === "system/status") return sysStatus(d, R);
+    if (p === "dashboard") return dashboardOf(R);
+    if (p === "config") return { configs: configRowsOf(d) };
+    if (p === "finance/summary") {
+      var fs = A("finance/summary");
+      if (!fs) return undefined;
+      var w = {};
+      for (var c in fs) w[c] = fs[c];
+      w.summary = fs;
+      return w;
+    }
+    if (p === "finance/journals" || p === "finance/pajak" || p === "finance/payroll" ||
+        p === "finance/deposits" || p === "finance/procurement" || p === "finance/tagihan") return A(p);
+    if (p === "copyhub/orders" || p === "copyhub/blog" || p === "copyhub/config" || p === "copyhub/params") return A(p);
+    if (p === "connectors" || p === "agents" || p === "crm" || p === "facility" || p === "registers" ||
+        p === "seo/inquiries" || p === "blockchain/overview" || p === "integrations/overview" ||
+        p === "holding/catalog" || p === "holding/portfolio" || p === "kyc/list" || p === "kyc/me") return A(p);
+    if (p === "live-overview" || p === "live_overview") return A("live-overview");
+    if (p === "absen/challenge") return undefined;
+    if (A(p) !== undefined && p.indexOf("/") < 0) return A(p);
+    if (A(p.replace(/_/g, "-")) !== undefined) return A(p.replace(/_/g, "-"));
+    return undefined;
+  }
+
+  function lookup(d, url, apiKey) {
+    if (!d || !d.responses) return undefined;
+    var R = d.responses, REST = d.__rest__ || {};
+    var s = String(url || "");
+    var h = s.indexOf("#"); if (h > -1) s = s.slice(0, h);
+    var q = "", qi = s.indexOf("?");
+    if (qi > -1) { q = s.slice(qi + 1); s = s.slice(0, qi); }
+    var p = s;
+    var ir = p.indexOf("/rest/v1/");
+    if (ir > -1) {
+      var tbl = p.slice(ir + 9).split("/")[0];
+      var alias = { dokumen: "documents", audit: "audit-trail", pengguna: "karyawan" };
+      if (alias[tbl]) tbl = alias[tbl];
+      if (tbl === "configurations") return cfgByQuery(REST.configurations || {}, q);
+      if (tbl === "gio_live_facts") return REST.gio_live_facts || (R["__facts__"] && R["__facts__"][0] ? [{ facts: R["__facts__"][0].facts || R["__facts__"][0] }] : undefined);
+      if (tbl === "ai_agent_definitions") return REST.ai_agent_definitions;
+      if (tbl === "documents") { var dl = rows(R, "documents", "documents"); return dl.length ? dl.map(mDoc) : undefined; }
+      if (REST[tbl] !== undefined) return REST[tbl];
+      if (R[tbl] !== undefined) {
+        var rv = R[tbl];
+        if (Array.isArray(rv)) return rv;
+        if (rv && typeof rv === "object") {
+          for (var rk in rv) { if (Array.isArray(rv[rk])) return rv[rk]; }
+        }
+      }
+      return undefined;
+    }
+    var i = p.indexOf("/functions/v1/gio910-api");
+    if (i > -1) p = p.slice(i + 24);
+    i = p.indexOf("/api/");
+    if (i > -1) p = p.slice(i + 5);
+    else if (p.indexOf("/api") === 0) p = p.slice(4);
+    p = p.replace(/^\/+|\/+$/g, "");
+    if (!p) return undefined;
+    if (p === "hub" || p.indexOf("hub/") === 0) {
+      var sc = qp(q, "scope"), pt = qp(q, "path");
+      if (!sc && p.indexOf("hub/") === 0) { var rest2 = p.slice(4); var sl = rest2.indexOf("/"); if (sl > -1) { sc = rest2.slice(0, sl); pt = rest2.slice(sl + 1); } else { sc = rest2; pt = ""; } }
+      if (sc) p = pt ? (sc + "/" + pt) : sc;
+    }
+    return route(p, R, d, apiKey);
+  }
+
+  window.fetch = function (input, init) {
+    var self = this, args = arguments;
+    var url = typeof input === "string" ? input : ((input && input.url) || "");
+    var method = String((init && init.method) || (input && input.method) || "GET").toUpperCase();
+    if (method !== "GET" || !url) return real.apply(self, args);
+    var apiKey = hasHeader(init && init.headers, "apikey");
+    var pr;
+    try { pr = real.apply(self, args); } catch (e0) { pr = Promise.reject(e0); }
+    return pr.then(function (r) {
+      if (r && r.ok) return r;
+      return snapReady().then(function (d) {
+        var v = lookup(d, url, apiKey);
+        if (v === undefined || v === null) return r;
+        return snapRes(v);
+      }, function () { return r; });
+    }, function (e) {
+      return snapReady().then(function (d) {
+        var v = lookup(d, url, apiKey);
+        if (v !== undefined && v !== null) return snapRes(v);
+        throw rewriteErr(e);
+      }, function () { throw rewriteErr(e); });
+    });
+  };
+
+  window.__gioSnapLookup = function (url, apiKey) { return lookup(state.d, url, apiKey !== false); };
+  window.__GIO_SNAP_STATE__ = state;
+  snapReady();
+})();</script>
 <!--gio-speech-v1--><script>(function(){"use strict";
 if(window.__GIO_SPEECH__)return;window.__GIO_SPEECH__=1;
 var RULES=[
@@ -196,8 +578,8 @@ try{
       <button id="gioGateOnboardBtn" type="button" style="width:100%;margin-top:8px;padding:9px;border-radius:9px;border:1px solid #2b4370;background:#13203b;color:#cbd5e1;font-weight:700;font-size:12px;cursor:pointer">🪪 Belum Daftar KTP/KIA/Paspor? Aktivasi Awal e-KYC →</button>
       <div id="gioGateMsg" style="margin-top:10px;font-size:12px;color:#fda4af"></div>
       <div style="margin-top:14px;padding-top:12px;border-top:1px solid #1e293b;display:flex;justify-content:space-between;font-size:12px">
-        <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/gerai.html" style="color:#7dd3fc;text-decoration:none">🛍️ Toko Publik PT Gerai</a>
-        <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/karir.html" style="color:#93a6c8;text-decoration:none">💼 Karir &amp; Publik</a>
+        <a href="/gerai.html" style="color:#7dd3fc;text-decoration:none">🛍️ Toko Publik PT Gerai</a>
+        <a href="/karir.html" style="color:#93a6c8;text-decoration:none">💼 Karir &amp; Publik</a>
       </div>
     </div>`;
     document.body.appendChild(div);
@@ -236,14 +618,14 @@ try{
       <span class="badge ok">RCOS v8.4</span>
     </div>
     <div class="navlinks">
-      <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/portal.html">Portal</a>
-      <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/rcos.html">RCOS</a>
-      <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/investasi.html">Investasi</a>
-      <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/pos.html">🧾 Multi-Outlet POS v8.4</a><a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/gerai.html">🛍️ Toko Publik</a>
-      <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/karir.html">Karir &amp; Trading Sim</a>
-      <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/parameter.html" class="active">Parameter</a>
-      <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/ekosistem.html">Ekosistem</a>
-      <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/copy-hub.html">Copy Hub</a>
+      <a href="/portal.html">Portal</a>
+      <a href="/rcos.html">RCOS</a>
+      <a href="/investasi.html">Investasi</a>
+      <a href="/pos.html">🧾 Multi-Outlet POS v8.4</a><a href="/gerai.html">🛍️ Toko Publik</a>
+      <a href="/karir.html">Karir &amp; Trading Sim</a>
+      <a href="/parameter.html" class="active">Parameter</a>
+      <a href="/ekosistem.html">Ekosistem</a>
+      <a href="/copy-hub.html">Copy Hub</a>
     </div>
     <div id="authArea" style="display:flex;gap:8px;align-items:center">
       <span id="authStatus" class="badge warn">Belum 🛡️ Masuk Biometrik</span>
@@ -378,7 +760,7 @@ try{
             <h2 style="margin:0">Kuota Lowongan Tersedia per Divisi (25 Divisi GIO910)</h2>
             <p style="margin:4px 0 0;color:var(--muted);font-size:12.5px">Digunakan real-time oleh mesin penempatan <code>/karir.html</code>. Jika kuota divisi #1 penuh (0 tersisa), kandidat masuk Waitlist #1 dan otomatis diarahkan ke divisi cocok terbuka.</p>
           </div>
-          <a class="btn ok" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/karir.html">🎯 Buka Portal Karir &amp; Trading Sim</a>
+          <a class="btn ok" href="/karir.html">🎯 Buka Portal Karir &amp; Trading Sim</a>
         </div>
         <div class="tblwrap">
           <table>
@@ -1554,18 +1936,18 @@ try{
 
         const envEntries = Object.entries(gw.shared_env_wired || {});
         const envTrue = envEntries.filter(([, v]) => v).length;
-        document.getElementById("kEnv").textContent = envTrue + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html" + envEntries.length + " Aktif";
+        document.getElementById("kEnv").textContent = envTrue + "/" + envEntries.length + " Aktif";
         document.getElementById("kRel").textContent = gw.engine || "v8.4";
         document.getElementById("kCfg").textContent = (ov.configs || []).length + " Kunci";
         const es = ov.employee_credit_summary || {};
-        document.getElementById("kEmp").textContent = (es.eligible || 0) + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html" + (es.total_employees || 0);
+        document.getElementById("kEmp").textContent = (es.eligible || 0) + "/" + (es.total_employees || 0);
         document.getElementById("kEmpSub").textContent = "Total plafon: " + fmtRp(es.total_credit_pool_idr);
         const qs = ov.recruitment_quota_summary || {};
         document.getElementById("kQuota").textContent = (qs.total_open_seats || 0) + " Kursi";
         document.getElementById("kQuotaSub").textContent = (qs.open_divisions || 0) + " divisi buka · " + (qs.waitlist_divisions || 0) + " waitlist";
         const totalProd = Object.values(ov.catalog_by_type || {}).reduce((a, b) => a + Number(b), 0);
         document.getElementById("kCat").textContent = totalProd + " Produk";
-        document.getElementById("kConnSub").textContent = (ov.connectors || []).filter((c) => c.arena_status === "on").length + "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html" + (ov.connectors || []).length + " konektor aktif";
+        document.getElementById("kConnSub").textContent = (ov.connectors || []).filter((c) => c.arena_status === "on").length + "/" + (ov.connectors || []).length + " konektor aktif";
 
         renderGateway(gw);
         renderConfigs();
@@ -2131,7 +2513,7 @@ try{
                 <td>
                   <span class="badge vio">${stageLabels[c.stage] || esc(c.stage)}</span>
                   ${c.recommended_division ? `<div style="font-size:11px;color:#6ee7b7;margin-top:3px">Tujuan Rotasi: <b>${esc(c.recommended_division)}</b></div>` : ""}
-                  ${c.karir_retest_required ? `<div style="margin-top:4px"><a class="btn sm pri" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/karir.html" target="_blank">🎯 Uji Penempatan /karir.html</a></div>` : ""}
+                  ${c.karir_retest_required ? `<div style="margin-top:4px"><a class="btn sm pri" href="/karir.html" target="_blank">🎯 Uji Penempatan /karir.html</a></div>` : ""}
                 </td>
                 <td style="font-size:11.5px">
                   ${(Array.isArray(c.pip_targets) ? c.pip_targets : []).map((t) => `<div>• ${esc(t)}</div>`).join("") || "-"}
@@ -2212,7 +2594,7 @@ try{
             ` : ""}
             ${rotHtml}
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-              ${dg.karir_retest_required ? '<a class="btn pri sm" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/karir.html" target="_blank">🎯 Jalankan Uji Rotasi Internal di /karir.html →</a>' : ""}
+              ${dg.karir_retest_required ? '<a class="btn pri sm" href="/karir.html" target="_blank">🎯 Jalankan Uji Rotasi Internal di /karir.html →</a>' : ""}
               <button class="btn ok sm" onclick="prefillCaseFromDiagnosis()">📝 Salin Hasil ke Form Kasus Kinerja/PIP</button>
             </div>
           </div>
@@ -2916,7 +3298,7 @@ try{
     }
 
     function submitEntProcurement() {
-      entPostAdmin("https://raw.githack.com/Slam691410/gio910/main/site/admin/procurement", {
+      entPostAdmin("/admin/procurement", {
         entity_code: document.getElementById("prEnt").value,
         vendor_name: document.getElementById("prVendor").value.trim(),
         item_summary: document.getElementById("prItem").value.trim(),
@@ -2930,7 +3312,7 @@ try{
     }
 
     function submitEntContract() {
-      entPostAdmin("https://raw.githack.com/Slam691410/gio910/main/site/admin/contract", {
+      entPostAdmin("/admin/contract", {
         entity_code: document.getElementById("clmEnt").value,
         contract_type: document.getElementById("clmType").value,
         counterparty_name: document.getElementById("clmParty").value.trim(),
@@ -2943,7 +3325,7 @@ try{
     }
 
     function submitEntInterco() {
-      entPostAdmin("https://raw.githack.com/Slam691410/gio910/main/site/admin/intercompany", {
+      entPostAdmin("/admin/intercompany", {
         provider_entity: document.getElementById("icProv").value,
         recipient_entity: document.getElementById("icRec").value,
         service_or_loan_type: document.getElementById("icType").value.trim(),
@@ -2953,7 +3335,7 @@ try{
     }
 
     function submitEntCrm() {
-      entPostAdmin("https://raw.githack.com/Slam691410/gio910/main/site/admin/crm", {
+      entPostAdmin("/admin/crm", {
         entity_code: document.getElementById("crmEnt").value,
         channel: document.getElementById("crmChan").value,
         prospect_name: document.getElementById("crmName").value.trim(),
@@ -2965,7 +3347,7 @@ try{
     }
 
     function entUpdateStatus(target, code, status) {
-      entPostAdmin("https://raw.githack.com/Slam691410/gio910/main/site/admin/status-update", { target, code, status }, `Status ${code} diperbarui menjadi ${status}`);
+      entPostAdmin("/admin/status-update", { target, code, status }, `Status ${code} diperbarui menjadi ${status}`);
     }
 
     const _origEntLoadAll = typeof loadAll === "function" ? loadAll : null;
@@ -3181,7 +3563,7 @@ try{
     }
 
     function submitCorpRnd() {
-      corpPostAdmin("https://raw.githack.com/Slam691410/gio910/main/site/admin/rnd", {
+      corpPostAdmin("/admin/rnd", {
         entity_code: document.getElementById("rdEnt").value,
         category: document.getElementById("rdCat").value,
         title: document.getElementById("rdTitle").value.trim(),
@@ -3194,7 +3576,7 @@ try{
     }
 
     function submitCorpLegal() {
-      corpPostAdmin("https://raw.githack.com/Slam691410/gio910/main/site/admin/legal", {
+      corpPostAdmin("/admin/legal", {
         entity_code: document.getElementById("lgEnt").value,
         matter_type: document.getElementById("lgType").value,
         title: document.getElementById("lgTitle").value.trim(),
@@ -3206,7 +3588,7 @@ try{
     }
 
     function submitCorpCx() {
-      corpPostAdmin("https://raw.githack.com/Slam691410/gio910/main/site/admin/cx", {
+      corpPostAdmin("/admin/cx", {
         entity_code: document.getElementById("cxEnt").value,
         channel: document.getElementById("cxChan").value,
         issue_category: document.getElementById("cxCat").value,
@@ -3218,7 +3600,7 @@ try{
     }
 
     function submitCorpVendor() {
-      corpPostAdmin("https://raw.githack.com/Slam691410/gio910/main/site/admin/vendor", {
+      corpPostAdmin("/admin/vendor", {
         entity_code: document.getElementById("vnEnt").value,
         vendor_name: document.getElementById("vnName").value.trim(),
         supply_category: document.getElementById("vnCat").value.trim(),
@@ -3231,7 +3613,7 @@ try{
     }
 
     function corpUpdateStatus(target, code, status) {
-      corpPostAdmin("https://raw.githack.com/Slam691410/gio910/main/site/admin/status-update", { target, code, status }, `Status ${code} diperbarui menjadi ${status}`);
+      corpPostAdmin("/admin/status-update", { target, code, status }, `Status ${code} diperbarui menjadi ${status}`);
     }
 
     const _origCorpLoadAll = typeof loadAll === "function" ? loadAll : null;
@@ -3560,8 +3942,8 @@ try{
       <p style="margin:0;font-size:12.5px;color:#9ca3af">Perubahan kuorum, batas risiko investasi, dan kebijakan lintas PT disahkan melalui proposal DAO agar terdokumentasi di Audit Chain.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:8px">
-      <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/dao/hybrid/dao-hybrid-widget.html?entity=ENT-HOLD" style="padding:8px 13px;border-radius:10px;background:#2563eb;color:#fff;text-decoration:none;font-size:12.5px;font-weight:600">🗳️ Usul Ubah Parameter (Hybrid)</a>
-      <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/dao/full/dao-full-console.html?entity=ENT-HOLD" style="padding:8px 13px;border-radius:10px;background:#7c3aed;color:#fff;text-decoration:none;font-size:12.5px;font-weight:600">⛓️ Registri &amp; Kuorum (Full DAO)</a>
+      <a href="/dao/hybrid/dao-hybrid-widget.html?entity=ENT-HOLD" style="padding:8px 13px;border-radius:10px;background:#2563eb;color:#fff;text-decoration:none;font-size:12.5px;font-weight:600">🗳️ Usul Ubah Parameter (Hybrid)</a>
+      <a href="/dao/full/dao-full-console.html?entity=ENT-HOLD" style="padding:8px 13px;border-radius:10px;background:#7c3aed;color:#fff;text-decoration:none;font-size:12.5px;font-weight:600">⛓️ Registri &amp; Kuorum (Full DAO)</a>
     </div>
   </div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;font-size:12px">
@@ -3587,7 +3969,7 @@ try{
   function brEsc(v){
     return String(v == null ? "" : v)
       .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
-      .replace(/"https://raw.githack.com/Slam691410/gio910/main/site/g,"&quot;").replace(/'/g,"&#39;");
+      .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
   }
   function brIdr(n){
     return "Rp " + Math.round(Number(n || 0)).toLocaleString("id-ID");
@@ -3731,7 +4113,7 @@ try{
 
   async function loadBrandSuite(){
     try {
-      const d = await brFetch("https://raw.githack.com/Slam691410/gio910/main/site/overview");
+      const d = await brFetch("/overview");
       if (d && d.ok) renderBrand(d);
     } catch(e) {
       console.warn("Brand suite load err:", e);
@@ -3765,7 +4147,7 @@ try{
     const out = document.getElementById("br-ba-result");
     if (out) out.innerHTML = `<span style="color:#94a3b8;">Menghitung skor objektif &amp; klausa moralitas...</span>`;
     try {
-      const r = await brFetch("https://raw.githack.com/Slam691410/gio910/main/site/screen-ambassador", { method: "POST", body: JSON.stringify(payload) });
+      const r = await brFetch("/screen-ambassador", { method: "POST", body: JSON.stringify(payload) });
       if (!r || !r.ok) { if (out) out.textContent = "Gagal: " + (r?.error || "error"); return; }
       const s = r.screening;
       const col = s.verdict === "APPROVE_FLAGSHIP_BA" ? "#34d399" : (s.verdict === "PILOT_TRIAL_CAMPAIGN" ? "#facc15" : "#f87171");
@@ -3790,7 +4172,7 @@ try{
     if (!payload.ambassador_name.trim()) { brMsg("br-ba-msg", "Nama BA/KOL wajib diisi.", false); return; }
     brMsg("br-ba-msg", "Menyimpan kandidat BA/KOL ke database...", true);
     try {
-      const r = await brFetch("https://raw.githack.com/Slam691410/gio910/main/site/admin/ambassador", { method: "POST", body: JSON.stringify(payload) });
+      const r = await brFetch("/admin/ambassador", { method: "POST", body: JSON.stringify(payload) });
       if (!r || !r.ok) { brMsg("br-ba-msg", r?.error || "Gagal menyimpan (pastikan login SSO Pemilik/Manajemen).", false); return; }
       brMsg("br-ba-msg", "Tersimpan: " + r.ambassador.ba_code + " (" + r.ambassador.status + ")", true);
       loadBrandSuite();
@@ -3802,7 +4184,7 @@ try{
   window.brFreezeBA = async function(code){
     if (!confirm("Aktifkan Scandal Kill-Switch 2 Jam untuk " + code + "? Semua materi iklan & tautan afiliasi akan ditandai BEKU.")) return;
     try {
-      const r = await brFetch("https://raw.githack.com/Slam691410/gio910/main/site/admin/ba-killswitch", { method: "POST", body: JSON.stringify({ ba_code: code, status: "frozen_scandal_killswitch" }) });
+      const r = await brFetch("/admin/ba-killswitch", { method: "POST", body: JSON.stringify({ ba_code: code, status: "frozen_scandal_killswitch" }) });
       if (!r || !r.ok) { alert(r?.error || "Gagal (login SSO Pemilik/Manajemen diperlukan)."); return; }
       loadBrandSuite();
     } catch(e) { alert("Error: " + e.message); }
@@ -3814,7 +4196,7 @@ try{
     const out = document.getElementById("br-aud-result");
     if (!text.trim()) { if (out) out.innerHTML = `<span style="color:#facc15;">Masukkan draf caption, press release, teks kemasan, atau skrip BA terlebih dahulu.</span>`; return; }
     try {
-      const r = await brFetch("https://raw.githack.com/Slam691410/gio910/main/site/audit-brand-copy", { method: "POST", body: JSON.stringify({ brand_layer: layer, text }) });
+      const r = await brFetch("/audit-brand-copy", { method: "POST", body: JSON.stringify({ brand_layer: layer, text }) });
       if (!r || !r.ok) return;
       const a = r.audit;
       const col = a.brand_safety_score >= 90 ? "#34d399" : (a.brand_safety_score >= 70 ? "#facc15" : "#f87171");

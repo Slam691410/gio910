@@ -43,7 +43,7 @@
       h["Authorization"] = "Bearer " + k;
     }
     if (token && UUID_RE.test(token)) h["x-gio-session"] = token;
-    const res = await fetch(activeApiBase() + path, {
+    const res = await fetch((/^https?:\/\//i.test(String(path||""))?path:(activeApiBase() + path)), {
       method,
       headers: h,
       body: body !== undefined && method !== "GET" ? JSON.stringify(body) : undefined,
@@ -135,7 +135,7 @@
       `</div>`;
     box.querySelector("#hub-open-conn-btn")?.addEventListener("click", () => {
       if (window.__KAI_OPEN_CONNECTORS_HUB__) window.__KAI_OPEN_CONNECTORS_HUB__("connectors");
-      else window.open("https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/ekosistem.html#gio-connectors-mount", "_blank");
+      else window.open("/ekosistem.html#gio-connectors-mount", "_blank");
     });
   }
 
