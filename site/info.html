@@ -1,9 +1,391 @@
-<!--gio-rw-v10--><script>(function(){"use strict";var B="https://raw.githack.com/Slam691410/gio910/main/site/";var H="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site";function tail(p){var s=p.split("#")[0],q=s.indexOf("?");var pq=q>-1?s.slice(0,q):s,tq=q>-1?s.slice(q):"";var h=p.slice(s.length);if(pq==="/")return H+"/index.html"+tq+h;if(pq.slice(-1)==="/")return H+pq+"index.html"+tq+h;if(/\.html?$/.test(pq))return H+pq+tq+h;return B+pq.slice(1)+tq+h}function rp(u){if(!u)return null;var mk=/^https?:\/\/kendali\.gio910\.biz\.id(\/.*)?$/.exec(u);if(mk){var hp=mk[1]||"/",hi=hp.indexOf("#");return H+"/kendali.html"+(hi>-1?hp.slice(hi):"")}var ma=/^https?:\/\/analisa\.gio910\.biz\.id(\/.*)?$/.exec(u);if(ma){var ap=ma[1]||"/";return H+(ap.indexOf("portofolio")>-1?"/investasi.html":"/gerai.html")}var m=/^(?:https?:)?\/\/(?:www\.)?gio910\.biz\.id(\/.*)?$/.exec(u);if(!m)m=/^https:\/\/raw\.githubusercontent\.com\/Slam691410\/gio910\/(?:main|HEAD)\/(?:site|github)(\/.*)?$/.exec(u);if(!m)m=/^https:\/\/(?:raw\.|rawcdn\.)?githack\.com\/Slam691410\/gio910\/main\/site(\/.*)?$/.exec(u);if(!m)m=/^https:\/\/github\.com\/Slam691410\/gio910\/blob\/(?:main|HEAD)\/(?:site|github)(\/.*)?$/.exec(u);if(!m)return null;return tail(m[1]||"/")}function cand(u){var r=rp(u);if(r!==null)return r;if(!u||u.charAt(0)==="#"||/^[a-z][a-z0-9+.-]*:/i.test(u))return null;if(u.indexOf("//")===0)return null;var p=u.replace(/^(?:\.\.\/|\.\/)+/,"");if(p.charAt(0)==="/")p=p.slice(1);if(!p)return null;return tail("/"+p)}function fv(u){if(!u||typeof u!=="string")return u;if(u.indexOf(H)===0)return B+u.slice(H.length).replace(/^\//,"");var mk=/^https?:\/\/kendali\.gio910\.biz\.id(\/.*)?$/.exec(u);if(mk)return B+"kendali.html";var ma=/^https?:\/\/analisa\.gio910\.biz\.id(\/.*)?$/.exec(u);if(ma)return B+(((ma[1]||"/").indexOf("portofolio")>-1)?"investasi.html":"gerai.html");var m=/^(?:https?:)?\/\/(?:www\.)?gio910\.biz\.id(\/.*)?$/.exec(u);var p=null;if(m)p=m[1]||"/";else{var h=/^https:\/\/raw\.githubusercontent\.com\/Slam691410\/gio910\/(?:main|HEAD)\/(?:site|github)(\/.*)?$/.exec(u);if(h)p=h[1]||"/"}if(/^[a-z][a-z0-9+.-]*:/i.test(u)&&!m&&!p)return u;if(u.indexOf("//")===0&&!m&&!p)return u;if(p===null){p=u.replace(/^(?:\.\.\/|\.\/)+/,"");if(p.charAt(0)==="/")p=p.slice(1)}if(!p||p.charAt(0)==="#")return u;if(p.indexOf("api/")===0)return "https://gio910gerai.vercel.app/"+p;return B+p}function fix(n){if(!n)return;if(n.nodeType===9){var all=n.querySelectorAll("a[href],img[src],img[srcset],iframe[src]");for(var i=0;i<all.length;i++)fix(all[i]);return}if(n.nodeType!==1)return;var t=n.tagName;if(t==="IMG"){var s=n.getAttribute("src");if(s){var r=cand(s);if(r!==null&&r!==s)n.setAttribute("src",r)}var ss=n.getAttribute("srcset");if(ss&&ss.indexOf("gio910.biz.id")>-1)n.setAttribute("srcset",ss.replace(/(?:https?:)?\/\/(?:www\.)?gio910\.biz\.id\/|https:\/\/raw\.githubusercontent\.com\/Slam691410\/gio910\/(?:main|HEAD)\/(?:site|github)\//g,B))}if(t==="A"){var h=n.getAttribute("href");if(h){var r2=cand(h);if(r2!==null&&r2!==h)n.setAttribute("href",r2)}}if(t==="IFRAME"){var fs=n.getAttribute("src");if(fs){var rf=cand(fs);if(rf!==null&&rf!==fs)n.setAttribute("src",rf)}}var st=n.getAttribute&&n.getAttribute("style");if(st&&(st.indexOf("gio910.biz.id")>-1||st.indexOf("raw.githubusercontent.com/Slam691410")>-1))n.setAttribute("style",st.replace(/(?:https?:)?\/\/(?:www\.)?gio910\.biz\.id\/|https:\/\/raw\.githubusercontent\.com\/Slam691410\/gio910\/(?:main|HEAD)\/(?:site|github)\//g,B));if(n.querySelectorAll){var q=n.querySelectorAll("a[href],img[src],img[srcset],iframe[src]");for(var j=0;j<q.length;j++)fix(q[j])}}try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){fix(ms[i].target);for(var j=0;j<ms[i].addedNodes.length;j++)fix(ms[i].addedNodes[j])}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src","srcset","href","style"]})}catch(e){}try{var of0=window.fetch;if(of0)window.fetch=function(i,o){try{if(typeof i==="string")i=fv(i);else if(i&&i.url)i=new Request(fv(i.url),i)}catch(e){}return of0.call(this,i,o)}}catch(e){}try{var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){try{arguments[1]=fv(u)}catch(e){}return xo.apply(this,arguments)}}catch(e){}document.addEventListener("DOMContentLoaded",function(){fix(document)});})();</script><!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>GIO910 • Info</title><style>*{box-sizing:border-box}body{margin:auto;max-width:870px;padding:20px;background:#091a30;color:white;font:16px system-ui}header{display:flex;align-items:center;justify-content:space-between}b{color:#66f3d1;font-size:21px}button,a{border:0;cursor:pointer;display:block;color:white;background:#173650;font:inherit;font-weight:650;text-decoration:none;border-radius:12px;padding:16px;text-align:left}nav{display:flex;gap:5px}nav button{padding:11px;font-size:14px}button:hover{outline:2px solid #62ebcf}button.on,a,#help{background:#66f3d1;color:#0c213a}main{display:grid;grid-template-columns:1fr 1fr;gap:9px}main button{min-height:72px}i{color:#65efcd;font-style:normal;margin-right:14px}small{display:block;color:#add1e3;font-size:12px;margin:15px 0}#ad,#help{width:100%;margin-top:16px}#ad{background:#ffd269;color:#08192d}dialog{background:#0d263d;color:white;border:1px solid #436277;border-radius:20px;width:min(500px,93%);padding:20px}dialog::backdrop{background:#000b}img{width:145px;display:block;margin:auto}li,p{line-height:1.5;margin:10px 0}li::marker{color:#66f3d1}ol{padding-left:22px}a{text-align:center}p{color:#ffda78}h1{font-size:clamp(22px,4vw,32px)}@media(max-width:580px){body{padding:13px}button{padding:11px;font-size:14px}i{display:block;margin-bottom:5px}main button{min-height:76px}}</style><header>
+<!--gio-rw-v10--><script>(function(){"use strict";var B="https://raw.githack.com/Slam691410/gio910/main/site/";var H="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site";function tail(p){var s=p.split("#")[0],q=s.indexOf("?");var pq=q>-1?s.slice(0,q):s,tq=q>-1?s.slice(q):"";var h=p.slice(s.length);if(pq==="/")return H+"/index.html"+tq+h;if(pq.slice(-1)==="/")return H+pq+"index.html"+tq+h;if(/\.html?$/.test(pq))return H+pq+tq+h;return B+pq.slice(1)+tq+h}function rp(u){if(!u)return null;var mk=/^https?:\/\/kendali\.gio910\.biz\.id(\/.*)?$/.exec(u);if(mk){var hp=mk[1]||"/",hi=hp.indexOf("#");return H+"/kendali.html"+(hi>-1?hp.slice(hi):"")}var ma=/^https?:\/\/analisa\.gio910\.biz\.id(\/.*)?$/.exec(u);if(ma){var ap=ma[1]||"/";return H+(ap.indexOf("portofolio")>-1?"/investasi.html":"/gerai.html")}var m=/^(?:https?:)?\/\/(?:www\.)?gio910\.biz\.id(\/.*)?$/.exec(u);if(!m)m=/^https:\/\/raw\.githubusercontent\.com\/Slam691410\/gio910\/(?:main|HEAD)\/(?:site|github)(\/.*)?$/.exec(u);if(!m)m=/^https:\/\/(?:raw\.|rawcdn\.)?githack\.com\/Slam691410\/gio910\/main\/site(\/.*)?$/.exec(u);if(!m)m=/^https:\/\/github\.com\/Slam691410\/gio910\/blob\/(?:main|HEAD)\/(?:site|github)(\/.*)?$/.exec(u);if(!m)return null;return tail(m[1]||"/")}function cand(u){var r=rp(u);if(r!==null)return r;if(!u||u.charAt(0)==="#"||/^[a-z][a-z0-9+.-]*:/i.test(u))return null;if(u.indexOf("//")===0)return null;var p=u.replace(/^(?:\.\.\/|\.\/)+/,"");if(p.charAt(0)==="/")p=p.slice(1);if(!p)return null;return tail("/"+p)}function fv(u){if(!u||typeof u!=="string")return u;if(u.indexOf(H)===0)return B+u.slice(H.length).replace(/^\//,"");var mk=/^https?:\/\/kendali\.gio910\.biz\.id(\/.*)?$/.exec(u);if(mk)return B+"kendali.html";var ma=/^https?:\/\/analisa\.gio910\.biz\.id(\/.*)?$/.exec(u);if(ma)return B+(((ma[1]||"/").indexOf("portofolio")>-1)?"investasi.html":"gerai.html");var m=/^(?:https?:)?\/\/(?:www\.)?gio910\.biz\.id(\/.*)?$/.exec(u);var p=null;if(m)p=m[1]||"/";else{var h=/^https:\/\/raw\.githubusercontent\.com\/Slam691410\/gio910\/(?:main|HEAD)\/(?:site|github)(\/.*)?$/.exec(u);if(h)p=h[1]||"/"}if(/^[a-z][a-z0-9+.-]*:/i.test(u)&&!m&&!p)return u;if(u.indexOf("//")===0&&!m&&!p)return u;if(p===null){p=u.replace(/^(?:\.\.\/|\.\/)+/,"");if(p.charAt(0)==="/")p=p.slice(1)}if(!p||p.charAt(0)==="#")return u;if(p.indexOf("api/")===0)return "https://gio910gerai.vercel.app/"+p;return B+p}function fix(n){if(!n)return;if(n.nodeType===9){var all=n.querySelectorAll("a[href],img[src],img[srcset],iframe[src]");for(var i=0;i<all.length;i++)fix(all[i]);return}if(n.nodeType!==1)return;var t=n.tagName;if(t==="IMG"){var s=n.getAttribute("src");if(s){var r=cand(s);if(r!==null&&r!==s)n.setAttribute("src",r)}var ss=n.getAttribute("srcset");if(ss&&ss.indexOf("gio910.biz.id")>-1)n.setAttribute("srcset",ss.replace(/(?:https?:)?\/\/(?:www\.)?gio910\.biz\.id\/|https:\/\/raw\.githubusercontent\.com\/Slam691410\/gio910\/(?:main|HEAD)\/(?:site|github)\//g,B))}if(t==="A"){var h=n.getAttribute("href");if(h){var r2=cand(h);if(r2!==null&&r2!==h)n.setAttribute("href",r2)}}if(t==="IFRAME"){var fs=n.getAttribute("src");if(fs){var rf=cand(fs);if(rf!==null&&rf!==fs)n.setAttribute("src",rf)}}var st=n.getAttribute&&n.getAttribute("style");if(st&&(st.indexOf("gio910.biz.id")>-1||st.indexOf("raw.githubusercontent.com/Slam691410")>-1))n.setAttribute("style",st.replace(/(?:https?:)?\/\/(?:www\.)?gio910\.biz\.id\/|https:\/\/raw\.githubusercontent\.com\/Slam691410\/gio910\/(?:main|HEAD)\/(?:site|github)\//g,B));if(n.querySelectorAll){var q=n.querySelectorAll("a[href],img[src],img[srcset],iframe[src]");for(var j=0;j<q.length;j++)fix(q[j])}}try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){fix(ms[i].target);for(var j=0;j<ms[i].addedNodes.length;j++)fix(ms[i].addedNodes[j])}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src","srcset","href","style"]})}catch(e){}try{var of0=window.fetch;if(of0)window.fetch=function(i,o){try{if(typeof i==="string")i=fv(i);else if(i&&i.url)i=new Request(fv(i.url),i)}catch(e){}return of0.call(this,i,o)}}catch(e){}try{var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){try{arguments[1]=fv(u)}catch(e){}return xo.apply(this,arguments)}}catch(e){}document.addEventListener("DOMContentLoaded",function(){fix(document)});})();</script><script data-gio-snap="1">(function(){
+  "use strict";
+  if (window.__GIO_SNAP_GUARD__) return;
+  var real = window.fetch;
+  if (typeof real !== "function") return;
+  window.__GIO_SNAP_GUARD__ = 1;
+  var SNAP_NAME = "gio-snapshot.json";
+  var state = { d: null, p: null, failAt: 0 };
+
+  function hasHeader(h, name) {
+    if (!h) return false;
+    name = String(name).toLowerCase();
+    try {
+      if (typeof h.get === "function") return !!(h.has ? h.has(name) : h.get(name));
+      if (Object.prototype.toString.call(h) === "[object Array]") {
+        for (var i = 0; i < h.length; i++) { if (String(h[i][0] || "").toLowerCase() === name) return true; }
+        return false;
+      }
+      for (var k in h) { if (String(k).toLowerCase() === name && h[k] !== undefined) return true; }
+    } catch (_) {}
+    return false;
+  }
+
+  function stripQS(u) { return String(u || "").replace(/[?#].*$/, ""); }
+
+  function candidates() {
+    var out = [], seen = {};
+    function add(u) {
+      if (!u) return;
+      var base = stripQS(u);
+      if (base.indexOf(SNAP_NAME) < 0) base = base.replace(/[^\/]+$/, SNAP_NAME);
+      if (seen[base]) return;
+      seen[base] = 1;
+      out.push(base);
+    }
+    try {
+      var sc = document.querySelectorAll('script[src*="assets/"]');
+      for (var i = 0; i < sc.length && i < 8; i++) {
+        var s = stripQS(sc[i].getAttribute("src") || sc[i].src || "");
+        var m = /^(.*\/assets\/)[^\/]+$/.exec(s);
+        if (m) add(m[1] + SNAP_NAME);
+      }
+    } catch (_) {}
+    try {
+      var href = String(location.href || "");
+      var mh = /htmlpreview\.github\.io\/\?https:\/\/github\.com\/Slam691410\/gio910\/blob\/main\/(site|github)\//.exec(href);
+      if (mh) add("https://raw.githack.com/Slam691410/gio910/main/" + mh[1] + "/assets/" + SNAP_NAME);
+    } catch (_) {}
+    try {
+      var dir = stripQS(location.href).replace(/[^\/]*$/, "");
+      add(dir + "assets/" + SNAP_NAME);
+      add(dir + "../assets/" + SNAP_NAME);
+    } catch (_) {}
+    add("https://raw.githack.com/Slam691410/gio910/main/site/assets/" + SNAP_NAME);
+    add("https://slam691410.github.io/gio910/assets/" + SNAP_NAME);
+    add("https://raw.githubusercontent.com/Slam691410/gio910/main/site/assets/" + SNAP_NAME);
+    return out;
+  }
+
+  function loadSeq(list, idx) {
+    if (idx >= list.length) return Promise.resolve(null);
+    var u = list[idx];
+    var pr;
+    try { pr = real(u, { cache: "force-cache", headers: { Accept: "application/json" } }); }
+    catch (_) { return loadSeq(list, idx + 1); }
+    return Promise.resolve(pr).then(function (r) {
+      if (!r || !r.ok) return loadSeq(list, idx + 1);
+      return Promise.resolve(r.json()).catch(function () { return null; }).then(function (j) {
+        if (j && j.responses && typeof j.responses === "object") return j;
+        return loadSeq(list, idx + 1);
+      });
+    }, function () { return loadSeq(list, idx + 1); });
+  }
+
+  function snapReady() {
+    if (state.d) return Promise.resolve(state.d);
+    if (state.p) return state.p;
+    if (state.failAt && Date.now() - state.failAt < 20000) return Promise.resolve(null);
+    state.p = loadSeq(candidates(), 0).then(function (d) {
+      state.p = null;
+      if (d) { state.d = d; state.failAt = 0; } else { state.failAt = Date.now(); }
+      return d;
+    }, function () { state.p = null; state.failAt = Date.now(); return null; });
+    return state.p;
+  }
+
+  function snapRes(v) {
+    return {
+      ok: true, status: 200, statusText: "OK (snapshot)", __gioSnapshot: true,
+      headers: { get: function (k) { return String(k || "").toLowerCase() === "content-type" ? "application/json" : null; } },
+      json: function () { return Promise.resolve(v); },
+      text: function () { return Promise.resolve(JSON.stringify(v)); },
+      clone: function () { return this; }
+    };
+  }
+
+  function rewriteErr(e) {
+    try {
+      if (e && typeof e.message === "string" && /Failed to fetch|NetworkError|Load failed|Request is not defined|fetch failed/i.test(e.message)) {
+        e.message = "Server data belum bisa dihubungi dari perangkat ini. Periksa koneksi lalu coba lagi.";
+      }
+    } catch (_) {}
+    return e;
+  }
+
+  function rows(R, key, sub) {
+    try {
+      var o = R[key];
+      if (!o) return [];
+      if (Array.isArray(o)) return o;
+      if (sub && Array.isArray(o[sub])) return o[sub];
+      for (var k in o) { if (Array.isArray(o[k])) return o[k]; }
+    } catch (_) {}
+    return [];
+  }
+
+  function mCash(r) {
+    if (!r) return r;
+    return {
+      ID: r.code || r.id, _uuid: r.id,
+      Tanggal: r.tx_date || String(r.created_at || "").slice(0, 10),
+      Jenis: r.kind || "Masuk", Kategori: r.coa || "", coa: r.coa || "",
+      Nominal: Number(r.amount || 0), Keterangan: r.note || "", Oleh: r.created_by_name || "",
+      Status: r.status || "Draft", Rekonsiliasi: r.reconciliation || "Belum",
+      entitas: r.entity || "PT HOLDING (induk)", lampiran: r.attachment || "",
+      periode: r.period || "", dibuatOleh: r.created_by || "", disetujuiOleh: r.approved_by || ""
+    };
+  }
+
+  function mIntake(r) {
+    if (!r) return r;
+    return {
+      ID: r.code || r.id, _uuid: r.id, Judul: r.title || "", Kategori: r.category || "Investasi",
+      Nilai: Number(r.amount || 0), Unit: r.unit || "", Pengaju: r.submitter_name || "",
+      PengajuID: r.submitter_id || "", Status: r.status || "Masuk", Riwayat: r.history || "",
+      TanggalBuat: r.created_date || "", tenggat: r.due_date || "",
+      lampiran: Array.isArray(r.attachments) ? r.attachments : [],
+      dasarPersetujuan: r.approval_basis || "", entitas: r.entity || "PT HOLDING (induk)"
+    };
+  }
+
+  function mAbsen(r) {
+    if (!r) return r;
+    var dist = r.distance_m != null ? Number(r.distance_m) : null;
+    var isOut = !!(r.outside_office || (dist != null && dist > 300) ||
+      (r.work_mode && r.work_mode !== "WFO Kantor Pusat") ||
+      /luar kantor|remote|wfh|dinas|lapangan/i.test(String(r.location || "")));
+    return {
+      ID: r.code || r.id, _uuid: r.id, Tanggal: r.att_date || "", Jam: r.att_time || "",
+      Nama: r.employee_name || "", UserID: r.user_code || r.user_id || "", Jenis: r.kind || "in",
+      Lokasi: r.location || "", LocationNote: r.location_note || "",
+      WorkMode: r.work_mode || (isOut ? "Luar Kantor / Remote" : "WFO Kantor Pusat"),
+      OutsideOffice: isOut, Lat: r.lat, Lng: r.lng, JarakMeter: dist,
+      FaceDigest: r.face_digest || "",
+      LivenessScore: r.liveness_score != null ? Number(r.liveness_score) : null,
+      SecondFactorType: r.second_factor_type || "", VoicePhrase: r.voice_phrase || "",
+      Metode: r.method || "", StatusVerifikasi: r.status || "Menunggu", DiverifikasiOleh: r.verified_by || ""
+    };
+  }
+
+  function mAudit(r) {
+    if (!r) return r;
+    var oldS = r.old_value != null ? (typeof r.old_value === "string" ? r.old_value : JSON.stringify(r.old_value)) : "";
+    var newS = r.new_value != null ? (typeof r.new_value === "string" ? r.new_value : JSON.stringify(r.new_value)) : "";
+    return {
+      Waktu: r.created_at || "",
+      Siapa: r.actor_name || (r.metadata && r.metadata.actor_name) || r.user_id || "Sistem",
+      Aksi: r.action || "", Modul: r.entity_type || "",
+      objekId: r.entity_id || (r.metadata && r.metadata.entity_ref) || "",
+      nilaiLama: oldS, nilaiBaru: newS, Sebelum: oldS, Sesudah: newS,
+      prevHash: r.hash_prev || "", hash: r.hash_curr || ""
+    };
+  }
+
+  function mDoc(r) {
+    if (!r) return r;
+    var o = {};
+    for (var k in r) o[k] = r[k];
+    o.ID = r.id || r.code || r.ID || r.title || "";
+    o.Judul = r.title || "";
+    o.Jenis = r.document_type || "";
+    o.Kategori = r.category || "";
+    o.Entitas = r.entity_code || "";
+    o.Klasifikasi = r.confidentiality || "";
+    o.Oleh = r.author_name || r.entity_code || "";
+    o.Tanggal = r.updated_at || r.created_at || "";
+    o.Isi = r.summary || r.content || ("Klasifikasi: " + (r.confidentiality || "-") + " \u00b7 Kategori: " + (r.category || "-"));
+    return o;
+  }
+
+  function sysStatus(d, R) {
+    var ss = R["system-status"] && R["system-status"].status;
+    var fs = R["finance/summary"] || {};
+    return {
+      ok: true,
+      mode: "snapshot-statistik",
+      ditarik: (ss && ss.ditarik) || (d.__meta && d.__meta.ditarik) || null,
+      tables: {
+        pengguna: rows(R, "karyawan", "karyawan").length,
+        tugas: rows(R, "tugas", "tugas").length,
+        intake: rows(R, "intake", "intake").length,
+        keuangan: rows(R, "keuangan", "kas").length,
+        absen: rows(R, "absen", "absensi").length,
+        dokumen: rows(R, "documents", "documents").length,
+        audit: rows(R, "audit-trail", "audit").length
+      },
+      timezone: "Asia/Jakarta (WIB)",
+      activeSessions: 0,
+      closedPeriods: fs.closedPeriods || [],
+      coaCount: (fs.coa || []).length,
+      storagePath: "assets/" + SNAP_NAME
+    };
+  }
+
+  function dashboardOf(R) {
+    var tg = rows(R, "tugas", "tugas"), ik = rows(R, "intake", "intake");
+    var dk = rows(R, "documents", "documents"), au = rows(R, "audit-trail", "audit");
+    var ab = rows(R, "absen", "absensi");
+    var fs = (R["finance/summary"] && R["finance/summary"].totals) || {};
+    var done = 0, antre = 0, menunggu = 0;
+    for (var i = 0; i < tg.length; i++) { if (/selesai|done/i.test(String(tg[i].status || tg[i].Status || ""))) done++; }
+    for (var j = 0; j < ik.length; j++) { if (/masuk|direview|perlu info/i.test(String(ik[j].status || ""))) antre++; }
+    for (var m = 0; m < ab.length; m++) { if (/menunggu/i.test(String(ab[m].status || ""))) menunggu++; }
+    return {
+      antrean: antre, totalIntake: ik.length, tugasSelesai: done, totalTugas: tg.length,
+      saldoKas: Number(fs.kas1101 || 0), totalMasuk: Number(fs.pendapatanOperasional || 0),
+      totalKeluar: Number(fs.bebanOperasional || 0), biayaBulanIni: 0,
+      dcptTarget: 1462200000, entitasAktif: 7, dokumen: dk.length, absenMenunggu: menunggu,
+      auditTerakhir: au.slice(0, 8).map(mAudit),
+      financeSummary: R["finance/summary"] || null, terbatas: false
+    };
+  }
+
+  function configRowsOf(d) {
+    var cf = d.__rest__ && d.__rest__.configurations;
+    if (cf && typeof cf === "object") {
+      var out = [];
+      for (var k in cf) out.push({ key: k, value: cf[k], category: null });
+      if (out.length) return out;
+    }
+    return (d.responses && d.responses.config && d.responses.config.configs) || [];
+  }
+
+  function cfgByQuery(cf, q) {
+    var m = /(?:^|&)key=eq\.([^&]+)/.exec(q);
+    if (m) {
+      var key = decodeURIComponent(m[1]);
+      if (cf[key] === undefined) return undefined;
+      return [{ key: key, value: cf[key] }];
+    }
+    m = /(?:^|&)key=in\.\(([^)]*)\)/.exec(q);
+    if (m) {
+      var out = [], ks = m[1].split(",");
+      for (var i = 0; i < ks.length; i++) {
+        var kk = decodeURIComponent(ks[i].trim());
+        if (cf[kk] !== undefined) out.push({ key: kk, value: cf[kk] });
+      }
+      return out.length ? out : undefined;
+    }
+    return undefined;
+  }
+
+  function qp(q, name) {
+    var re = new RegExp("(?:^|&)" + name + "=([^&]*)");
+    var m = re.exec(q || "");
+    return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : "";
+  }
+
+  function route(p, R, d, apiKey) {
+    function A(key) { return R[key]; }
+    if (p === "tugas") { var tg = rows(R, "tugas", "tugas"); return apiKey ? { success: true, tugas: tg } : tg; }
+    if (p === "keuangan") { var ks = rows(R, "keuangan", "kas"); return apiKey ? { kas: ks } : ks.map(mCash); }
+    if (p === "intake") { var ik = rows(R, "intake", "intake"); return apiKey ? { intake: ik } : ik.map(mIntake); }
+    if (p === "absen") { var ab = rows(R, "absen", "absensi"); return apiKey ? { absensi: ab } : ab.map(mAbsen); }
+    if (p === "attendance/live") return A("attendance/live");
+    if (p === "documents") return { success: true, documents: rows(R, "documents", "documents").map(mDoc) };
+    if (p === "dokumen") return rows(R, "documents", "documents").map(mDoc);
+    if (p === "audit-trail") return { audit: rows(R, "audit-trail", "audit") };
+    if (p === "audit") return rows(R, "audit-trail", "audit").map(mAudit);
+    if (p === "audit/verify") return A("audit/verify");
+    if (p === "audit/denials") return A("audit/denials");
+    if (p === "karyawan") return { karyawan: rows(R, "karyawan", "karyawan") };
+    if (p === "pengguna") { var kr = rows(R, "karyawan", "karyawan"); return apiKey ? { karyawan: kr } : kr; }
+    if (p === "auth/profiles") { var pf = rows(R, "auth/profiles", "profiles"); return apiKey ? { profiles: pf } : pf; }
+    // Jangan pernah menyamaratakan sesi: auth/me tetap memakai server asli.
+    if (p === "auth/me") return undefined;
+    if (p === "media") return A("media");
+    if (p === "health") return A("health");
+    if (p === "system-status") return { status: sysStatus(d, R) };
+    if (p === "system/status") return sysStatus(d, R);
+    if (p === "dashboard") return dashboardOf(R);
+    if (p === "config") return { configs: configRowsOf(d) };
+    if (p === "finance/summary") {
+      var fs = A("finance/summary");
+      if (!fs) return undefined;
+      var w = {};
+      for (var c in fs) w[c] = fs[c];
+      w.summary = fs;
+      return w;
+    }
+    if (p === "finance/journals" || p === "finance/pajak" || p === "finance/payroll" ||
+        p === "finance/deposits" || p === "finance/procurement" || p === "finance/tagihan") return A(p);
+    if (p === "copyhub/orders" || p === "copyhub/blog" || p === "copyhub/config" || p === "copyhub/params") return A(p);
+    if (p === "connectors" || p === "agents" || p === "crm" || p === "facility" || p === "registers" ||
+        p === "seo/inquiries" || p === "blockchain/overview" || p === "integrations/overview" ||
+        p === "holding/catalog" || p === "holding/portfolio" || p === "kyc/list" || p === "kyc/me") return A(p);
+    if (p === "live-overview" || p === "live_overview") return A("live-overview");
+    if (p === "absen/challenge") return undefined;
+    if (A(p) !== undefined && p.indexOf("/") < 0) return A(p);
+    if (A(p.replace(/_/g, "-")) !== undefined) return A(p.replace(/_/g, "-"));
+    return undefined;
+  }
+
+  function lookup(d, url, apiKey) {
+    if (!d || !d.responses) return undefined;
+    var R = d.responses, REST = d.__rest__ || {};
+    var s = String(url || "");
+    var h = s.indexOf("#"); if (h > -1) s = s.slice(0, h);
+    var q = "", qi = s.indexOf("?");
+    if (qi > -1) { q = s.slice(qi + 1); s = s.slice(0, qi); }
+    var p = s;
+    var ir = p.indexOf("/rest/v1/");
+    if (ir > -1) {
+      var tbl = p.slice(ir + 9).split("/")[0];
+      var alias = { dokumen: "documents", audit: "audit-trail", pengguna: "karyawan" };
+      if (alias[tbl]) tbl = alias[tbl];
+      if (tbl === "configurations") return cfgByQuery(REST.configurations || {}, q);
+      if (tbl === "gio_live_facts") return REST.gio_live_facts || (R["__facts__"] && R["__facts__"][0] ? [{ facts: R["__facts__"][0].facts || R["__facts__"][0] }] : undefined);
+      if (tbl === "ai_agent_definitions") return REST.ai_agent_definitions;
+      if (tbl === "documents") { var dl = rows(R, "documents", "documents"); return dl.length ? dl.map(mDoc) : undefined; }
+      if (REST[tbl] !== undefined) return REST[tbl];
+      if (R[tbl] !== undefined) {
+        var rv = R[tbl];
+        if (Array.isArray(rv)) return rv;
+        if (rv && typeof rv === "object") {
+          for (var rk in rv) { if (Array.isArray(rv[rk])) return rv[rk]; }
+        }
+      }
+      return undefined;
+    }
+    var i = p.indexOf("/functions/v1/gio910-api");
+    if (i > -1) p = p.slice(i + 24);
+    i = p.indexOf("/api/");
+    if (i > -1) p = p.slice(i + 5);
+    else if (p.indexOf("/api") === 0) p = p.slice(4);
+    p = p.replace(/^\/+|\/+$/g, "");
+    if (!p) return undefined;
+    if (p === "hub" || p.indexOf("hub/") === 0) {
+      var sc = qp(q, "scope"), pt = qp(q, "path");
+      if (!sc && p.indexOf("hub/") === 0) { var rest2 = p.slice(4); var sl = rest2.indexOf("/"); if (sl > -1) { sc = rest2.slice(0, sl); pt = rest2.slice(sl + 1); } else { sc = rest2; pt = ""; } }
+      if (sc) p = pt ? (sc + "/" + pt) : sc;
+    }
+    return route(p, R, d, apiKey);
+  }
+
+  window.fetch = function (input, init) {
+    var self = this, args = arguments;
+    var url = typeof input === "string" ? input : ((input && input.url) || "");
+    var method = String((init && init.method) || (input && input.method) || "GET").toUpperCase();
+    if (method !== "GET" || !url) return real.apply(self, args);
+    var apiKey = hasHeader(init && init.headers, "apikey");
+    var pr;
+    try { pr = real.apply(self, args); } catch (e0) { pr = Promise.reject(e0); }
+    return pr.then(function (r) {
+      if (r && r.ok) return r;
+      return snapReady().then(function (d) {
+        var v = lookup(d, url, apiKey);
+        if (v === undefined || v === null) return r;
+        return snapRes(v);
+      }, function () { return r; });
+    }, function (e) {
+      return snapReady().then(function (d) {
+        var v = lookup(d, url, apiKey);
+        if (v !== undefined && v !== null) return snapRes(v);
+        throw rewriteErr(e);
+      }, function () { throw rewriteErr(e); });
+    });
+  };
+
+  window.__gioSnapLookup = function (url, apiKey) { return lookup(state.d, url, apiKey !== false); };
+  window.__GIO_SNAP_STATE__ = state;
+  snapReady();
+})();</script><!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>GIO910 • Info</title><style>*{box-sizing:border-box}body{margin:auto;max-width:870px;padding:20px;background:#091a30;color:white;font:16px system-ui}header{display:flex;align-items:center;justify-content:space-between}b{color:#66f3d1;font-size:21px}button,a{border:0;cursor:pointer;display:block;color:white;background:#173650;font:inherit;font-weight:650;text-decoration:none;border-radius:12px;padding:16px;text-align:left}nav{display:flex;gap:5px}nav button{padding:11px;font-size:14px}button:hover{outline:2px solid #62ebcf}button.on,a,#help{background:#66f3d1;color:#0c213a}main{display:grid;grid-template-columns:1fr 1fr;gap:9px}main button{min-height:72px}i{color:#65efcd;font-style:normal;margin-right:14px}small{display:block;color:#add1e3;font-size:12px;margin:15px 0}#ad,#help{width:100%;margin-top:16px}#ad{background:#ffd269;color:#08192d}dialog{background:#0d263d;color:white;border:1px solid #436277;border-radius:20px;width:min(500px,93%);padding:20px}dialog::backdrop{background:#000b}img{width:145px;display:block;margin:auto}li,p{line-height:1.5;margin:10px 0}li::marker{color:#66f3d1}ol{padding-left:22px}a{text-align:center}p{color:#ffda78}h1{font-size:clamp(22px,4vw,32px)}@media(max-width:580px){body{padding:13px}button{padding:11px;font-size:14px}i{display:block;margin-bottom:5px}main button{min-height:76px}}</style><header>
 <!--gio-speech-v1--><script>(function(){"use strict";
 if(window.__GIO_SPEECH__)return;window.__GIO_SPEECH__=1;
 var RULES=[
 [/Failed to fetch|NetworkError|Load failed|Request is not defined|fetch failed|ERR_NETWORK|net::ERR_[A-Z_]+/gi,"server data belum bisa dihubungi"],
-[/HTTP\s*402|Payment required|DEPLOYMENT_DISABLED/gi,"layanan data sedang nonaktif sementara (kuota/billing penyedia)"],
+[/HTTP\s*402|Payment required|DEPLOYMENT_DISABLED/gi,"layanan data sedang nonaktif sementara"],
 [/HTTP\s*429/gi,"terlalu banyak permintaan, tunggu sebentar"],
 [/HTTP\s*401/gi,"perlu masuk/login dulu"],
 [/HTTP\s*403/gi,"akses ditolak server"],
@@ -21,7 +403,7 @@ window.msgmanusia=window.msgmanusia||function(e){
  var t=clean(s);
  if(t===s&&/^(TypeError|Error)[:\s]/.test(s))t=s.replace(/^(TypeError|Error)[:\s]+/,"");
  if(/^server data belum bisa dihubungi$/i.test(t))return "Server data belum bisa dihubungi dari perangkat ini. Periksa koneksi lalu coba lagi.";
- if(/^layanan data sedang nonaktif sementara/i.test(t))return "Layanan data sedang nonaktif sementara karena kuota/billing penyedia. Data tersimpan tetap bisa dibuka.";
+ if(/^layanan data sedang nonaktif sementara/i.test(t))return "Layanan data sedang nonaktif sementara. Data tersimpan tetap bisa dibuka.";
  if(/^server data sedang bermasalah/i.test(t))return "Server data sedang bermasalah. Coba lagi sebentar.";
  if(/^perlu masuk\/login dulu$/i.test(t))return "Perlu masuk (login) dulu untuk membuka data ini.";
  if(/^akses ditolak server$/i.test(t))return "Akses ditolak server. Pastikan Anda sudah masuk dengan akun yang benar.";
@@ -51,7 +433,7 @@ try{
 const api32=async(op,p={})=>{let r=await fetch('https://aaukdcbmlfuavavoyawj.supabase.co/functions/v1/gio-media32',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...p,op}),signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error('Layanan tidak terjangkau. Coba lagi.');let j=await r.json();if(j.error)throw Error(j.error);return j},E32=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),local32=(key,v,ss)=>{try{ss=ss||sessionStorage;if(v!==undefined)v?ss.setItem(key,v):ss.removeItem(key);return ss.getItem(key)}catch{return null}},visit32=()=>{try{return local32('media32id',undefined,localStorage)||local32('media32id',crypto.randomUUID(),localStorage)||crypto.randomUUID()}catch{return crypto.randomUUID()}},event32=(event,p)=>api32('event',{visit:visit32(),event,...p}),go32=async(d,link,geo={})=>{let url=new URL(d.target);if(url.protocol!=='https:')return;let payload={...geo,...(link?{link}:{id:d.id,unit:d.unit})},wa=url.hostname==='wa.me';try{let j=await event32(link?'out':'click',payload);if(wa){await event32('wa',payload);url.searchParams.set('text',(url.searchParams.get('text')||'Halo, saya tertarik dengan promo ini.')+' Kode: '+j.receipt)}else if(url.origin===location.origin){local32('ad32',j.receipt)}else{url.searchParams.set('gio_click',j.receipt)}}catch{throw Error("Akses promo kedaluwarsa. Periksa kembali lokasi.")}location.assign(url.href)};
 function find33(){return new Promise((ok,no)=>{if(!navigator.geolocation)return no(Error('Lokasi tidak tersedia.'));navigator.geolocation.getCurrentPosition(({coords:c,timestamp:t})=>{if(document.hidden||Date.now()-t>30000||!(c.accuracy>0&&c.accuracy<=100))return no(Error('Lokasi kurang akurat. Coba lagi di area terbuka.'));ok({lat:+c.latitude.toFixed(4),lng:+c.longitude.toFixed(4),acc:Math.ceil(c.accuracy),consent:'yes'})},()=>no(Error('Tanpa lokasi, hanya promo Gerai yang terlihat.')),{enableHighAccuracy:true,timeout:9000,maximumAge:0})})}
 
-const U={"store": "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/gerai.html#store", "map": "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/gerai.html#vending", "wa": "https://wa.me/6285195516910", "land": "https://wa.me/6285195516910?text=Halo%20GIO910%2C%20saya%20ingin%20menawarkan%20lokasi%20untuk%20mesin.", "ad": "https://wa.me/6285195516910?text=Halo%20GIO910%2C%20saya%20ingin%20meminta%20penawaran%20iklan%20mesin."},Q={"store": "iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACdklEQVR4nO2bzW3cMBCF3wsJ+Eh14FKkDlKSa0oHZCkuIAB5XEDCy4GkrHUQxEZk2QyGp93ldxhg8GY4P0vhPSd9excOGG+88cYbb7zxf+LZjgeXQpLTRi7FAyj9brnQHuNP5mdJUgYUAWB+fhDS440AnCRJ9/xH22P8yXzpCk0ToBhWKBYPLgBI+qvtMf4c3r/6zlmbJ+BWznmCUK61x/gP5tPkpIithmYun22P8f/Ed/0GASgA5ggAIQPAjQCAYwvkq9lv/Jv4RJKcAKB48OnZg0t5EICtPp+vtcf4k/iq34NC0wQKZaPS5NCEfZ09xp/LoxY/syTMuf8W4QSEtUOhIYpfzX7j38YXEghrdS2f8kbM2al5ulh8HpSv+lXsWpW01iZH72r0/obpd0T+rv4NGQQA1k8hQygTgfCzc1/NfuP/ctTOCqBnXcUg9ay7Nk3L9Dsg38NwdegKKfebQ/4FYPF5SH6vjzYPlAdxjqsXsHmlx/39DLfyGnuMP5ff43N7ZEnZScpuL3tdDdKm3yH5Q/2reJgFOtUkPPfsbPl3ZD6x1b9cCinpRuBlvj8BXK60x/iT+GN8Vj7Wv0B4uXBW/w7ObyQf25oGlzrfJ5GmjVzCzfpXY/L1/UzAifMP3l+6lYAH0pRl7+ch+bv4rF4Ex3rn+uDB+pNj8y/7k3WIVLtWeWuPrGT7V6Pyx/pI2bVJw5zbkl2XrtVHg/Ldvxm1IVkdCnT/1hPMv/8Jr1h8dW3bzwlN2Fw+xR7jT+YPXeddv8n2r0blf9ufRPHVrUrf21fa/HdYfl/TALDPEvr+1b6TZfl3VJ72/27jjTfeeOONv5z/BaU60LAP2Ax7AAAAAElFTkSuQmCC", "map": "iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACg0lEQVR4nO2bTYrkMAxG3zcJ9NKBPkAfxbnZ0EeaG8Q3ipcFDpqF7VTR0DPVTHWmAtIi5OctPhCSbMmR8RVLP76Eg/POO++88847/xmvZiPStIkkSXMegdy/zQfqcf5RPGZmRjQzs3UwWxgMgpktoVDfXZHl2fQ7fx+fe4RGu4i4AuQRzYCk8Wg9zj+GHz88K/56NZKGorhOGPlYPc5/O79JP9dNwGCa/78e5/+B7/EbDGqsBkNpGooIFwFw2wJ5Nv3O38UnSdIEkEd6/X0xYKvL52P1OP8gvsbvbYSGi4y8ydI00AL7OD3OfwevGdCc1atuMINw0TWwNR+ox/lH8b3+5tcCoYwkDcXIE8QVI81DEbmn56fT7/yfrfk3TciSBhNssjS3z4KWvXWMHucfy7f+1fUuWql3tgQzsxUgFLx/dUq+e3Ud6sWW0HqREK7u3n3+bPqd/4v1+O1tZkIL5+Zuhv7o/j0vH9dNkPdtLmDvb2V/6E5+Vv3Of2J7/6qMiksZjSyM/Fq0r6mIy+b9jXPyXLNyXUvFPV3vldjr7/n5PKI5mNnCJrOarvf5/uT9jZPyLS5tBVu4vbSY7oN/X1+dkmf3Yd0LNQule7pufX3/e2q+jo6SRmxhsBa/DFYPYaXJ188n5W/mR7UNGQ1qOQYgLqC4HKbH+cfy1b999zPUBK1o22jkSXXwkDT0zP1s+p2/i4/7IutdI7bkEdJbobeeL77/PTffz09qZhNp6t+TJK+/5+U/np808lTzs+DFRFgP1eP8AXzNz4RedJOfvzo7X1tXzTT3/W9vbJWP/Hfrcf4x/M18nzYmuv1JpZ2kDN5/Pikv/7/beeedd9555w/nfwMPVoq2DWWpLwAAAABJRU5ErkJggg==", "wa": "iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACZklEQVR4nO2bQW7cMAxFHysDWWqAHCBHkW/QM/Vm9oEKyHsZvwtLM86kTRPUdUcFuZiF9BYEPr5E0hoTn4n5y6dwcN5555133nnnf8VbjQFYrj+sZuPS9sYT83H+YD5JkjJALNgYC2aXICBIkvSa/9v5OH8wvzSHzjagaTHT1Jhq7FPzcf4Yfni7tJrmr8JSXt/uPlr+zr8fbxRM+blYyiAIsrPzcf5YvukbBSxgEACqdcUC+xHIo+Xv/If42czMLkDKAMuTSDnIRtatfD43H+cP4tFdTFGCWIAo1cL6tvto+Tv/m9ian6SCJkITNIfNvxALrm+/PK25bdLe/JtykCZCXUuub4f8zpxtJUgTIGXQFMuec30749v5nEFTvPm3rpFUtprL9e2Sf90fDcVSXgexGJovIJZnMb+UwdJ0Rj7OH8s3X0Lz6u6kbp72+qpbfn8+qxXM1Eu41c8T4PVVl3zzbyzX+7cgqap609z92yW/73+3rrc1SVXfLVzfTvmrf2vVvOuUUhtyeP/bL//T+VVtjXK4L7xc397462eiCxDzdT0U5peCEb8P/v2oX37n39tAcmdnoG74/dsj3/y7aVmwJIDlAklAmsBgNXy+0SO/6du+7obSTmph23G9PBeIpR3Sj5a/8x/ikyQpg40Etfd1q23jjtmeZOOZ+Th/EL+bX9VrNlOHlLdJZfL55P/Cm70UNLGavl2oo8nZBmz8J/k4/2f8/ftJsQxYraqGYsTM/hHlo+Xv/Ptx/36yxaunsWlazeurLvnr+xxg90gHaHcy1Om0378d8ub/73beeeedd9750/kfZigTh4+iN4QAAAAASUVORK5CYII=", "land": "iVBORw0KGgoAAAANSUhEUgAAAeoAAAHqAQAAAADjFjCXAAAD6UlEQVR4nO2dTWrkShCEI58EXlbDHMBHqb7Z8I7kG0hH6QMMSEuDRMyiKuvHhlm0NDQ9HbmQW259lAVJ5E+lZCMO2PzfERoQLly4cOHChQsXfi5u2UYAqxmA3TCbGebLbpgvgF1Xs3QwM7PreasLf1E8kiQXAPNlYDogkMD6RgC7ccJAAANJkj1+cHXhL4aP+ed6AeIHYAgLLC77SKwGALsx3sb0CQBgwLCds7pw4cnWEfzfRthPbkBcBmJ+34D5neT0t1cX/gr4+PUX8eMHkNRsvYDzBQYEJP1D/Dh1deGvibvXBQJYASBsMIRfBgSmgIv5OoLzZaEBQNtXfup7F/4oHG1tgIEppP7h4JdGkpye+t6FPwpPWtfI1/z+aUD4tHx6GQBgNwIb2Cvdo/944U+KZ63LGjaQU8hFQ2qVJEkLGziF7jpK64TfayWv20ZXsX0kwq/RInfjbADi7Y3IjZRhs/hxMcTphNWFvyZetG4gJwy5VYywZa2DSx8imU+rSeuE32W5mggbajT1rQoPuFyAFFzjMqSL5XXCD1h2Hxe3LH0k29MFcHfcuoTvqe9d+KPw7HU1rlava9wx5OaK703I64QfMnezzU8X/yYH3Bphc8CFaljhJ+HZpczet/LlbnZdy55Z+DTE25hj7bmrC38pHCWWeiGbXGrIIZVLiauh5n9QNSH8iGX3SZ86l2KNuiX1q4Ws8jrh95u71FBaJa511bm4dJqozonwY3ijdakPHOnDAKV9kkJvkr4grxN+Xg3LdqokcsM3/Us9lA2N9MnrhN9lTYRNXRKPoS5peaC4yesAaNJJ+BHLboasayjlq+9+lVqjy/qkdcIPmOd1JXMDUE+b3a90XcgjANI64Qes65IMrCWFO5xncxO8uZISPnmd8Lut5nW5QIUH0ujtO9SmcZ5+2pTXCT9iXsN60TChTtp5mhdr0wRAG3Cf+t6FPwrvdv9D63+5mkDbTfHr1K8TfsiKbnUDxaxzw+6EybQPK/w4ji8elncplqE59eZKnQNQXif8kHmEJfOeg3eEv88SK68Tfg7ePZlYx9jLZkTK9Rb0YVb9OuGHrEvpgLwZ1szXFV9rNi2U1wk/ZOwNQOnclaYdm6Yxu0byU9+78EfhX99zkm0B3PXaYQA9mSj8RLxUE3YF0rvqgNWM02qWx01uI1rXO3F14S+Gt9VE2xtGGbLzR2GbvYlFeZ3w0/H8dp31LT0yZj9vb+SE3eocgF3/2urC/3n8m9bBp4Xbbdle6zRfJ/wY3neJ/Tnr6n8T0A8Uq5oQfnoNWwfq/BmxMl/3ZaBdXif8XjP99zrhwoULFy5cuPB/Av8NKaet9jqVUKIAAAAASUVORK5CYII=", "ad": "iVBORw0KGgoAAAANSUhEUgAAAeoAAAHqAQAAAADjFjCXAAAECklEQVR4nO2dXW6rSBBGTw1IeWxLWUCWgndwlzRrujtwLyULiASPV2pU89A/gD2aB0BKPP7qgWDMEVgqfV1VXd0x54DFv47QIFy4cOHChQsXLvxc3Ir1wGRGtB7iZc5XiRew62SWD2Zmdj3v6cJfDe/zn+EGML1D/OUYzAahc+K1SwaGM3XJoEsA2ClPF/7a+FTky/4eZ2Nwd79NPcBs7p7yGQBFE898uvDXwvt/u+jxMmKDgw3jBeKvryyCMJ36dOGviT963fSeS3jOdMHjBYwANnwaDL9Pfbrw18Sr14UmZCFhhLmH4BhhhHjt8fjhOZpb15Wf+rcL/y4cd/fmR50zjP99qLfm0O+pf7vw78Kz1q3kK378MQh/SpIaLx3AbA4J3yrdd7+88CfFi9YVDevcb8Hdb4Df6LxIWkj4LWzuc2md8L1WtW4ChttsEObeCV+9DT6bRwOGzzeHyQC6ZMPvdyxX+J76twv/LrzGdVnhWuQWUtE6qvQxtPsWk9YJ32XV6xLLaJrPfKwDro+Q3fHO9eR1wndZcZ/8ocRrxbmWjyNUd0zkqE9eJ3y/FdUaoYyr4UH6yjVg8U5VToQfxe0aEtAmXvMUbD68OcOnWa7Xced/P+HlhT8dzjKkriUtJKr+FSV098Q61pPWCd9tS0LKMHalVFecK7GajMjZbFBcJ/zMbCKrWT4bu6JwWfVawpET2VFxnfBDVrOJrpZK6gRFlr6Wa5RbaplFWif8gK2FrNZLSr3Oa6m4+F+iZBPyOuHHbFWgG6rgLWfLMLvUVWpyIa8TvteWOvBSpctnRdIS1Qnh7j55nfB9tvK6ocZ1+ZtWoNvktV5CP2md8P22eN1mCqLbxHWtulJmLlw5rPAjtimLdDXCc68tKJ7YVOnSKpuV1wnfZ3fFEEpr53qmH+qoW7ufFNcJP2Q1h02QHa4dfOxaIaUWTVq7k7RO+AHb5LDV/5blObROz+KYIK0TfhBfrUw0JsOjdQ4kPH4kvKz47xLRAMJX7/H65tpxQvgBq3FdnYwos1/cd3Dmm2+AtE74OXgeYace4qVz4gWgrpuw62Tmt+Bu13xzV7uPf8TLC382/H5uYjPTXzKMVadJNtXrhB+z6nVNvrbTYkOtptDKJ7mkrBxW+H7zrS19APXbpb9uXUOW1gk/YEuqwGpNf2uyax3E2crcrDqdhJ+A58LvCHZltrx1Im3JzqpeF9ImwvsRLy/82fD7npN8MZeKqyfW/jpXXCf8FPzB67ZLdhZxKzvuLD138jrhu+1B69qixNZud6912nFC+Dl48NX+YXal87KTHbMVn/zsq/7VfbF/yssLfzL8ca/O2lBX2+1af10bXLV/nfBjuOm/1wkXLly4cOHChf8v8H8AkHV4pcWmWFsAAAAASUVORK5CYII="},$=x=>document.querySelector(x),modal=$('dialog'),D=[
+const U={"store": "https://gio910.biz.id/gerai.html#store", "map": "https://gio910.biz.id/gerai.html#vending", "wa": "https://wa.me/6285195516910", "land": "https://wa.me/6285195516910?text=Halo%20GIO910%2C%20saya%20ingin%20menawarkan%20lokasi%20untuk%20mesin.", "ad": "https://wa.me/6285195516910?text=Halo%20GIO910%2C%20saya%20ingin%20meminta%20penawaran%20iklan%20mesin."},Q={"store": "iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACdklEQVR4nO2bzW3cMBCF3wsJ+Eh14FKkDlKSa0oHZCkuIAB5XEDCy4GkrHUQxEZk2QyGp93ldxhg8GY4P0vhPSd9excOGG+88cYbb7zxf+LZjgeXQpLTRi7FAyj9brnQHuNP5mdJUgYUAWB+fhDS440AnCRJ9/xH22P8yXzpCk0ToBhWKBYPLgBI+qvtMf4c3r/6zlmbJ+BWznmCUK61x/gP5tPkpIithmYun22P8f/Ed/0GASgA5ggAIQPAjQCAYwvkq9lv/Jv4RJKcAKB48OnZg0t5EICtPp+vtcf4k/iq34NC0wQKZaPS5NCEfZ09xp/LoxY/syTMuf8W4QSEtUOhIYpfzX7j38YXEghrdS2f8kbM2al5ulh8HpSv+lXsWpW01iZH72r0/obpd0T+rv4NGQQA1k8hQygTgfCzc1/NfuP/ctTOCqBnXcUg9ay7Nk3L9Dsg38NwdegKKfebQ/4FYPF5SH6vjzYPlAdxjqsXsHmlx/39DLfyGnuMP5ff43N7ZEnZScpuL3tdDdKm3yH5Q/2reJgFOtUkPPfsbPl3ZD6x1b9cCinpRuBlvj8BXK60x/iT+GN8Vj7Wv0B4uXBW/w7ObyQf25oGlzrfJ5GmjVzCzfpXY/L1/UzAifMP3l+6lYAH0pRl7+ch+bv4rF4Ex3rn+uDB+pNj8y/7k3WIVLtWeWuPrGT7V6Pyx/pI2bVJw5zbkl2XrtVHg/Ldvxm1IVkdCnT/1hPMv/8Jr1h8dW3bzwlN2Fw+xR7jT+YPXeddv8n2r0blf9ufRPHVrUrf21fa/HdYfl/TALDPEvr+1b6TZfl3VJ72/27jjTfeeOONv5z/BaU60LAP2Ax7AAAAAElFTkSuQmCC", "map": "iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACg0lEQVR4nO2bTYrkMAxG3zcJ9NKBPkAfxbnZ0EeaG8Q3ipcFDpqF7VTR0DPVTHWmAtIi5OctPhCSbMmR8RVLP76Eg/POO++88847/xmvZiPStIkkSXMegdy/zQfqcf5RPGZmRjQzs3UwWxgMgpktoVDfXZHl2fQ7fx+fe4RGu4i4AuQRzYCk8Wg9zj+GHz88K/56NZKGorhOGPlYPc5/O79JP9dNwGCa/78e5/+B7/EbDGqsBkNpGooIFwFw2wJ5Nv3O38UnSdIEkEd6/X0xYKvL52P1OP8gvsbvbYSGi4y8ydI00AL7OD3OfwevGdCc1atuMINw0TWwNR+ox/lH8b3+5tcCoYwkDcXIE8QVI81DEbmn56fT7/yfrfk3TciSBhNssjS3z4KWvXWMHucfy7f+1fUuWql3tgQzsxUgFLx/dUq+e3Ud6sWW0HqREK7u3n3+bPqd/4v1+O1tZkIL5+Zuhv7o/j0vH9dNkPdtLmDvb2V/6E5+Vv3Of2J7/6qMiksZjSyM/Fq0r6mIy+b9jXPyXLNyXUvFPV3vldjr7/n5PKI5mNnCJrOarvf5/uT9jZPyLS5tBVu4vbSY7oN/X1+dkmf3Yd0LNQule7pufX3/e2q+jo6SRmxhsBa/DFYPYaXJ188n5W/mR7UNGQ1qOQYgLqC4HKbH+cfy1b999zPUBK1o22jkSXXwkDT0zP1s+p2/i4/7IutdI7bkEdJbobeeL77/PTffz09qZhNp6t+TJK+/5+U/np808lTzs+DFRFgP1eP8AXzNz4RedJOfvzo7X1tXzTT3/W9vbJWP/Hfrcf4x/M18nzYmuv1JpZ2kDN5/Pikv/7/beeedd9555w/nfwMPVoq2DWWpLwAAAABJRU5ErkJggg==", "wa": "iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACZklEQVR4nO2bQW7cMAxFHysDWWqAHCBHkW/QM/Vm9oEKyHsZvwtLM86kTRPUdUcFuZiF9BYEPr5E0hoTn4n5y6dwcN5555133nnnf8VbjQFYrj+sZuPS9sYT83H+YD5JkjJALNgYC2aXICBIkvSa/9v5OH8wvzSHzjagaTHT1Jhq7FPzcf4Yfni7tJrmr8JSXt/uPlr+zr8fbxRM+blYyiAIsrPzcf5YvukbBSxgEACqdcUC+xHIo+Xv/If42czMLkDKAMuTSDnIRtatfD43H+cP4tFdTFGCWIAo1cL6tvto+Tv/m9ian6SCJkITNIfNvxALrm+/PK25bdLe/JtykCZCXUuub4f8zpxtJUgTIGXQFMuec30749v5nEFTvPm3rpFUtprL9e2Sf90fDcVSXgexGJovIJZnMb+UwdJ0Rj7OH8s3X0Lz6u6kbp72+qpbfn8+qxXM1Eu41c8T4PVVl3zzbyzX+7cgqap609z92yW/73+3rrc1SVXfLVzfTvmrf2vVvOuUUhtyeP/bL//T+VVtjXK4L7xc397462eiCxDzdT0U5peCEb8P/v2oX37n39tAcmdnoG74/dsj3/y7aVmwJIDlAklAmsBgNXy+0SO/6du+7obSTmph23G9PBeIpR3Sj5a/8x/ikyQpg40Etfd1q23jjtmeZOOZ+Th/EL+bX9VrNlOHlLdJZfL55P/Cm70UNLGavl2oo8nZBmz8J/k4/2f8/ftJsQxYraqGYsTM/hHlo+Xv/Ptx/36yxaunsWlazeurLvnr+xxg90gHaHcy1Om0378d8ub/73beeeedd9750/kfZigTh4+iN4QAAAAASUVORK5CYII=", "land": "iVBORw0KGgoAAAANSUhEUgAAAeoAAAHqAQAAAADjFjCXAAAD6UlEQVR4nO2dTWrkShCEI58EXlbDHMBHqb7Z8I7kG0hH6QMMSEuDRMyiKuvHhlm0NDQ9HbmQW259lAVJ5E+lZCMO2PzfERoQLly4cOHChQsXfi5u2UYAqxmA3TCbGebLbpgvgF1Xs3QwM7PreasLf1E8kiQXAPNlYDogkMD6RgC7ccJAAANJkj1+cHXhL4aP+ed6AeIHYAgLLC77SKwGALsx3sb0CQBgwLCds7pw4cnWEfzfRthPbkBcBmJ+34D5neT0t1cX/gr4+PUX8eMHkNRsvYDzBQYEJP1D/Dh1deGvibvXBQJYASBsMIRfBgSmgIv5OoLzZaEBQNtXfup7F/4oHG1tgIEppP7h4JdGkpye+t6FPwpPWtfI1/z+aUD4tHx6GQBgNwIb2Cvdo/944U+KZ63LGjaQU8hFQ2qVJEkLGziF7jpK64TfayWv20ZXsX0kwq/RInfjbADi7Y3IjZRhs/hxMcTphNWFvyZetG4gJwy5VYywZa2DSx8imU+rSeuE32W5mggbajT1rQoPuFyAFFzjMqSL5XXCD1h2Hxe3LH0k29MFcHfcuoTvqe9d+KPw7HU1rlava9wx5OaK703I64QfMnezzU8X/yYH3Bphc8CFaljhJ+HZpczet/LlbnZdy55Z+DTE25hj7bmrC38pHCWWeiGbXGrIIZVLiauh5n9QNSH8iGX3SZ86l2KNuiX1q4Ws8jrh95u71FBaJa511bm4dJqozonwY3ijdakPHOnDAKV9kkJvkr4grxN+Xg3LdqokcsM3/Us9lA2N9MnrhN9lTYRNXRKPoS5peaC4yesAaNJJ+BHLboasayjlq+9+lVqjy/qkdcIPmOd1JXMDUE+b3a90XcgjANI64Qes65IMrCWFO5xncxO8uZISPnmd8Lut5nW5QIUH0ujtO9SmcZ5+2pTXCT9iXsN60TChTtp5mhdr0wRAG3Cf+t6FPwrvdv9D63+5mkDbTfHr1K8TfsiKbnUDxaxzw+6EybQPK/w4ji8elncplqE59eZKnQNQXif8kHmEJfOeg3eEv88SK68Tfg7ePZlYx9jLZkTK9Rb0YVb9OuGHrEvpgLwZ1szXFV9rNi2U1wk/ZOwNQOnclaYdm6Yxu0byU9+78EfhX99zkm0B3PXaYQA9mSj8RLxUE3YF0rvqgNWM02qWx01uI1rXO3F14S+Gt9VE2xtGGbLzR2GbvYlFeZ3w0/H8dp31LT0yZj9vb+SE3eocgF3/2urC/3n8m9bBp4Xbbdle6zRfJ/wY3neJ/Tnr6n8T0A8Uq5oQfnoNWwfq/BmxMl/3ZaBdXif8XjP99zrhwoULFy5cuPB/Av8NKaet9jqVUKIAAAAASUVORK5CYII=", "ad": "iVBORw0KGgoAAAANSUhEUgAAAeoAAAHqAQAAAADjFjCXAAAECklEQVR4nO2dXW6rSBBGTw1IeWxLWUCWgndwlzRrujtwLyULiASPV2pU89A/gD2aB0BKPP7qgWDMEVgqfV1VXd0x54DFv47QIFy4cOHChQsXLvxc3Ir1wGRGtB7iZc5XiRew62SWD2Zmdj3v6cJfDe/zn+EGML1D/OUYzAahc+K1SwaGM3XJoEsA2ClPF/7a+FTky/4eZ2Nwd79NPcBs7p7yGQBFE898uvDXwvt/u+jxMmKDgw3jBeKvryyCMJ36dOGviT963fSeS3jOdMHjBYwANnwaDL9Pfbrw18Sr14UmZCFhhLmH4BhhhHjt8fjhOZpb15Wf+rcL/y4cd/fmR50zjP99qLfm0O+pf7vw78Kz1q3kK378MQh/SpIaLx3AbA4J3yrdd7+88CfFi9YVDevcb8Hdb4Df6LxIWkj4LWzuc2md8L1WtW4ChttsEObeCV+9DT6bRwOGzzeHyQC6ZMPvdyxX+J76twv/LrzGdVnhWuQWUtE6qvQxtPsWk9YJ32XV6xLLaJrPfKwDro+Q3fHO9eR1wndZcZ/8ocRrxbmWjyNUd0zkqE9eJ3y/FdUaoYyr4UH6yjVg8U5VToQfxe0aEtAmXvMUbD68OcOnWa7Xced/P+HlhT8dzjKkriUtJKr+FSV098Q61pPWCd9tS0LKMHalVFecK7GajMjZbFBcJ/zMbCKrWT4bu6JwWfVawpET2VFxnfBDVrOJrpZK6gRFlr6Wa5RbaplFWif8gK2FrNZLSr3Oa6m4+F+iZBPyOuHHbFWgG6rgLWfLMLvUVWpyIa8TvteWOvBSpctnRdIS1Qnh7j55nfB9tvK6ocZ1+ZtWoNvktV5CP2md8P22eN1mCqLbxHWtulJmLlw5rPAjtimLdDXCc68tKJ7YVOnSKpuV1wnfZ3fFEEpr53qmH+qoW7ufFNcJP2Q1h02QHa4dfOxaIaUWTVq7k7RO+AHb5LDV/5blObROz+KYIK0TfhBfrUw0JsOjdQ4kPH4kvKz47xLRAMJX7/H65tpxQvgBq3FdnYwos1/cd3Dmm2+AtE74OXgeYace4qVz4gWgrpuw62Tmt+Bu13xzV7uPf8TLC382/H5uYjPTXzKMVadJNtXrhB+z6nVNvrbTYkOtptDKJ7mkrBxW+H7zrS19APXbpb9uXUOW1gk/YEuqwGpNf2uyax3E2crcrDqdhJ+A58LvCHZltrx1Im3JzqpeF9ImwvsRLy/82fD7npN8MZeKqyfW/jpXXCf8FPzB67ZLdhZxKzvuLD138jrhu+1B69qixNZud6912nFC+Dl48NX+YXal87KTHbMVn/zsq/7VfbF/yssLfzL8ca/O2lBX2+1af10bXLV/nfBjuOm/1wkXLly4cOHChf8v8H8AkHV4pcWmWFsAAAAASUVORK5CYII="},$=x=>document.querySelector(x),modal=$('dialog'),D=[
 ['Beli produk','store','Di Vending, pilih produk tersedia dan periksa harga. Twizo hanya tutup, tanpa botol atau air.','Bayar sesuai instruksi layar dan tunggu konfirmasi.','Ambil barang di baki. Jika tidak keluar, simpan bukti dan hubungi bantuan sebelum membayar lagi.'],
 ['Ambil paket','map','Tunggu pemberitahuan paket siap. Periksa lokasi dan batas waktu pengambilan.','Pilih Ambil di Dropbox. Masukkan nomor pesanan dan PIN 6 digit di mesin, bukan lewat chat.','Periksa label paket, ambil dan tutup kembali pintu.'],
 ['Pakai Wi-Fi','wa','Di Vending, pilih Wi-Fi dan durasi 1, 3 atau 24 jam jika tersedia.','Periksa tarif, bayar dan simpan kode voucher.','Sambungkan ke nama jaringan yang ditampilkan mesin. Buka halaman login dan masukkan kode.'],
@@ -63,5 +445,5 @@ const U={"store": "https://htmlpreview.github.io/?https://github.com/Slam691410/
 ['Lokasi Vending','map','Pilih tab Vending di Gerai dan cek lokasi dengan stok aktif. Perbarui sebelum berangkat.'],
 ['Lokasi Dropbox','map','Cek titik pengambilan paket pada tab Vending. Untuk paket yang sudah dipesan, ikuti lokasi pada pemberitahuan pesanan.'],
 ['Kontak & pengaduan','wa','WhatsApp resmi: 0851 9551 6910.','Sertakan lokasi, nomor mesin, waktu, kendala dan nomor transaksi. Samarkan data sensitif.','Jangan berikan PIN loker, OTP atau sandi.']];
-U.ad='https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/iklan.html#apply';Q.ad='iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACjklEQVR4nO2aTWrkMBCFvxobeilDDtBHsW+QI+VMcwPrKDlAwFoGbN4sJHmSHppMmB5jQRX0n/0tHqhLr6osE9+J+ONbODjvvPPOO++88/d4K9FjE5vZlMpPSPXedKAe5x/F9/ljnAHSE4rWiXgVkAYTdCsAdowe5/8Pn/YMDe9mL8tmZgPYBJRMPlSP84/h+5vfRuhk0UCkAZGO1eP8AbykFbOhk01n0OP8P/NB0gwwLpuZ2UWa2bLpSlqP1uP8Q/lolg0X0kWMC9jL0gnYcvl8rB7nH8Rn//1zSLkZceiA8Pne2fQ7/0VIkhilnLUQVjTTCcK+K4eCaD6bfuf/hs/WW0y4k70sm0G6qKx08v25Ub72R+lpVTSAsPWKAyhOZaoh8PlGo3xeX8uvsGCki4zw1hthQaTBILzV/8HZ9Dv/RWgPxoVsvZqD8huj1twfZcb9tzG+rhtQi6yuVMzj0lX/rXd9fVvjP8wnFa1bFa8rgq1XvO71M93q/tskX/ujpdv36RVpT2Lo8ibt+dskX/13IW/IpQmuJpxX1f23cd6mIBGvK8TriqR3g7Q/3x/Kk8Kz6nf+XtT5ZBqAZDD+7HOva+PyhHL3my5y/22S57fr5l5oBsqQsr65/7bLl/qKsFdVufXdh9CAz59b5+vSrjC+WrZem4CPDx4O1OP8o/iavzlq/pYmCeq4o/P8bZofa5OkOZ+P7XMlXXJa71aM+aT6nb8Xv0fPn/pfSmmVI3j/2yh/e35S8SqIz2+9wUVGWPJ1y0ekz6bf+W/zm9nLa8+H8xvRz1+1ytf8DQISMC7kWYbiM0DqV/Pnv83y9+pnqXS9C7j/tsvfnp+8+aZ6pV4/m37nnXfeeeedb5H/BQTss+g7U43FAAAAAElFTkSuQmCC';U.land='https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/iklan.html#mitra';Q.land='iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACiklEQVR4nO2bTW7bMBBG31QCvJSAHiBHoW7QIxU5Um8gHsUHCCAuA0j4uiApuUGDJKisWsDMwpDMt/iA8ZDzQ5v4isVvX8LBeeedd955551/j7diLUQzs4HFiGYGqa4NB+pxfmc+SJImsKGTNALQzdhAI0nSn/y99Ti/M59KhGpMLTakiwgTaARyYB+rx/k78UGvBiyWnfzf9Tj/T3z75t3oXhAJFHuM8OtYPc7vy1f/dgISCBaIP+bWgpZW5bvD9Dh/Fz6amVkPNqSL7Of1IkgX2cCS0+dj9Ti/E5/jd4tQxb7JW3Pen3NgH6fH+XvwNuSsuQVYjDCVSqmssnj8npOnFLfdDHQzGteCN0i1SOrKq8ZH0+/8B6ZiM6WrQSONXf1aExAmcP+ekq/xC9WDOVZrOEszBM3ld+D+PSWf3Ugyg3RbEtuQWvTcgw0H6nF+L746M/UQn4TRTRD7SQaNalq1Pj2afuc/x3czhGuLxmSWn3TdItnz55Py9Vy9eWpETrJoBF3Jrv38PTffyIZkZkM3U+vf1xLJI37+npsP02LEp61IAmlqpOceYJskPah+59+xfMRaGEV149ISn+acaRndixHk5+9J+dJ/jtbMlptY+fxd6sLQQuxfaov60fQ7/4GVXuRUsqqcUOX+xmph7WZ5fnUyfu1Par1m1WhrOG9NaO9PnpK/7U+SRwtzSa3GnEk3Zfrg/j0xv96fzBb7xWyguvZ4Pc7vzNf7k/muZJjqejSzm9eH1e/85/htSJhHv2Xw4PdjT8r/5f7kRNmV0/eyN+fBwyF6nN+Xr/VRPn9LVlWiNt/pKOWS10en5N/mz3VXVs2ftX24f8/Hm/+/23nnnXfeeecP538DQ+mxdq1mkmgAAAAASUVORK5CYII=';function mode(m){$('main').replaceChildren();$('#statusbar').textContent=(m?'DROPBOX':'VENDING')+'   /   PUSAT INFORMASI';document.querySelectorAll('nav button').forEach((b,i)=>b.className=m===i?'on':'');for(const i of m?[1,9,0,2,3,4,5,6,7,8]:[0,1,2,3,4,5,6,7,8,9]){let b=document.createElement('button');b.innerHTML='<i>'+String(i+1).padStart(2,'0')+'</i>'+D[i][0];b.onclick=()=>openInfo(i);$('main').append(b)}}mode(0);let last;
+U.ad='https://gio910.biz.id/iklan.html#apply';Q.ad='iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACjklEQVR4nO2aTWrkMBCFvxobeilDDtBHsW+QI+VMcwPrKDlAwFoGbN4sJHmSHppMmB5jQRX0n/0tHqhLr6osE9+J+ONbODjvvPPOO++88/d4K9FjE5vZlMpPSPXedKAe5x/F9/ljnAHSE4rWiXgVkAYTdCsAdowe5/8Pn/YMDe9mL8tmZgPYBJRMPlSP84/h+5vfRuhk0UCkAZGO1eP8AbykFbOhk01n0OP8P/NB0gwwLpuZ2UWa2bLpSlqP1uP8Q/lolg0X0kWMC9jL0gnYcvl8rB7nH8Rn//1zSLkZceiA8Pne2fQ7/0VIkhilnLUQVjTTCcK+K4eCaD6bfuf/hs/WW0y4k70sm0G6qKx08v25Ub72R+lpVTSAsPWKAyhOZaoh8PlGo3xeX8uvsGCki4zw1hthQaTBILzV/8HZ9Dv/RWgPxoVsvZqD8huj1twfZcb9tzG+rhtQi6yuVMzj0lX/rXd9fVvjP8wnFa1bFa8rgq1XvO71M93q/tskX/ujpdv36RVpT2Lo8ibt+dskX/13IW/IpQmuJpxX1f23cd6mIBGvK8TriqR3g7Q/3x/Kk8Kz6nf+XtT5ZBqAZDD+7HOva+PyhHL3my5y/22S57fr5l5oBsqQsr65/7bLl/qKsFdVufXdh9CAz59b5+vSrjC+WrZem4CPDx4O1OP8o/iavzlq/pYmCeq4o/P8bZofa5OkOZ+P7XMlXXJa71aM+aT6nb8Xv0fPn/pfSmmVI3j/2yh/e35S8SqIz2+9wUVGWPJ1y0ekz6bf+W/zm9nLa8+H8xvRz1+1ytf8DQISMC7kWYbiM0DqV/Pnv83y9+pnqXS9C7j/tsvfnp+8+aZ6pV4/m37nnXfeeeedb5H/BQTss+g7U43FAAAAAElFTkSuQmCC';U.land='https://gio910.biz.id/iklan.html#mitra';Q.land='iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACiklEQVR4nO2bTW7bMBBG31QCvJSAHiBHoW7QIxU5Um8gHsUHCCAuA0j4uiApuUGDJKisWsDMwpDMt/iA8ZDzQ5v4isVvX8LBeeedd955551/j7diLUQzs4HFiGYGqa4NB+pxfmc+SJImsKGTNALQzdhAI0nSn/y99Ti/M59KhGpMLTakiwgTaARyYB+rx/k78UGvBiyWnfzf9Tj/T3z75t3oXhAJFHuM8OtYPc7vy1f/dgISCBaIP+bWgpZW5bvD9Dh/Fz6amVkPNqSL7Of1IkgX2cCS0+dj9Ti/E5/jd4tQxb7JW3Pen3NgH6fH+XvwNuSsuQVYjDCVSqmssnj8npOnFLfdDHQzGteCN0i1SOrKq8ZH0+/8B6ZiM6WrQSONXf1aExAmcP+ekq/xC9WDOVZrOEszBM3ld+D+PSWf3Ugyg3RbEtuQWvTcgw0H6nF+L746M/UQn4TRTRD7SQaNalq1Pj2afuc/x3czhGuLxmSWn3TdItnz55Py9Vy9eWpETrJoBF3Jrv38PTffyIZkZkM3U+vf1xLJI37+npsP02LEp61IAmlqpOceYJskPah+59+xfMRaGEV149ISn+acaRndixHk5+9J+dJ/jtbMlptY+fxd6sLQQuxfaov60fQ7/4GVXuRUsqqcUOX+xmph7WZ5fnUyfu1Par1m1WhrOG9NaO9PnpK/7U+SRwtzSa3GnEk3Zfrg/j0xv96fzBb7xWyguvZ4Pc7vzNf7k/muZJjqejSzm9eH1e/85/htSJhHv2Xw4PdjT8r/5f7kRNmV0/eyN+fBwyF6nN+Xr/VRPn9LVlWiNt/pKOWS10en5N/mz3VXVs2ftX24f8/Hm/+/23nnnXfeeecP538DQ+mxdq1mkmgAAAAASUVORK5CYII=';function mode(m){$('main').replaceChildren();$('#statusbar').textContent=(m?'DROPBOX':'VENDING')+'   /   PUSAT INFORMASI';document.querySelectorAll('nav button').forEach((b,i)=>b.className=m===i?'on':'');for(const i of m?[1,9,0,2,3,4,5,6,7,8]:[0,1,2,3,4,5,6,7,8,9]){let b=document.createElement('button');b.innerHTML='<i>'+String(i+1).padStart(2,'0')+'</i>'+D[i][0];b.onclick=()=>openInfo(i);$('main').append(b)}}mode(0);let last;
 async function openInfo(i){last=i;const [name,k,...lines]=D[i];$('h2').textContent=name;$('ol').innerHTML=lines.map(x=>'<li>'+x+'</li>').join('');$('img').src='data:image/png;base64,'+Q[k];$('a').href=U[k];$('a').textContent=({wa:'WhatsApp resmi',store:'Buka Gerai Online',map:'Cek lokasi di Gerai',ad:'Ajukan kampanye + bonus online',land:'Ajukan lokasi'})[k]+' ↗';$('p').textContent='';modal.showModal();modal.scrollTop=0;if(i===7){try{let {pos}=await api32('directory');if(last===7)$('p').textContent=pos.map(x=>[x.place,x.address,x.city,x.hours].filter(Boolean).join(' • ')).join(' / ')||'Belum ada alamat POS yang terverifikasi untuk publik.'}catch{if(last===7)$('p').textContent='Status belum tersedia.'}}if(i===8||i===9){$('p').textContent='Memeriksa lokasi…';try{let r=await fetch('https://aaukdcbmlfuavavoyawj.supabase.co/functions/v1/gio-mesin-12/catalog',{signal:AbortSignal.timeout(4500)}),d=await r.json(),sites=[...new Set((i===8?d.stock:d.pickup).map(x=>[x.location||x.name,x.address,x.hours].filter(Boolean).join(' • ')))];if(last===i)$('p').textContent=sites.join(' / ')||'Belum ada lokasi yang dikonfirmasi tersedia.'}catch{if(last===i)$('p').textContent='Status tidak dapat dimuat. Pindai QR untuk mengecek lokasi di Gerai.'}}}</script><script src="https://raw.githack.com/Slam691410/gio910/main/site/assets/gio-live-angka.js?v=20261226"></script><script src="https://raw.githack.com/Slam691410/gio910/main/site/assets/kai-config.js?v=20261226rls252"></script><script src="https://raw.githack.com/Slam691410/gio910/main/site/assets/gio-db-sinkron.js?v=20261226sinkron5"></script></html>

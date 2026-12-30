@@ -19,7 +19,7 @@
  *    ekosistem mendapat kartu "Denah Kantor — data live" (lantai, orang,
  *    agen, ruang) dari fakta yang sama, menaut ke peta denah di satu pintu.
  * 4) Pill status menampilkan cap waktu sinkron terakhir (WIB). Gagal
- *    (mis. kuota egress) -> isi statis tetap dipakai, pill jujur "statis".
+ *    (mis. data live tidak terjangkau) -> isi statis tetap dipakai, pill jujur "statis".
  * 5) Tema: token FIGMA_DESIGN_TOKENS dari configurations sebagai CSS
  *    variables; color-scheme gelap, seleksi/scrollbar/fokus diseragamkan.
  */
@@ -70,7 +70,7 @@
     if (pintuBawaanTampak()) return;
     var a = document.createElement("a");
     a.id = ID_LINK;
-    a.href = "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/denah3d.html";
+    a.href = "/denah3d.html";
     a.textContent = "🛡️ Masuk / Absen — Denah 3D (1 pintu)";
     a.title = "Satu-satunya pintu absen GIO910: Denah 3D (verifikasi biometrik e-KYC)";
     document.body.appendChild(a);
@@ -217,9 +217,9 @@
       })
       .catch(function () {
         document.body.setAttribute("data-gio-db-status", "statis");
-        pill.textContent = "DB aauk ● statis — sinkron menunggu kuota egress";
+        pill.textContent = "DB aauk ● statis — data live menunggu sinkron";
         pill.style.color = "#9fb0d0";
-        pasangKartuDenah("🏢 <b>Denah Kantor</b> — data live menunggu sinkron DB aauk (kuota egress). <a href=\"/denah3d.html\">Buka peta denah & absen di satu pintu →</a>");
+        pasangKartuDenah("🏢 <b>Denah Kantor</b> — data live menunggu sinkron DB aauk; snapshot statis tetap tersedia. <a href=\"/denah3d.html\">Buka peta denah & absen di satu pintu →</a>");
       });
   }
 

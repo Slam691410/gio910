@@ -1,6 +1,388 @@
 <!doctype html>
 <html lang="id">
-<head>
+<head><script data-gio-snap="1">(function(){
+  "use strict";
+  if (window.__GIO_SNAP_GUARD__) return;
+  var real = window.fetch;
+  if (typeof real !== "function") return;
+  window.__GIO_SNAP_GUARD__ = 1;
+  var SNAP_NAME = "gio-snapshot.json";
+  var state = { d: null, p: null, failAt: 0 };
+
+  function hasHeader(h, name) {
+    if (!h) return false;
+    name = String(name).toLowerCase();
+    try {
+      if (typeof h.get === "function") return !!(h.has ? h.has(name) : h.get(name));
+      if (Object.prototype.toString.call(h) === "[object Array]") {
+        for (var i = 0; i < h.length; i++) { if (String(h[i][0] || "").toLowerCase() === name) return true; }
+        return false;
+      }
+      for (var k in h) { if (String(k).toLowerCase() === name && h[k] !== undefined) return true; }
+    } catch (_) {}
+    return false;
+  }
+
+  function stripQS(u) { return String(u || "").replace(/[?#].*$/, ""); }
+
+  function candidates() {
+    var out = [], seen = {};
+    function add(u) {
+      if (!u) return;
+      var base = stripQS(u);
+      if (base.indexOf(SNAP_NAME) < 0) base = base.replace(/[^\/]+$/, SNAP_NAME);
+      if (seen[base]) return;
+      seen[base] = 1;
+      out.push(base);
+    }
+    try {
+      var sc = document.querySelectorAll('script[src*="assets/"]');
+      for (var i = 0; i < sc.length && i < 8; i++) {
+        var s = stripQS(sc[i].getAttribute("src") || sc[i].src || "");
+        var m = /^(.*\/assets\/)[^\/]+$/.exec(s);
+        if (m) add(m[1] + SNAP_NAME);
+      }
+    } catch (_) {}
+    try {
+      var href = String(location.href || "");
+      var mh = /htmlpreview\.github\.io\/\?https:\/\/github\.com\/Slam691410\/gio910\/blob\/main\/(site|github)\//.exec(href);
+      if (mh) add("https://raw.githack.com/Slam691410/gio910/main/" + mh[1] + "/assets/" + SNAP_NAME);
+    } catch (_) {}
+    try {
+      var dir = stripQS(location.href).replace(/[^\/]*$/, "");
+      add(dir + "assets/" + SNAP_NAME);
+      add(dir + "../assets/" + SNAP_NAME);
+    } catch (_) {}
+    add("https://raw.githack.com/Slam691410/gio910/main/site/assets/" + SNAP_NAME);
+    add("https://slam691410.github.io/gio910/assets/" + SNAP_NAME);
+    add("https://raw.githubusercontent.com/Slam691410/gio910/main/site/assets/" + SNAP_NAME);
+    return out;
+  }
+
+  function loadSeq(list, idx) {
+    if (idx >= list.length) return Promise.resolve(null);
+    var u = list[idx];
+    var pr;
+    try { pr = real(u, { cache: "force-cache", headers: { Accept: "application/json" } }); }
+    catch (_) { return loadSeq(list, idx + 1); }
+    return Promise.resolve(pr).then(function (r) {
+      if (!r || !r.ok) return loadSeq(list, idx + 1);
+      return Promise.resolve(r.json()).catch(function () { return null; }).then(function (j) {
+        if (j && j.responses && typeof j.responses === "object") return j;
+        return loadSeq(list, idx + 1);
+      });
+    }, function () { return loadSeq(list, idx + 1); });
+  }
+
+  function snapReady() {
+    if (state.d) return Promise.resolve(state.d);
+    if (state.p) return state.p;
+    if (state.failAt && Date.now() - state.failAt < 20000) return Promise.resolve(null);
+    state.p = loadSeq(candidates(), 0).then(function (d) {
+      state.p = null;
+      if (d) { state.d = d; state.failAt = 0; } else { state.failAt = Date.now(); }
+      return d;
+    }, function () { state.p = null; state.failAt = Date.now(); return null; });
+    return state.p;
+  }
+
+  function snapRes(v) {
+    return {
+      ok: true, status: 200, statusText: "OK (snapshot)", __gioSnapshot: true,
+      headers: { get: function (k) { return String(k || "").toLowerCase() === "content-type" ? "application/json" : null; } },
+      json: function () { return Promise.resolve(v); },
+      text: function () { return Promise.resolve(JSON.stringify(v)); },
+      clone: function () { return this; }
+    };
+  }
+
+  function rewriteErr(e) {
+    try {
+      if (e && typeof e.message === "string" && /Failed to fetch|NetworkError|Load failed|Request is not defined|fetch failed/i.test(e.message)) {
+        e.message = "Server data belum bisa dihubungi dari perangkat ini. Periksa koneksi lalu coba lagi.";
+      }
+    } catch (_) {}
+    return e;
+  }
+
+  function rows(R, key, sub) {
+    try {
+      var o = R[key];
+      if (!o) return [];
+      if (Array.isArray(o)) return o;
+      if (sub && Array.isArray(o[sub])) return o[sub];
+      for (var k in o) { if (Array.isArray(o[k])) return o[k]; }
+    } catch (_) {}
+    return [];
+  }
+
+  function mCash(r) {
+    if (!r) return r;
+    return {
+      ID: r.code || r.id, _uuid: r.id,
+      Tanggal: r.tx_date || String(r.created_at || "").slice(0, 10),
+      Jenis: r.kind || "Masuk", Kategori: r.coa || "", coa: r.coa || "",
+      Nominal: Number(r.amount || 0), Keterangan: r.note || "", Oleh: r.created_by_name || "",
+      Status: r.status || "Draft", Rekonsiliasi: r.reconciliation || "Belum",
+      entitas: r.entity || "PT HOLDING (induk)", lampiran: r.attachment || "",
+      periode: r.period || "", dibuatOleh: r.created_by || "", disetujuiOleh: r.approved_by || ""
+    };
+  }
+
+  function mIntake(r) {
+    if (!r) return r;
+    return {
+      ID: r.code || r.id, _uuid: r.id, Judul: r.title || "", Kategori: r.category || "Investasi",
+      Nilai: Number(r.amount || 0), Unit: r.unit || "", Pengaju: r.submitter_name || "",
+      PengajuID: r.submitter_id || "", Status: r.status || "Masuk", Riwayat: r.history || "",
+      TanggalBuat: r.created_date || "", tenggat: r.due_date || "",
+      lampiran: Array.isArray(r.attachments) ? r.attachments : [],
+      dasarPersetujuan: r.approval_basis || "", entitas: r.entity || "PT HOLDING (induk)"
+    };
+  }
+
+  function mAbsen(r) {
+    if (!r) return r;
+    var dist = r.distance_m != null ? Number(r.distance_m) : null;
+    var isOut = !!(r.outside_office || (dist != null && dist > 300) ||
+      (r.work_mode && r.work_mode !== "WFO Kantor Pusat") ||
+      /luar kantor|remote|wfh|dinas|lapangan/i.test(String(r.location || "")));
+    return {
+      ID: r.code || r.id, _uuid: r.id, Tanggal: r.att_date || "", Jam: r.att_time || "",
+      Nama: r.employee_name || "", UserID: r.user_code || r.user_id || "", Jenis: r.kind || "in",
+      Lokasi: r.location || "", LocationNote: r.location_note || "",
+      WorkMode: r.work_mode || (isOut ? "Luar Kantor / Remote" : "WFO Kantor Pusat"),
+      OutsideOffice: isOut, Lat: r.lat, Lng: r.lng, JarakMeter: dist,
+      FaceDigest: r.face_digest || "",
+      LivenessScore: r.liveness_score != null ? Number(r.liveness_score) : null,
+      SecondFactorType: r.second_factor_type || "", VoicePhrase: r.voice_phrase || "",
+      Metode: r.method || "", StatusVerifikasi: r.status || "Menunggu", DiverifikasiOleh: r.verified_by || ""
+    };
+  }
+
+  function mAudit(r) {
+    if (!r) return r;
+    var oldS = r.old_value != null ? (typeof r.old_value === "string" ? r.old_value : JSON.stringify(r.old_value)) : "";
+    var newS = r.new_value != null ? (typeof r.new_value === "string" ? r.new_value : JSON.stringify(r.new_value)) : "";
+    return {
+      Waktu: r.created_at || "",
+      Siapa: r.actor_name || (r.metadata && r.metadata.actor_name) || r.user_id || "Sistem",
+      Aksi: r.action || "", Modul: r.entity_type || "",
+      objekId: r.entity_id || (r.metadata && r.metadata.entity_ref) || "",
+      nilaiLama: oldS, nilaiBaru: newS, Sebelum: oldS, Sesudah: newS,
+      prevHash: r.hash_prev || "", hash: r.hash_curr || ""
+    };
+  }
+
+  function mDoc(r) {
+    if (!r) return r;
+    var o = {};
+    for (var k in r) o[k] = r[k];
+    o.ID = r.id || r.code || r.ID || r.title || "";
+    o.Judul = r.title || "";
+    o.Jenis = r.document_type || "";
+    o.Kategori = r.category || "";
+    o.Entitas = r.entity_code || "";
+    o.Klasifikasi = r.confidentiality || "";
+    o.Oleh = r.author_name || r.entity_code || "";
+    o.Tanggal = r.updated_at || r.created_at || "";
+    o.Isi = r.summary || r.content || ("Klasifikasi: " + (r.confidentiality || "-") + " \u00b7 Kategori: " + (r.category || "-"));
+    return o;
+  }
+
+  function sysStatus(d, R) {
+    var ss = R["system-status"] && R["system-status"].status;
+    var fs = R["finance/summary"] || {};
+    return {
+      ok: true,
+      mode: "snapshot-statistik",
+      ditarik: (ss && ss.ditarik) || (d.__meta && d.__meta.ditarik) || null,
+      tables: {
+        pengguna: rows(R, "karyawan", "karyawan").length,
+        tugas: rows(R, "tugas", "tugas").length,
+        intake: rows(R, "intake", "intake").length,
+        keuangan: rows(R, "keuangan", "kas").length,
+        absen: rows(R, "absen", "absensi").length,
+        dokumen: rows(R, "documents", "documents").length,
+        audit: rows(R, "audit-trail", "audit").length
+      },
+      timezone: "Asia/Jakarta (WIB)",
+      activeSessions: 0,
+      closedPeriods: fs.closedPeriods || [],
+      coaCount: (fs.coa || []).length,
+      storagePath: "assets/" + SNAP_NAME
+    };
+  }
+
+  function dashboardOf(R) {
+    var tg = rows(R, "tugas", "tugas"), ik = rows(R, "intake", "intake");
+    var dk = rows(R, "documents", "documents"), au = rows(R, "audit-trail", "audit");
+    var ab = rows(R, "absen", "absensi");
+    var fs = (R["finance/summary"] && R["finance/summary"].totals) || {};
+    var done = 0, antre = 0, menunggu = 0;
+    for (var i = 0; i < tg.length; i++) { if (/selesai|done/i.test(String(tg[i].status || tg[i].Status || ""))) done++; }
+    for (var j = 0; j < ik.length; j++) { if (/masuk|direview|perlu info/i.test(String(ik[j].status || ""))) antre++; }
+    for (var m = 0; m < ab.length; m++) { if (/menunggu/i.test(String(ab[m].status || ""))) menunggu++; }
+    return {
+      antrean: antre, totalIntake: ik.length, tugasSelesai: done, totalTugas: tg.length,
+      saldoKas: Number(fs.kas1101 || 0), totalMasuk: Number(fs.pendapatanOperasional || 0),
+      totalKeluar: Number(fs.bebanOperasional || 0), biayaBulanIni: 0,
+      dcptTarget: 1462200000, entitasAktif: 7, dokumen: dk.length, absenMenunggu: menunggu,
+      auditTerakhir: au.slice(0, 8).map(mAudit),
+      financeSummary: R["finance/summary"] || null, terbatas: false
+    };
+  }
+
+  function configRowsOf(d) {
+    var cf = d.__rest__ && d.__rest__.configurations;
+    if (cf && typeof cf === "object") {
+      var out = [];
+      for (var k in cf) out.push({ key: k, value: cf[k], category: null });
+      if (out.length) return out;
+    }
+    return (d.responses && d.responses.config && d.responses.config.configs) || [];
+  }
+
+  function cfgByQuery(cf, q) {
+    var m = /(?:^|&)key=eq\.([^&]+)/.exec(q);
+    if (m) {
+      var key = decodeURIComponent(m[1]);
+      if (cf[key] === undefined) return undefined;
+      return [{ key: key, value: cf[key] }];
+    }
+    m = /(?:^|&)key=in\.\(([^)]*)\)/.exec(q);
+    if (m) {
+      var out = [], ks = m[1].split(",");
+      for (var i = 0; i < ks.length; i++) {
+        var kk = decodeURIComponent(ks[i].trim());
+        if (cf[kk] !== undefined) out.push({ key: kk, value: cf[kk] });
+      }
+      return out.length ? out : undefined;
+    }
+    return undefined;
+  }
+
+  function qp(q, name) {
+    var re = new RegExp("(?:^|&)" + name + "=([^&]*)");
+    var m = re.exec(q || "");
+    return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : "";
+  }
+
+  function route(p, R, d, apiKey) {
+    function A(key) { return R[key]; }
+    if (p === "tugas") { var tg = rows(R, "tugas", "tugas"); return apiKey ? { success: true, tugas: tg } : tg; }
+    if (p === "keuangan") { var ks = rows(R, "keuangan", "kas"); return apiKey ? { kas: ks } : ks.map(mCash); }
+    if (p === "intake") { var ik = rows(R, "intake", "intake"); return apiKey ? { intake: ik } : ik.map(mIntake); }
+    if (p === "absen") { var ab = rows(R, "absen", "absensi"); return apiKey ? { absensi: ab } : ab.map(mAbsen); }
+    if (p === "attendance/live") return A("attendance/live");
+    if (p === "documents") return { success: true, documents: rows(R, "documents", "documents").map(mDoc) };
+    if (p === "dokumen") return rows(R, "documents", "documents").map(mDoc);
+    if (p === "audit-trail") return { audit: rows(R, "audit-trail", "audit") };
+    if (p === "audit") return rows(R, "audit-trail", "audit").map(mAudit);
+    if (p === "audit/verify") return A("audit/verify");
+    if (p === "audit/denials") return A("audit/denials");
+    if (p === "karyawan") return { karyawan: rows(R, "karyawan", "karyawan") };
+    if (p === "pengguna") { var kr = rows(R, "karyawan", "karyawan"); return apiKey ? { karyawan: kr } : kr; }
+    if (p === "auth/profiles") { var pf = rows(R, "auth/profiles", "profiles"); return apiKey ? { profiles: pf } : pf; }
+    // Jangan pernah menyamaratakan sesi: auth/me tetap memakai server asli.
+    if (p === "auth/me") return undefined;
+    if (p === "media") return A("media");
+    if (p === "health") return A("health");
+    if (p === "system-status") return { status: sysStatus(d, R) };
+    if (p === "system/status") return sysStatus(d, R);
+    if (p === "dashboard") return dashboardOf(R);
+    if (p === "config") return { configs: configRowsOf(d) };
+    if (p === "finance/summary") {
+      var fs = A("finance/summary");
+      if (!fs) return undefined;
+      var w = {};
+      for (var c in fs) w[c] = fs[c];
+      w.summary = fs;
+      return w;
+    }
+    if (p === "finance/journals" || p === "finance/pajak" || p === "finance/payroll" ||
+        p === "finance/deposits" || p === "finance/procurement" || p === "finance/tagihan") return A(p);
+    if (p === "copyhub/orders" || p === "copyhub/blog" || p === "copyhub/config" || p === "copyhub/params") return A(p);
+    if (p === "connectors" || p === "agents" || p === "crm" || p === "facility" || p === "registers" ||
+        p === "seo/inquiries" || p === "blockchain/overview" || p === "integrations/overview" ||
+        p === "holding/catalog" || p === "holding/portfolio" || p === "kyc/list" || p === "kyc/me") return A(p);
+    if (p === "live-overview" || p === "live_overview") return A("live-overview");
+    if (p === "absen/challenge") return undefined;
+    if (A(p) !== undefined && p.indexOf("/") < 0) return A(p);
+    if (A(p.replace(/_/g, "-")) !== undefined) return A(p.replace(/_/g, "-"));
+    return undefined;
+  }
+
+  function lookup(d, url, apiKey) {
+    if (!d || !d.responses) return undefined;
+    var R = d.responses, REST = d.__rest__ || {};
+    var s = String(url || "");
+    var h = s.indexOf("#"); if (h > -1) s = s.slice(0, h);
+    var q = "", qi = s.indexOf("?");
+    if (qi > -1) { q = s.slice(qi + 1); s = s.slice(0, qi); }
+    var p = s;
+    var ir = p.indexOf("/rest/v1/");
+    if (ir > -1) {
+      var tbl = p.slice(ir + 9).split("/")[0];
+      var alias = { dokumen: "documents", audit: "audit-trail", pengguna: "karyawan" };
+      if (alias[tbl]) tbl = alias[tbl];
+      if (tbl === "configurations") return cfgByQuery(REST.configurations || {}, q);
+      if (tbl === "gio_live_facts") return REST.gio_live_facts || (R["__facts__"] && R["__facts__"][0] ? [{ facts: R["__facts__"][0].facts || R["__facts__"][0] }] : undefined);
+      if (tbl === "ai_agent_definitions") return REST.ai_agent_definitions;
+      if (tbl === "documents") { var dl = rows(R, "documents", "documents"); return dl.length ? dl.map(mDoc) : undefined; }
+      if (REST[tbl] !== undefined) return REST[tbl];
+      if (R[tbl] !== undefined) {
+        var rv = R[tbl];
+        if (Array.isArray(rv)) return rv;
+        if (rv && typeof rv === "object") {
+          for (var rk in rv) { if (Array.isArray(rv[rk])) return rv[rk]; }
+        }
+      }
+      return undefined;
+    }
+    var i = p.indexOf("/functions/v1/gio910-api");
+    if (i > -1) p = p.slice(i + 24);
+    i = p.indexOf("/api/");
+    if (i > -1) p = p.slice(i + 5);
+    else if (p.indexOf("/api") === 0) p = p.slice(4);
+    p = p.replace(/^\/+|\/+$/g, "");
+    if (!p) return undefined;
+    if (p === "hub" || p.indexOf("hub/") === 0) {
+      var sc = qp(q, "scope"), pt = qp(q, "path");
+      if (!sc && p.indexOf("hub/") === 0) { var rest2 = p.slice(4); var sl = rest2.indexOf("/"); if (sl > -1) { sc = rest2.slice(0, sl); pt = rest2.slice(sl + 1); } else { sc = rest2; pt = ""; } }
+      if (sc) p = pt ? (sc + "/" + pt) : sc;
+    }
+    return route(p, R, d, apiKey);
+  }
+
+  window.fetch = function (input, init) {
+    var self = this, args = arguments;
+    var url = typeof input === "string" ? input : ((input && input.url) || "");
+    var method = String((init && init.method) || (input && input.method) || "GET").toUpperCase();
+    if (method !== "GET" || !url) return real.apply(self, args);
+    var apiKey = hasHeader(init && init.headers, "apikey");
+    var pr;
+    try { pr = real.apply(self, args); } catch (e0) { pr = Promise.reject(e0); }
+    return pr.then(function (r) {
+      if (r && r.ok) return r;
+      return snapReady().then(function (d) {
+        var v = lookup(d, url, apiKey);
+        if (v === undefined || v === null) return r;
+        return snapRes(v);
+      }, function () { return r; });
+    }, function (e) {
+      return snapReady().then(function (d) {
+        var v = lookup(d, url, apiKey);
+        if (v !== undefined && v !== null) return snapRes(v);
+        throw rewriteErr(e);
+      }, function () { throw rewriteErr(e); });
+    });
+  };
+
+  window.__gioSnapLookup = function (url, apiKey) { return lookup(state.d, url, apiKey !== false); };
+  window.__GIO_SNAP_STATE__ = state;
+  snapReady();
+})();</script>
 <!--gio-speech-v1--><script>(function(){"use strict";
 if(window.__GIO_SPEECH__)return;window.__GIO_SPEECH__=1;
 var RULES=[
@@ -265,8 +647,8 @@ table, pre, code {
       <button id="gioGateOnboardBtn" type="button" style="width:100%;margin-top:8px;padding:9px;border-radius:9px;border:1px solid #2b4370;background:#13203b;color:#cbd5e1;font-weight:700;font-size:12px;cursor:pointer">🪪 Belum Daftar KTP/KIA/Paspor? Aktivasi Awal e-KYC →</button>
       <div id="gioGateMsg" style="margin-top:10px;font-size:12px;color:#fda4af"></div>
       <div style="margin-top:14px;padding-top:12px;border-top:1px solid #1e293b;display:flex;justify-content:space-between;font-size:12px">
-        <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/gerai.html" style="color:#7dd3fc;text-decoration:none">🛍️ Toko Publik PT Gerai</a>
-        <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/karir.html" style="color:#93a6c8;text-decoration:none">💼 Karir &amp; Publik</a>
+        <a href="/gerai.html" style="color:#7dd3fc;text-decoration:none">🛍️ Toko Publik PT Gerai</a>
+        <a href="/karir.html" style="color:#93a6c8;text-decoration:none">💼 Karir &amp; Publik</a>
       </div>
     </div>`;
     document.body.appendChild(div);
@@ -301,7 +683,7 @@ table, pre, code {
 
   <header class="topbar">
     <div class="brand"><span>🧭 GIO910 RCOS v9.2.0 UNIFIED COMMAND CENTER</span><span class="pill info">Real Company Operating System</span><span id="health-pill" class="pill warn">Memeriksa API...</span></div>
-    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span id="actor-badge" class="pill">Belum Login</span><a class="btn sec sm" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/portal.html">← Portal Kantor AI</a><a class="btn prim sm" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/investasi.html">📊 Investment OS</a><a class="btn teal sm" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/pos.html">🧾 Multi-Outlet POS v9.2.0</a><a class="btn sec sm" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/gerai.html">🛍️ Toko Publik</a><a class="btn amber sm" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/karir.html">🎯 Karir &amp; Trading Sim</a><a class="btn sec sm" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/parameter.html">⚙️ Parameter</a><a class="btn sec sm" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/ekosistem.html">Ekosistem</a><button id="btn-cmdk" class="btn sec sm no-print" type="button" title="Quick Switcher (Ctrl+K)">⌘K Cepat</button><button id="btn-export-snap" class="btn sec sm no-print" type="button" title="Unduh Snapshot Eksekutif JSON">⬇ JSON</button><button id="btn-print-pdf" class="btn sec sm no-print" type="button" onclick="window.print()" title="Cetak / Simpan PDF Eksekutif">🖨️ PDF</button><button id="btn-refresh" class="btn sm" type="button">↻ Segarkan</button><button id="btn-logout" class="btn sec sm hidden" type="button">Keluar</button></div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span id="actor-badge" class="pill">Belum Login</span><a class="btn sec sm" href="/portal.html">← Portal Kantor AI</a><a class="btn prim sm" href="/investasi.html">📊 Investment OS</a><a class="btn teal sm" href="/pos.html">🧾 Multi-Outlet POS v9.2.0</a><a class="btn sec sm" href="/gerai.html">🛍️ Toko Publik</a><a class="btn amber sm" href="/karir.html">🎯 Karir &amp; Trading Sim</a><a class="btn sec sm" href="/parameter.html">⚙️ Parameter</a><a class="btn sec sm" href="/ekosistem.html">Ekosistem</a><button id="btn-cmdk" class="btn sec sm no-print" type="button" title="Quick Switcher (Ctrl+K)">⌘K Cepat</button><button id="btn-export-snap" class="btn sec sm no-print" type="button" title="Unduh Snapshot Eksekutif JSON">⬇ JSON</button><button id="btn-print-pdf" class="btn sec sm no-print" type="button" onclick="window.print()" title="Cetak / Simpan PDF Eksekutif">🖨️ PDF</button><button id="btn-refresh" class="btn sm" type="button">↻ Segarkan</button><button id="btn-logout" class="btn sec sm hidden" type="button">Keluar</button></div>
   </header>
   <main class="wrap">
     <section id="auth-gate" class="card" style="max-width:540px;margin:28px auto;">
@@ -540,7 +922,7 @@ table, pre, code {
       <div class="tab-pane hidden" id="tab-pos">
         <div class="banner ok" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
           <div><strong>🧾 Multi-Outlet POS v9.2.0 Aktif (4 Mode: Ritel, F&amp;B Meja/Split-Pay, Jasa/Booking, Grosir/B2B):</strong> Dilengkapi Shift Kasir (Buka/Tutup Kas + Selisih), Void Jurnal Balik, dan Transfer Stok Multi-Gudang.</div>
-          <a class="btn teal sm" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/pos.html">Buka Terminal POS v9.2.0 →</a>
+          <a class="btn teal sm" href="/pos.html">Buka Terminal POS v9.2.0 →</a>
         </div>
         <div class="grid g-2">
           <div class="card">
@@ -561,7 +943,7 @@ table, pre, code {
 
         <div class="grid g-2" style="margin-top:14px;">
           <div class="card">
-            <h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><span>📈 Laporan Z-Report Harian &amp; Valuasi Stok</span><a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/gerai.html" class="btn teal sm" style="text-decoration:none;">🛒 Buka Kasir Storefront</a></h3>
+            <h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><span>📈 Laporan Z-Report Harian &amp; Valuasi Stok</span><a href="/gerai.html" class="btn teal sm" style="text-decoration:none;">🛒 Buka Kasir Storefront</a></h3>
             <div id="pos-val-kpis" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;"></div>
             <div class="scroll-x"><table><thead><tr><th>Tanggal</th><th>Cabang</th><th>Metode</th><th class="num">Tx</th><th class="num">Omzet</th><th class="num">Pajak PPN (0%/11%)</th></tr></thead><tbody id="pos-z-tbody"></tbody></table></div>
           </div>
@@ -884,7 +1266,7 @@ table, pre, code {
     async function opsFetch(p,o={}){const r=await fetch("https://gio910gerai.vercel.app/api/ops"+p,{...o,headers:authHeaders(o.headers||{})});const d=await r.json().catch(()=>({ok:false,error:"HTTP "+r.status}));if(!r.ok||d.ok===false)throw new Error(d.error||"HTTP "+r.status);return d;}
     async function downloadCsv(u,fn){try{const r=await fetch(u,{headers:authHeaders()});if(!r.ok)throw new Error("HTTP "+r.status);const a=document.createElement("a");a.href=URL.createObjectURL(await r.blob());a.download=fn;a.click();toast("Unduhan "+fn+" dimulai!");}catch(e){toast("CSV Error: "+e.message);}}
     async function checkHealth(){try{const d=await(await fetch("https://gio910gerai.vercel.app/api/ops/health")).json();$("health-pill").textContent=d.ok?"API Live · "+d.version:"API Gangguan";$("health-pill").className="pill "+(d.ok?"ok":"err");}catch(_){$("health-pill").textContent="Offline";$("health-pill").className="pill err";}}
-    async function loadCommandCenter(){try{const d=await opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/command-center");STATE.data=d;if(STATE.token&&d.actor){persistSharedSession(STATE.token,{id:d.actor.userId||"",ID:d.actor.userId||"",Nama:d.actor.name,name:d.actor.name,Email:d.actor.email,email:d.actor.email,Tier:d.actor.role,role:d.actor.role});}$("auth-gate").classList.add("hidden");$("app-shell").classList.remove("hidden");$("btn-logout").classList.remove("hidden");$("actor-badge").textContent=`${d.actor.name} (${d.actor.role})`;$("actor-badge").className="pill ok";renderOverview(d);loadTabDetails();}catch(e){$("auth-gate").classList.remove("hidden");$("app-shell").classList.add("hidden");if(STATE.token||STATE.masterKey){$("login-err").textContent="Sesi tidak valid / kedaluwarsa: "+e.message+" — silakan masuk kembali dengan Password/PIN atau OTP 1-Klik.";clearSharedSession();STATE.token="";}}}
+    async function loadCommandCenter(){try{const d=await opsFetch("/command-center");STATE.data=d;if(STATE.token&&d.actor){persistSharedSession(STATE.token,{id:d.actor.userId||"",ID:d.actor.userId||"",Nama:d.actor.name,name:d.actor.name,Email:d.actor.email,email:d.actor.email,Tier:d.actor.role,role:d.actor.role});}$("auth-gate").classList.add("hidden");$("app-shell").classList.remove("hidden");$("btn-logout").classList.remove("hidden");$("actor-badge").textContent=`${d.actor.name} (${d.actor.role})`;$("actor-badge").className="pill ok";renderOverview(d);loadTabDetails();}catch(e){$("auth-gate").classList.remove("hidden");$("app-shell").classList.add("hidden");if(STATE.token||STATE.masterKey){$("login-err").textContent="Sesi tidak valid / kedaluwarsa: "+e.message+" — silakan masuk kembali dengan Password/PIN atau OTP 1-Klik.";clearSharedSession();STATE.token="";}}}
     function renderOverview(d){
       const h=d.health||{};
       const cards=[["Peta Jalan RCOS",`${h.roadmap_done||0} / ${h.roadmap_total||18}`,"Milestone sistem selesai","ok"],["Akun SDM",`${h.users_total||0}`,`Email asli: ${h.users_real_email||0} · Onboarded: ${h.users_onboarded||0} · Kapasitas denah: 183 orang · 384 ruang`,"info"],["Tugas AI Yatim / Overdue",`${h.orphan_ai_tasks||0} / ${h.overdue_tasks||0}`,"Semua tugas punya PIC manusia",(h.orphan_ai_tasks||h.overdue_tasks)?"warn":"ok"],["7 PT · Vendor",`${h.entities_count||0} PT · ${h.vendors_count||0} Vnd`,`Terverifikasi: ${h.entities_verified_real||0}/7`,"info"],["Tagihan: Nyata vs Seed",`${h.real_tagihan_count||0} nyata`,`${h.seed_tagihan_count||0} tagihan contoh (seed, 2026-11) — bukan penjualan riil`,h.real_tagihan_count>0?"ok":"warn"],["Unit Properti Riil",`${h.real_property_units||0} riil`,`Master 900 unit belum diimpor (0 = belum ada unit riil)`,"warn"],["DMS · POS · Backup",`${h.dms_uploaded_files||0} · ${h.pos_products_count||0} · ${h.backup_logs_count||0}`,"Brankas · SKU · SHA-256 Cron","info"]];
@@ -896,7 +1278,7 @@ table, pre, code {
       $("neraca-tbody").innerHTML=(d.neraca||[]).map(n=>`<tr><td><strong>${n.entity_code}</strong> · ${n.entity_name}</td><td class="num">${rp(n.total_aset)}</td><td class="num">${rp(n.total_liabilitas)}</td><td class="num">${rp(n.total_ekuitas)}</td><td class="num"><span class="pill ${Math.abs(Number(n.selisih_neraca))<1?"ok":"err"}">${rp(n.selisih_neraca)}</span></td></tr>`).join("")||`<tr><td colspan="5">Kosong</td></tr>`;
       $("backup-tbody").innerHTML=(d.backups||[]).map(b=>`<tr><td>${new Date(b.created_at).toLocaleString("id-ID")}</td><td><code>${b.source}</code></td><td><span class="pill ok">${b.status}</span></td><td><code>${(b.metadata?.sha256_checksum||"-").slice(0,18)}…</code></td></tr>`).join("");
       const sc=d.scorecard||{};const dm=sc.dimensions||{};const am=sc.advisor_metrics||{};
-      if($("sc-headline")){$("sc-headline").innerHTML=`Indikator grup · <a style="color:#7dd3fc" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/ekosistem.html">Lihat sumber dan waktu pemeriksaan ↗</a>`;$("sc-pills").innerHTML=[["Security",dm.security_hardening,"ok"],["Perf",dm.database_performance,"ok"],["Accounting",dm.accounting_integrity,"ok"],["Integrations",dm.ecosystem_integration,"info"],["Roadmap",dm.roadmap_execution,"info"],["Real Data",dm.real_company_data_readiness,"warn"]].map(([k,v,c])=>`<span class="pill ${c}">${k}: ${v??0}</span>`).join("");}
+      if($("sc-headline")){$("sc-headline").innerHTML=`Indikator grup · <a style="color:#7dd3fc" href="/ekosistem.html">Lihat sumber dan waktu pemeriksaan ↗</a>`;$("sc-pills").innerHTML=[["Security",dm.security_hardening,"ok"],["Perf",dm.database_performance,"ok"],["Accounting",dm.accounting_integrity,"ok"],["Integrations",dm.ecosystem_integration,"info"],["Roadmap",dm.roadmap_execution,"info"],["Real Data",dm.real_company_data_readiness,"warn"]].map(([k,v,c])=>`<span class="pill ${c}">${k}: ${v??0}</span>`).join("");}
       if($("konsol-tbody")){$("konsol-tbody").innerHTML=(d.konsolidasi||[]).map(k=>`<tr><td><strong>${k.entity_code}</strong><br/><small style="color:var(--muted)">${k.entity_name}</small></td><td class="num">${rp(k.kas_bank_idr)}</td><td class="num">${rp(k.piutang_idr)}</td><td class="num">${rp(k.total_aset_idr)}</td><td class="num">${rp(k.total_liabilitas_idr)}</td><td class="num">${rp(k.total_ekuitas_idr)}</td><td class="num">${rp(k.laba_bersih_idr)}</td><td class="num">${k.current_ratio!=null?k.current_ratio+"x":"-"}</td><td><span class="pill ${k.is_verified_real?"ok":"warn"}">${k.is_verified_real?"Verified":"Pending NPWP"}</span></td></tr>`).join("");}
       if($("cashflow-tbody")){$("cashflow-tbody").innerHTML=(d.arusKas||[]).map(a=>`<tr><td><strong>${a.entity_code}</strong> · ${a.entity_name}</td><td>${a.periode}</td><td class="num">${rp(a.arus_kas_operasi)}</td><td class="num">${rp(a.arus_kas_investasi)}</td><td class="num">${rp(a.arus_kas_pendanaan)}</td><td class="num"><strong>${rp(a.perubahan_kas_bersih)}</strong></td></tr>`).join("")||`<tr><td colspan="6">Belum ada arus kas.</td></tr>`;}
       if($("webhooks-tbody")){$("webhooks-tbody").innerHTML=(d.webhooks||[]).map(w=>`<tr><td><code>${w.provider}</code></td><td>${w.name}</td><td><span class="pill ${w.is_active?"ok":"warn"}">${w.last_status_code||"Siap"}</span></td><td>${w.last_delivered_at?new Date(w.last_delivered_at).toLocaleString("id-ID"):"Menunggu event"}</td></tr>`).join("")||`<tr><td colspan="4">Belum ada webhook.</td></tr>`;}
@@ -907,10 +1289,10 @@ table, pre, code {
       const f=STATE.rmFilter,badge=(s)=>s==="done"?"ok":(s==="blocked_external"?"err":(s==="ready_for_data"?"info":"warn"));
       $("roadmap-tbody").innerHTML=list.filter(m=>f==="all"||m.status===f).map(m=>`<tr><td><code>${m.code}</code></td><td><small>${m.phase.replace(/_/g," ")}</small></td><td><strong>${m.domain}</strong><br/>${m.title}<br/><small style="color:var(--muted)">${m.acceptance_criteria}</small></td><td>${m.owner_pic}<br/><small style="color:var(--muted)">Deputy: ${m.deputy_pic}</small></td><td>${m.due_date||"-"}</td><td><span class="pill ${badge(m.status)}">${m.status}</span><br/><small style="color:var(--muted)">${m.evidence_note||""}</small></td><td><select id="rm-sel-${m.code}" style="min-width:120px;margin-bottom:4px;">${["done","in_progress","ready_for_data","blocked_external","pending"].map(s=>`<option value="${s}" ${s===m.status?"selected":""}>${s}</option>`).join("")}</select><button class="btn sec sm" type="button" onclick="updateMilestone('${m.code}')">Simpan</button></td></tr>`).join("");
     }
-    async function updateMilestone(c){const s=val("rm-sel-"+c),n=prompt("Catatan bukti "+c+":");try{await opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/roadmap/update",{method:"POST",body:JSON.stringify({code:c,status:s,evidence_note:n??undefined})});toast("Milestone "+c+" -> "+s);loadCommandCenter();}catch(e){toast(e.message);}}
+    async function updateMilestone(c){const s=val("rm-sel-"+c),n=prompt("Catatan bukti "+c+":");try{await opsFetch("/roadmap/update",{method:"POST",body:JSON.stringify({code:c,status:s,evidence_note:n??undefined})});toast("Milestone "+c+" -> "+s);loadCommandCenter();}catch(e){toast(e.message);}}
     async function loadTabDetails(){
       try{
-        const[p2p,prop,hr,pos,dms]=await Promise.all([opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/procurement/vendors"),opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/property/units"),opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/hr/overview"),opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/pos/catalog"),opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/dms/files")]);
+        const[p2p,prop,hr,pos,dms]=await Promise.all([opsFetch("/procurement/vendors"),opsFetch("/property/units"),opsFetch("/hr/overview"),opsFetch("/pos/catalog"),opsFetch("/dms/files")]);
         $("vnd-cnt").textContent=(p2p.vendors||[]).length;$("vendors-tbody").innerHTML=(p2p.vendors||[]).map(v=>`<tr><td><code>${v.vendor_code}</code></td><td>${v.name}</td><td>${v.category}</td><td>${v.pph_type} (${Math.round(Number(v.pph_rate||0)*100)}%)</td><td><span class="pill ok">${v.status}</span></td></tr>`).join("");
         $("bast-po").innerHTML=(p2p.orders||[]).map(o=>`<option value="${o.id}">${o.po_number} · ${o.vendor} · ${rp(o.nilai)} (${o.status})</option>`).join("");
         $("bast-tbody").innerHTML=(p2p.goods_receipts||[]).map(g=>`<tr><td><code>${g.bast_number}</code></td><td>${g.vendor_invoice_no||"-"}</td><td class="num">${rp(g.dpp_amount)}</td><td class="num">${rp(g.pph23_amount)}</td><td class="num">${rp(g.net_payable)}</td><td>#${g.ap_journal_id||"-"}</td></tr>`).join("")||`<tr><td colspan="6">Belum ada BAST.</td></tr>`;
@@ -923,7 +1305,7 @@ table, pre, code {
         $("dms-tbody").innerHTML=(dms.documents||[]).map(doc=>`<tr><td><strong>${doc.title||doc.name||"-"}</strong></td><td><code>${doc.entity_code||"ENT-HOLD"}</code></td><td><code>${doc.storage_bucket||"-"}</code></td><td>${doc.expiry_date||"-"}</td><td>${doc.storage_path?`<button class="btn sec sm" onclick="dmsDownload('${doc.storage_bucket}','${doc.storage_path}')">⬇ Unduh</button>`:`<span class="pill warn">Belum upload</span>`}</td></tr>`).join("");
       }catch(e){console.warn(e.message);}
     }
-    async function dmsDownload(b,p){try{const r=await opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/dms/signed-download",{method:"POST",body:JSON.stringify({bucket:b,path:p})});window.open(r.signed_url,"_blank","noopener");}catch(e){toast(e.message);}}
+    async function dmsDownload(b,p){try{const r=await opsFetch("/dms/signed-download",{method:"POST",body:JSON.stringify({bucket:b,path:p})});window.open(r.signed_url,"_blank","noopener");}catch(e){toast(e.message);}}
     document.querySelectorAll(".tab-btn").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab-btn").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".tab-pane").forEach(x=>x.classList.add("hidden"));b.classList.add("active");$("tab-"+b.dataset.tab).classList.remove("hidden");}));
     document.querySelectorAll(".rm-filter").forEach(b=>b.addEventListener("click",()=>{STATE.rmFilter=b.dataset.st;renderMilestones(STATE.data?.milestones||[]);}));
     $("mode-pwd-btn").addEventListener("click",()=>{$("login-form").classList.remove("hidden");$("otp-form").classList.add("hidden");$("mode-pwd-btn").className="btn sm";$("mode-otp-btn").className="btn sec sm";$("login-err").textContent="";});
@@ -935,32 +1317,32 @@ table, pre, code {
     $("btn-use-master").addEventListener("click",()=>{STATE.masterKey=val("lg-raw");STATE.token="";loadCommandCenter();});
     $("btn-logout").addEventListener("click",()=>{if(STATE.token){fetch(AUTH_API+"/logout",{method:"POST",headers:{"X-Session-Token":STATE.token}}).catch(()=>{});}STATE.token="";STATE.masterKey="";clearSharedSession();location.reload();});
     $("btn-refresh").addEventListener("click",()=>{checkHealth();loadCommandCenter();});
-    $("entity-form").addEventListener("submit",async ev=>{ev.preventDefault();try{await opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/entities/upsert",{method:"POST",body:JSON.stringify({code:val("ent-code"),name:val("ent-name"),npwp:val("ent-npwp"),nib:val("ent-nib"),bank_name:val("ent-bank"),bank_account_no:val("ent-acc")})});toast("Entitas disimpan!");loadCommandCenter();}catch(e){toast(e.message);}});
-    $("btn-close-period").addEventListener("click",async()=>{if(!confirm("Tutup buku & kunci periode "+val("cls-per")+"?"))return;try{await opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/accounting/close-period",{method:"POST",body:JSON.stringify({periode:val("cls-per"),entity_code:val("cls-ent")})});toast("Tutup buku sukses!");loadCommandCenter();}catch(e){toast(e.message);}});
-    $("btn-bank-import").addEventListener("click",async()=>{const rows=val("bank-csv").split(/\r?\n/).filter(Boolean).map(l=>{const[tx_date,description,debit,credit,balance,ref]=l.split(",");return{tx_date,description,debit:Number(debit||0),credit:Number(credit||0),balance:Number(balance||0),ref};});try{const r=await opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/accounting/bank-import",{method:"POST",body:JSON.stringify({entity_code:val("cls-ent"),rows})});toast(`Impor ${r.imported} · Cocok: ${r.auto_matched}`);}catch(e){toast(e.message);}});
-    $("journal-form").addEventListener("submit",async ev=>{ev.preventDefault();const a=Number(val("j-amt"));try{const r=await opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/accounting/post-journal",{method:"POST",body:JSON.stringify({entity_code:val("j-ent"),ref:val("j-ref"),periode:val("j-per"),keterangan:val("j-desc"),lines:[{kode:val("j-dr-coa"),debit:a,kredit:0},{kode:val("j-cr-coa"),debit:0,kredit:a}]})});toast("Jurnal #"+r.journal_id+" diposting!");loadCommandCenter();}catch(e){toast(e.message);}});
-    $("vendor-form").addEventListener("submit",async ev=>{ev.preventDefault();try{await opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/procurement/vendors",{method:"POST",body:JSON.stringify({vendor_code:val("v-code"),name:val("v-name"),npwp:val("v-npwp"),category:val("v-cat")})});toast("Vendor disimpan!");loadTabDetails();}catch(e){toast(e.message);}});
-    $("bast-form").addEventListener("submit",async ev=>{ev.preventDefault();try{const r=await opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/procurement/bast",{method:"POST",body:JSON.stringify({po_id:val("bast-po"),invoice_no:val("bast-inv"),faktur_no:val("bast-fp"),apply_ppn:$("bast-ppn").checked,apply_pph23:$("bast-pph").checked})});toast("BAST "+r.result.bast_number+" & GL #"+r.result.ap_journal_id+" sukses!");loadCommandCenter();}catch(e){toast(e.message);}});
-    $("btn-prop-import").addEventListener("click",async()=>{const units=val("prop-csv").split(/\r?\n/).filter(Boolean).map(l=>{const[unit_code,tower,floor,unit_type,area_sqm,occupancy_status,tenant_name,service_charge_rate_sqm,monthly_rent_idr,parking_fee_idr]=l.split(",");return{unit_code,tower,floor:Number(floor||1),unit_type,area_sqm:Number(area_sqm||45),occupancy_status,tenant_name,service_charge_rate_sqm:Number(service_charge_rate_sqm||28000),monthly_rent_idr:Number(monthly_rent_idr||0),parking_fee_idr:Number(parking_fee_idr||0)};});try{const r=await opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/property/units/import",{method:"POST",body:JSON.stringify({units})});toast(r.imported+" unit diimpor!");loadCommandCenter();}catch(e){toast(e.message);}});
-    $("btn-prop-bill").addEventListener("click",async()=>{const p=prompt("Periode (YYYY-MM):","2026-12");if(!p)return;try{const r=await opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/property/generate-billing",{method:"POST",body:JSON.stringify({periode:p})});toast(r.result.units_billed+" unit ditagih · "+rp(r.result.total_ar_idr));}catch(e){toast(e.message);}});
-    $("meter-form").addEventListener("submit",async ev=>{ev.preventDefault();try{await opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/property/meters",{method:"POST",body:JSON.stringify({unit_code:val("m-unit"),periode:val("m-per"),electric_prev_kwh:Number(val("m-e1")||0),electric_curr_kwh:Number(val("m-e2")||0),water_prev_m3:Number(val("m-w1")||0),water_curr_m3:Number(val("m-w2")||0)})});toast("Meteran disimpan!");}catch(e){toast(e.message);}});
-    $("sp-form").addEventListener("submit",async ev=>{ev.preventDefault();try{await opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/property/collection-notice",{method:"POST",body:JSON.stringify({unit_code:val("sp-unit"),level:val("sp-lvl"),tenant_name:val("sp-name"),arrears_idr:Number(val("sp-amt"))})});toast("Surat "+val("sp-lvl")+" diterbitkan!");}catch(e){toast(e.message);}});
-    $("btn-hr-clockout").addEventListener("click",()=>{const s=async(la,ln)=>{try{const r=await opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/hr/clock-out",{method:"POST",body:JSON.stringify({lat:la,lng:ln,note:"GIO910 RCOS v9.2.0 UNIFIED COMMAND CENTER"})});toast(`Clock-Out ${r.result.worked_minutes}m (OT ${r.result.overtime_minutes}m)`);}catch(e){toast(e.message);}};if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>s(p.coords.latitude,p.coords.longitude),()=>s(-6.2297,106.8095));else s(-6.2297,106.8095);});
-    $("btn-pay-gl").addEventListener("click",async()=>{if(!confirm("Posting payroll periode 2026-11 ke GL sesuai entitas terdaftar?"))return;try{const r=await opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/hr/payroll/post-gl",{method:"POST",body:JSON.stringify({periode:"2026-11"})});toast("Payroll diposting ke "+(r.result.entities_posted||[]).length+" PT!");loadCommandCenter();}catch(e){toast(e.message);}});
-    $("btn-hr-onboard").addEventListener("click",async()=>{const employees=val("hr-onboard-csv").split(/\r?\n/).filter(Boolean).map(l=>{const[current_email,real_email,entity_code,shift_code]=l.split(",");return{current_email,real_email,entity_code,shift_code};});try{const r=await opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/hr/onboarding-batch",{method:"POST",body:JSON.stringify({employees})});toast("Onboarding: "+r.updated+" akun diperbarui!");loadCommandCenter();}catch(e){toast(e.message);}});
-    $("ot-form").addEventListener("submit",async ev=>{ev.preventDefault();try{await opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/hr/overtime",{method:"POST",body:JSON.stringify({ot_date:val("ot-date"),hours:Number(val("ot-hrs")),entity_code:val("ot-ent"),reason:val("ot-reason")})});toast("SPL Lembur tercatat!");}catch(e){toast(e.message);}});
-    $("prod-form").addEventListener("submit",async ev=>{ev.preventDefault();try{await opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/pos/product",{method:"POST",body:JSON.stringify({sku:val("p-sku"),name:val("p-name"),price:Number(val("p-price")),cost:Number(val("p-cost")),stock_quantity:Number(val("p-stk"))})});toast("SKU ditambahkan!");loadTabDetails();}catch(e){toast(e.message);}});
-    $("sale-form").addEventListener("submit",async ev=>{ev.preventDefault();try{const r=await opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/pos/sale",{method:"POST",body:JSON.stringify({product_id:val("s-prod"),qty:Number(val("s-qty")),cabang:val("s-cab"),metode:val("s-met")})});toast(`POS sukses ${rp(r.result.total)} · Stok ${r.result.remaining_stock} · GL #${r.result.journal_id}`);loadCommandCenter();}catch(e){toast(e.message);}});
-    $("dms-form").addEventListener("submit",async ev=>{ev.preventDefault();const f=$("d-file").files[0];if(!f)return toast("Pilih file.");try{const s=await opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/dms/signed-upload",{method:"POST",body:JSON.stringify({bucket:val("d-bucket"),entity_code:val("d-ent"),title:val("d-title"),filename:f.name,expiry_date:val("d-exp")||null})});const p=await fetch(s.signed_url,{method:"PUT",headers:{"Content-Type":f.type||"application/octet-stream"},body:f});if(!p.ok)throw new Error("HTTP "+p.status);toast("File diunggah ke "+s.bucket+"!");loadCommandCenter();}catch(e){toast(e.message);}});
-    $("ch-issue-form").addEventListener("submit",async ev=>{ev.preventDefault();try{const r=await opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/copyhub/issue-token",{method:"POST",body:JSON.stringify({order_ref:val("ch-ord"),buyer_email:val("ch-email"),buyer_name:val("ch-name"),amount_idr:Number(val("ch-amt"))})});$("ch-out").classList.remove("hidden");$("ch-out").textContent=JSON.stringify(r,null,2);toast("Token: "+r.token_code);}catch(e){toast(e.message);}});
+    $("entity-form").addEventListener("submit",async ev=>{ev.preventDefault();try{await opsFetch("/entities/upsert",{method:"POST",body:JSON.stringify({code:val("ent-code"),name:val("ent-name"),npwp:val("ent-npwp"),nib:val("ent-nib"),bank_name:val("ent-bank"),bank_account_no:val("ent-acc")})});toast("Entitas disimpan!");loadCommandCenter();}catch(e){toast(e.message);}});
+    $("btn-close-period").addEventListener("click",async()=>{if(!confirm("Tutup buku & kunci periode "+val("cls-per")+"?"))return;try{await opsFetch("/accounting/close-period",{method:"POST",body:JSON.stringify({periode:val("cls-per"),entity_code:val("cls-ent")})});toast("Tutup buku sukses!");loadCommandCenter();}catch(e){toast(e.message);}});
+    $("btn-bank-import").addEventListener("click",async()=>{const rows=val("bank-csv").split(/\r?\n/).filter(Boolean).map(l=>{const[tx_date,description,debit,credit,balance,ref]=l.split(",");return{tx_date,description,debit:Number(debit||0),credit:Number(credit||0),balance:Number(balance||0),ref};});try{const r=await opsFetch("/accounting/bank-import",{method:"POST",body:JSON.stringify({entity_code:val("cls-ent"),rows})});toast(`Impor ${r.imported} · Cocok: ${r.auto_matched}`);}catch(e){toast(e.message);}});
+    $("journal-form").addEventListener("submit",async ev=>{ev.preventDefault();const a=Number(val("j-amt"));try{const r=await opsFetch("/accounting/post-journal",{method:"POST",body:JSON.stringify({entity_code:val("j-ent"),ref:val("j-ref"),periode:val("j-per"),keterangan:val("j-desc"),lines:[{kode:val("j-dr-coa"),debit:a,kredit:0},{kode:val("j-cr-coa"),debit:0,kredit:a}]})});toast("Jurnal #"+r.journal_id+" diposting!");loadCommandCenter();}catch(e){toast(e.message);}});
+    $("vendor-form").addEventListener("submit",async ev=>{ev.preventDefault();try{await opsFetch("/procurement/vendors",{method:"POST",body:JSON.stringify({vendor_code:val("v-code"),name:val("v-name"),npwp:val("v-npwp"),category:val("v-cat")})});toast("Vendor disimpan!");loadTabDetails();}catch(e){toast(e.message);}});
+    $("bast-form").addEventListener("submit",async ev=>{ev.preventDefault();try{const r=await opsFetch("/procurement/bast",{method:"POST",body:JSON.stringify({po_id:val("bast-po"),invoice_no:val("bast-inv"),faktur_no:val("bast-fp"),apply_ppn:$("bast-ppn").checked,apply_pph23:$("bast-pph").checked})});toast("BAST "+r.result.bast_number+" & GL #"+r.result.ap_journal_id+" sukses!");loadCommandCenter();}catch(e){toast(e.message);}});
+    $("btn-prop-import").addEventListener("click",async()=>{const units=val("prop-csv").split(/\r?\n/).filter(Boolean).map(l=>{const[unit_code,tower,floor,unit_type,area_sqm,occupancy_status,tenant_name,service_charge_rate_sqm,monthly_rent_idr,parking_fee_idr]=l.split(",");return{unit_code,tower,floor:Number(floor||1),unit_type,area_sqm:Number(area_sqm||45),occupancy_status,tenant_name,service_charge_rate_sqm:Number(service_charge_rate_sqm||28000),monthly_rent_idr:Number(monthly_rent_idr||0),parking_fee_idr:Number(parking_fee_idr||0)};});try{const r=await opsFetch("/property/units/import",{method:"POST",body:JSON.stringify({units})});toast(r.imported+" unit diimpor!");loadCommandCenter();}catch(e){toast(e.message);}});
+    $("btn-prop-bill").addEventListener("click",async()=>{const p=prompt("Periode (YYYY-MM):","2026-12");if(!p)return;try{const r=await opsFetch("/property/generate-billing",{method:"POST",body:JSON.stringify({periode:p})});toast(r.result.units_billed+" unit ditagih · "+rp(r.result.total_ar_idr));}catch(e){toast(e.message);}});
+    $("meter-form").addEventListener("submit",async ev=>{ev.preventDefault();try{await opsFetch("/property/meters",{method:"POST",body:JSON.stringify({unit_code:val("m-unit"),periode:val("m-per"),electric_prev_kwh:Number(val("m-e1")||0),electric_curr_kwh:Number(val("m-e2")||0),water_prev_m3:Number(val("m-w1")||0),water_curr_m3:Number(val("m-w2")||0)})});toast("Meteran disimpan!");}catch(e){toast(e.message);}});
+    $("sp-form").addEventListener("submit",async ev=>{ev.preventDefault();try{await opsFetch("/property/collection-notice",{method:"POST",body:JSON.stringify({unit_code:val("sp-unit"),level:val("sp-lvl"),tenant_name:val("sp-name"),arrears_idr:Number(val("sp-amt"))})});toast("Surat "+val("sp-lvl")+" diterbitkan!");}catch(e){toast(e.message);}});
+    $("btn-hr-clockout").addEventListener("click",()=>{const s=async(la,ln)=>{try{const r=await opsFetch("/hr/clock-out",{method:"POST",body:JSON.stringify({lat:la,lng:ln,note:"GIO910 RCOS v9.2.0 UNIFIED COMMAND CENTER"})});toast(`Clock-Out ${r.result.worked_minutes}m (OT ${r.result.overtime_minutes}m)`);}catch(e){toast(e.message);}};if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>s(p.coords.latitude,p.coords.longitude),()=>s(-6.2297,106.8095));else s(-6.2297,106.8095);});
+    $("btn-pay-gl").addEventListener("click",async()=>{if(!confirm("Posting payroll periode 2026-11 ke GL sesuai entitas terdaftar?"))return;try{const r=await opsFetch("/hr/payroll/post-gl",{method:"POST",body:JSON.stringify({periode:"2026-11"})});toast("Payroll diposting ke "+(r.result.entities_posted||[]).length+" PT!");loadCommandCenter();}catch(e){toast(e.message);}});
+    $("btn-hr-onboard").addEventListener("click",async()=>{const employees=val("hr-onboard-csv").split(/\r?\n/).filter(Boolean).map(l=>{const[current_email,real_email,entity_code,shift_code]=l.split(",");return{current_email,real_email,entity_code,shift_code};});try{const r=await opsFetch("/hr/onboarding-batch",{method:"POST",body:JSON.stringify({employees})});toast("Onboarding: "+r.updated+" akun diperbarui!");loadCommandCenter();}catch(e){toast(e.message);}});
+    $("ot-form").addEventListener("submit",async ev=>{ev.preventDefault();try{await opsFetch("/hr/overtime",{method:"POST",body:JSON.stringify({ot_date:val("ot-date"),hours:Number(val("ot-hrs")),entity_code:val("ot-ent"),reason:val("ot-reason")})});toast("SPL Lembur tercatat!");}catch(e){toast(e.message);}});
+    $("prod-form").addEventListener("submit",async ev=>{ev.preventDefault();try{await opsFetch("/pos/product",{method:"POST",body:JSON.stringify({sku:val("p-sku"),name:val("p-name"),price:Number(val("p-price")),cost:Number(val("p-cost")),stock_quantity:Number(val("p-stk"))})});toast("SKU ditambahkan!");loadTabDetails();}catch(e){toast(e.message);}});
+    $("sale-form").addEventListener("submit",async ev=>{ev.preventDefault();try{const r=await opsFetch("/pos/sale",{method:"POST",body:JSON.stringify({product_id:val("s-prod"),qty:Number(val("s-qty")),cabang:val("s-cab"),metode:val("s-met")})});toast(`POS sukses ${rp(r.result.total)} · Stok ${r.result.remaining_stock} · GL #${r.result.journal_id}`);loadCommandCenter();}catch(e){toast(e.message);}});
+    $("dms-form").addEventListener("submit",async ev=>{ev.preventDefault();const f=$("d-file").files[0];if(!f)return toast("Pilih file.");try{const s=await opsFetch("/dms/signed-upload",{method:"POST",body:JSON.stringify({bucket:val("d-bucket"),entity_code:val("d-ent"),title:val("d-title"),filename:f.name,expiry_date:val("d-exp")||null})});const p=await fetch(s.signed_url,{method:"PUT",headers:{"Content-Type":f.type||"application/octet-stream"},body:f});if(!p.ok)throw new Error("HTTP "+p.status);toast("File diunggah ke "+s.bucket+"!");loadCommandCenter();}catch(e){toast(e.message);}});
+    $("ch-issue-form").addEventListener("submit",async ev=>{ev.preventDefault();try{const r=await opsFetch("/copyhub/issue-token",{method:"POST",body:JSON.stringify({order_ref:val("ch-ord"),buyer_email:val("ch-email"),buyer_name:val("ch-name"),amount_idr:Number(val("ch-amt"))})});$("ch-out").classList.remove("hidden");$("ch-out").textContent=JSON.stringify(r,null,2);toast("Token: "+r.token_code);}catch(e){toast(e.message);}});
     $("btn-ch-verify").addEventListener("click",async()=>{const r=await fetch("https://gio910gerai.vercel.app/api/ops/copyhub/verify-token",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:val("ch-test-tok")})});$("ch-out").classList.remove("hidden");$("ch-out").textContent=`HTTP ${r.status}\n`+JSON.stringify(await r.json(),null,2);});
-    $("btn-dispatch-notif").addEventListener("click",async()=>{try{const r=await opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/notifications/dispatch",{method:"POST",body:"{}"});$("notif-out").classList.remove("hidden");$("notif-out").textContent=JSON.stringify(r,null,2);toast("Dispatch selesai!");}catch(e){toast(e.message);}});
-    $("btn-run-watch").addEventListener("click",async()=>{try{const r=await opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/cron/daily",{method:"POST",body:"{}"});$("watch-out").classList.remove("hidden");$("watch-out").textContent=JSON.stringify(r,null,2);toast("Watchdog SHA-256 selesai!");loadCommandCenter();}catch(e){toast(e.message);}});
-    async function loadIntegrationHub(){try{const h=await opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/integrations/hub");if($("deliveries-tbody")){$("deliveries-tbody").innerHTML=(h.deliveries||[]).map(x=>`<tr><td>${new Date(x.created_at).toLocaleString("id-ID")}</td><td><code>${x.provider}</code></td><td><code>${x.event_name}</code></td><td>${x.target_or_source||"-"}</td><td><span class="pill ${x.signature_valid?"ok":"err"}">${x.signature_valid?"VALID":"INVALID"}</span></td><td><span class="pill ${x.status==="delivered"?"ok":"warn"}">${x.http_status} ${x.status}</span></td></tr>`).join("")||`<tr><td colspan="6">Belum ada webhook delivery.</td></tr>`;}}catch(_){}}
-    async function runBulkImport(dryRun){try{const rows=JSON.parse(val("bulk-json")||"[]");if(!dryRun&&!confirm("Commit permanen "+rows.length+" baris ke dataset "+val("bulk-ds")+"?"))return;const r=await opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/import/bulk",{method:"POST",body:JSON.stringify({dataset:val("bulk-ds"),rows,dry_run:dryRun})});$("bulk-out").classList.remove("hidden");$("bulk-out").textContent=JSON.stringify(r.result,null,2);toast((dryRun?"Dry-Run selesai: ":"Commit selesai: ")+r.result.valid_rows+"https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html"+r.result.total_rows+" valid ("+r.result.error_count+" error)");if(!dryRun)loadCommandCenter();}catch(e){toast("Bulk Import Error: "+e.message);}}
+    $("btn-dispatch-notif").addEventListener("click",async()=>{try{const r=await opsFetch("/notifications/dispatch",{method:"POST",body:"{}"});$("notif-out").classList.remove("hidden");$("notif-out").textContent=JSON.stringify(r,null,2);toast("Dispatch selesai!");}catch(e){toast(e.message);}});
+    $("btn-run-watch").addEventListener("click",async()=>{try{const r=await opsFetch("/cron/daily",{method:"POST",body:"{}"});$("watch-out").classList.remove("hidden");$("watch-out").textContent=JSON.stringify(r,null,2);toast("Watchdog SHA-256 selesai!");loadCommandCenter();}catch(e){toast(e.message);}});
+    async function loadIntegrationHub(){try{const h=await opsFetch("/integrations/hub");if($("deliveries-tbody")){$("deliveries-tbody").innerHTML=(h.deliveries||[]).map(x=>`<tr><td>${new Date(x.created_at).toLocaleString("id-ID")}</td><td><code>${x.provider}</code></td><td><code>${x.event_name}</code></td><td>${x.target_or_source||"-"}</td><td><span class="pill ${x.signature_valid?"ok":"err"}">${x.signature_valid?"VALID":"INVALID"}</span></td><td><span class="pill ${x.status==="delivered"?"ok":"warn"}">${x.http_status} ${x.status}</span></td></tr>`).join("")||`<tr><td colspan="6">Belum ada webhook delivery.</td></tr>`;}}catch(_){}}
+    async function runBulkImport(dryRun){try{const rows=JSON.parse(val("bulk-json")||"[]");if(!dryRun&&!confirm("Commit permanen "+rows.length+" baris ke dataset "+val("bulk-ds")+"?"))return;const r=await opsFetch("/import/bulk",{method:"POST",body:JSON.stringify({dataset:val("bulk-ds"),rows,dry_run:dryRun})});$("bulk-out").classList.remove("hidden");$("bulk-out").textContent=JSON.stringify(r.result,null,2);toast((dryRun?"Dry-Run selesai: ":"Commit selesai: ")+r.result.valid_rows+"/"+r.result.total_rows+" valid ("+r.result.error_count+" error)");if(!dryRun)loadCommandCenter();}catch(e){toast("Bulk Import Error: "+e.message);}}
     $("btn-bulk-dry")?.addEventListener("click",()=>runBulkImport(true));
     $("btn-bulk-commit")?.addEventListener("click",()=>runBulkImport(false));
-    $("btn-fleet-ping")?.addEventListener("click",async()=>{$("fleet-ping-out").textContent="Menguji latensi 3 proyek Vercel + Supabase...";try{const r=await opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/integrations/ping",{method:"POST",body:"{}"});$("fleet-ping-out").innerHTML=(r.checks||[]).map(c=>`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(148,163,184,0.12);"><span>${c.name}</span><span><span class="pill ${c.ok?"ok":"err"}">HTTP ${c.http_status} · ${c.latency_ms} ms</span></span></div>`).join("");}catch(e){$("fleet-ping-out").textContent="Error: "+e.message;}});
+    $("btn-fleet-ping")?.addEventListener("click",async()=>{$("fleet-ping-out").textContent="Menguji latensi 3 proyek Vercel + Supabase...";try{const r=await opsFetch("/integrations/ping",{method:"POST",body:"{}"});$("fleet-ping-out").innerHTML=(r.checks||[]).map(c=>`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(148,163,184,0.12);"><span>${c.name}</span><span><span class="pill ${c.ok?"ok":"err"}">HTTP ${c.http_status} · ${c.latency_ms} ms</span></span></div>`).join("");}catch(e){$("fleet-ping-out").textContent="Error: "+e.message;}});
     const _origLoadTab=loadTabDetails;loadTabDetails=async function(){await _origLoadTab();await loadIntegrationHub();};
     
     // === GIO910 RCOS v9.2.0 UNIFIED COMMAND CENTER ENHANCEMENTS ===
@@ -982,9 +1364,9 @@ table, pre, code {
       { label: "⬇ Unduh AR Aging Matrix (CSV)", hint: "Export", run: () => downloadCsv("https://gio910gerai.vercel.app/api/ops/property/ar-aging-csv", "GIO910-AR-Aging-v60.csv") },
       { label: "⬇ Unduh Snapshot Eksekutif (JSON)", hint: "Export", run: () => exportSnapshotJson() },
       { label: "🖨️ Cetak / Simpan Executive PDF", hint: "Print", run: () => window.print() },
-      { label: "📊 Buka Investment OS v7.0 (183 Aset · Skrining · Valuasi · IC)", hint: "App", run: () => location.href = "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/investasi.html" }, { label: "🛒 Buka PT Gerai Storefront & Kasir POS", hint: "App", run: () => location.href = "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/gerai.html" },
-      { label: "🌐 Buka Pusat Ekosistem Terpadu v6.0", hint: "App", run: () => location.href = "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/ekosistem.html" },
-      { label: "🏛️ Kembali ke Portal Kantor AI (B1–Lt.7)", hint: "App", run: () => location.href = "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html" }
+      { label: "📊 Buka Investment OS v7.0 (183 Aset · Skrining · Valuasi · IC)", hint: "App", run: () => location.href = "/investasi.html" }, { label: "🛒 Buka PT Gerai Storefront & Kasir POS", hint: "App", run: () => location.href = "/gerai.html" },
+      { label: "🌐 Buka Pusat Ekosistem Terpadu v6.0", hint: "App", run: () => location.href = "/ekosistem.html" },
+      { label: "🏛️ Kembali ke Portal Kantor AI (B1–Lt.7)", hint: "App", run: () => location.href = "/" }
     ];
     function switchTab(id){ const btn = document.querySelector(`.tab-btn[data-tab="${id}"]`); if(btn) btn.click(); }
     function renderCmdk(q=""){
@@ -1003,7 +1385,7 @@ table, pre, code {
     });
     async function exportSnapshotJson(){
       try{
-        const snap = await opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/export/snapshot");
+        const snap = await opsFetch("/export/snapshot");
         const blob = new Blob([JSON.stringify(snap, null, 2)], { type: "application/json" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
@@ -1019,7 +1401,7 @@ table, pre, code {
       const sc = d.scorecard || {};
       const am = sc.advisor_metrics || {};
       if($("sc-headline")){
-        $("sc-headline").innerHTML=`Indikator grup · <a style="color:#7dd3fc" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/ekosistem.html">Lihat sumber dan waktu pemeriksaan ↗</a>`;
+        $("sc-headline").innerHTML=`Indikator grup · <a style="color:#7dd3fc" href="/ekosistem.html">Lihat sumber dan waktu pemeriksaan ↗</a>`;
       }
       const ag = d.ar_aging?.aging_summary || {};
       if($("ar-aging-kpis")){
@@ -1045,19 +1427,19 @@ table, pre, code {
       }
     };
     $("btn-ar-dry")?.addEventListener("click", async () => {
-      try { const r = await opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/property/ar-aging/run-notices", { method: "POST", body: JSON.stringify({ dry_run: true }) }); $("ar-aging-out").classList.remove("hidden"); $("ar-aging-out").textContent = JSON.stringify(r.result, null, 2); toast("Simulasi AR Aging selesai!"); }
+      try { const r = await opsFetch("/property/ar-aging/run-notices", { method: "POST", body: JSON.stringify({ dry_run: true }) }); $("ar-aging-out").classList.remove("hidden"); $("ar-aging-out").textContent = JSON.stringify(r.result, null, 2); toast("Simulasi AR Aging selesai!"); }
       catch(e){ toast(e.message); }
     });
     $("btn-ar-commit")?.addEventListener("click", async () => {
       if(!confirm("Terbitkan batch surat teguran SP1-SP3 untuk seluruh tagihan jatuh tempo?")) return;
-      try { const r = await opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/property/ar-aging/run-notices", { method: "POST", body: JSON.stringify({ dry_run: false }) }); $("ar-aging-out").classList.remove("hidden"); $("ar-aging-out").textContent = JSON.stringify(r.result, null, 2); toast("Batch SP diterbitkan: " + (r.result?.created_notices||0)); loadCommandCenter(); }
+      try { const r = await opsFetch("/property/ar-aging/run-notices", { method: "POST", body: JSON.stringify({ dry_run: false }) }); $("ar-aging-out").classList.remove("hidden"); $("ar-aging-out").textContent = JSON.stringify(r.result, null, 2); toast("Batch SP diterbitkan: " + (r.result?.created_notices||0)); loadCommandCenter(); }
       catch(e){ toast(e.message); }
     });
     $("stock-adj-form")?.addEventListener("submit", async (ev) => {
       ev.preventDefault();
       if(!val("adj-prod")) return toast("Pilih SKU terlebih dahulu.");
       try {
-        const r = await opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/pos/stock-adjust", { method: "POST", body: JSON.stringify({ product_id: val("adj-prod"), qty_delta: Number(val("adj-delta")), movement_type: val("adj-type"), cabang: val("adj-cab"), notes: val("adj-note") }) });
+        const r = await opsFetch("/pos/stock-adjust", { method: "POST", body: JSON.stringify({ product_id: val("adj-prod"), qty_delta: Number(val("adj-delta")), movement_type: val("adj-type"), cabang: val("adj-cab"), notes: val("adj-note") }) });
         toast(`Stok ${r.result.sku}: ${r.result.old_qty} -> ${r.result.new_qty}`);
         loadCommandCenter();
       } catch(e){ toast(e.message); }
@@ -1069,7 +1451,7 @@ table, pre, code {
       cloned.addEventListener("click", async () => {
         $("fleet-ping-out").textContent = "Menguji latensi & 7 header keamanan (HSTS/CSP/XFO/XCTO/Referrer/Permissions/COOP) across 8 endpoint...";
         try {
-          const r = await opsFetch("https://raw.githack.com/Slam691410/gio910/main/site/integrations/ping", { method: "POST", body: "{}" });
+          const r = await opsFetch("/integrations/ping", { method: "POST", body: "{}" });
           $("fleet-ping-out").innerHTML = (r.probes || r.checks || []).map(c => {
             const sec = c.security_score_pct != null ? ` <span class="pill ${c.security_score_pct===100?"ok":"warn"}">Sec ${c.security_score_pct}%</span>` : "";
             const rel = c.release_header ? ` <code>${c.release_header}</code>` : "";
@@ -1124,7 +1506,7 @@ table, pre, code {
     }
     async function loadGovernanceHub() {
       try {
-        const d = await hubGovFetch("https://raw.githack.com/Slam691410/gio910/main/site/overview");
+        const d = await hubGovFetch("/overview");
         GOV_STATE = d;
         const sm = d.summary || {};
         if ($("gov-kpis")) {
@@ -1214,7 +1596,7 @@ table, pre, code {
     }
     window.updateGoLiveStatus = async function (code, status) {
       try {
-        await hubGovFetch("https://raw.githack.com/Slam691410/gio910/main/site/golive/update", { method: "POST", body: JSON.stringify({ code, status }) });
+        await hubGovFetch("/golive/update", { method: "POST", body: JSON.stringify({ code, status }) });
         toast("Checklist " + code + " diperbarui -> " + status);
         loadGovernanceHub();
       } catch (e) { toast("Gagal update checklist: " + e.message); }
@@ -1225,7 +1607,7 @@ table, pre, code {
       ev.preventDefault();
       $("gov-sim-out").innerHTML = "Menghitung simulasi dilusi, konsolidasi PSAK 65 & PPh 19%...";
       try {
-        const r = await hubGovFetch("https://raw.githack.com/Slam691410/gio910/main/site/funding-simulate", {
+        const r = await hubGovFetch("/funding-simulate", {
           method: "POST",
           body: JSON.stringify({
             entity_code: val("sim-ent"),
@@ -1260,7 +1642,7 @@ table, pre, code {
     $("gov-deal-form")?.addEventListener("submit", async (ev) => {
       ev.preventDefault();
       try {
-        await hubGovFetch("https://raw.githack.com/Slam691410/gio910/main/site/deal", {
+        await hubGovFetch("/deal", {
           method: "POST",
           body: JSON.stringify({
             entity_code: val("deal-ent"),
@@ -1281,7 +1663,7 @@ table, pre, code {
       ev.preventDefault();
       try {
         const [clCode, clName] = val("stk-cluster-in").split("|");
-        await hubGovFetch("https://raw.githack.com/Slam691410/gio910/main/site/stakeholder", {
+        await hubGovFetch("/stakeholder", {
           method: "POST",
           body: JSON.stringify({
             cluster_code: clCode,
@@ -1325,7 +1707,7 @@ table, pre, code {
       const tb = document.getElementById("v84-periods-tb");
       if (!tb) return;
       try {
-        const d = await opsReq("https://raw.githack.com/Slam691410/gio910/main/site/periods");
+        const d = await opsReq("/periods");
         const rows = d.periods || [];
         const ents = ["ENT-HOLD","ENT-GERAI","ENT-PROP","ENT-AGRI","ENT-DIGIP","ENT-KOLEK","ENT-SSKAI"];
         const ym = (document.getElementById("v84-per-ym") && document.getElementById("v84-per-ym").value) || "2026-11";
@@ -1350,7 +1732,7 @@ table, pre, code {
       const reason = prompt((action === "close" ? "Catatan Tutup Buku " : "Alasan Buka Kembali ") + entity_code + " " + period_ym + ":", action === "close" ? "Closing bulanan terverifikasi" : "Revisi audit manajemen");
       if (reason === null) return;
       try {
-        await opsReq("https://raw.githack.com/Slam691410/gio910/main/site/periods/lock", { method: "POST", body: JSON.stringify({ entity_code, period_ym, action, notes: reason }) });
+        await opsReq("/periods/lock", { method: "POST", body: JSON.stringify({ entity_code, period_ym, action, notes: reason }) });
         if (typeof toast === "function") toast("Status periode " + entity_code + " " + period_ym + " diperbarui.");
         loadPeriods();
       } catch(e){ alert("Gagal: " + e.message); }
@@ -1360,7 +1742,7 @@ table, pre, code {
       if (!tb) return;
       try {
         const ent = (document.getElementById("v84-ops-ent") && document.getElementById("v84-ops-ent").value) || "";
-        const d = await opsReq("https://raw.githack.com/Slam691410/gio910/main/site/entities/ops" + (ent ? "?entity_code=" + encodeURIComponent(ent) : ""));
+        const d = await opsReq("/entities/ops" + (ent ? "?entity_code=" + encodeURIComponent(ent) : ""));
         const rows = d.records || d.items || [];
         tb.innerHTML = rows.length ? rows.map(r => `<tr>
           <td><code>${esc(r.op_code || r.record_code || r.id)}</code></td>
@@ -1378,7 +1760,7 @@ table, pre, code {
       const tb = document.getElementById("v84-geo-tb");
       if (!tb) return;
       try {
-        const d = await opsReq("https://raw.githack.com/Slam691410/gio910/main/site/geofences");
+        const d = await opsReq("/geofences");
         const rows = d.geofences || d.outlets || [];
         tb.innerHTML = rows.map(g => `<tr>
           <td><code>${esc(g.outlet_code || g.code)}</code></td>
@@ -1396,7 +1778,7 @@ table, pre, code {
     if (f) f.addEventListener("submit", async (ev) => {
       ev.preventDefault();
       try {
-        await opsReq("https://raw.githack.com/Slam691410/gio910/main/site/entities/ops", {
+        await opsReq("/entities/ops", {
           method: "POST",
           body: JSON.stringify({
             entity_code: document.getElementById("v84-of-ent").value,
@@ -1424,9 +1806,9 @@ table, pre, code {
       <p style="margin:0;font-size:13px;color:#94a3b8">Gunakan Hybrid DAO untuk ratifikasi closing periode &amp; SOP harian (Rp 0) serta Full DAO untuk eksekusi kas Timelock &amp; Safe Multi-Sig. POS kasir &amp; PII e-KYC tetap tertutup di Supabase RLS.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:8px">
-      <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/dao/hybrid/dao-hybrid-widget.html?entity=ENT-HOLD" style="padding:9px 14px;border-radius:10px;background:#0284c7;color:#fff;text-decoration:none;font-size:13px;font-weight:600">🗳️ Ratifikasi Hybrid DAO</a>
-      <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/dao/full/dao-full-console.html?entity=ENT-HOLD" style="padding:9px 14px;border-radius:10px;background:linear-gradient(135deg,#7c3aed,#9333ea);color:#fff;text-decoration:none;font-size:13px;font-weight:600">⛓️ Eksekusi Full DAO</a>
-      <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/investasi.html#gioDaoEcosystemDock" style="padding:9px 14px;border-radius:10px;background:#1e293b;color:#facc15;text-decoration:none;font-size:13px;border:1px solid #334155">📊 DAO Investasi</a>
+      <a href="/dao/hybrid/dao-hybrid-widget.html?entity=ENT-HOLD" style="padding:9px 14px;border-radius:10px;background:#0284c7;color:#fff;text-decoration:none;font-size:13px;font-weight:600">🗳️ Ratifikasi Hybrid DAO</a>
+      <a href="/dao/full/dao-full-console.html?entity=ENT-HOLD" style="padding:9px 14px;border-radius:10px;background:linear-gradient(135deg,#7c3aed,#9333ea);color:#fff;text-decoration:none;font-size:13px;font-weight:600">⛓️ Eksekusi Full DAO</a>
+      <a href="/investasi.html#gioDaoEcosystemDock" style="padding:9px 14px;border-radius:10px;background:#1e293b;color:#facc15;text-decoration:none;font-size:13px;border:1px solid #334155">📊 DAO Investasi</a>
     </div>
   </div>
   <div id="gioRcosDaoFeed" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;font-size:12.5px">
@@ -1471,7 +1853,7 @@ let last49='—';function render49(){for(const x of document.querySelectorAll('[
 write('live-pill','Dibaca '+time(d.checked));if(d.roster&&d.roster!=='5f6682c469f4ace733203e0181b0bc243b53235787f0e2fc54372a1e97b92ffc')write('model38','Register struktur berubah. Verifikasi ulang bagan sebelum menggunakannya.');write('sec-matrix','FORCE RLS · '+d.forced+' / '+d.tables+' tabel skema public. Ini bukan audit kebijakan akses.');write('gh-status','Sumber: katalog PostgreSQL dan register grup. Waktu server: '+time(d.checked));let t=d.model;
 let desc=t&&d.hold!=null&&d.public!=null?`Skenario induk: keluarga ${+d.hold}%, publik ${+d.public}%. Anak usaha: induk ${+t[0]}%, keluarga langsung ${+t[1]}%, publik ${+t[2]}%. Porsi ekonomi keluarga ${+t[3]}%.`:'Model kepemilikan berbeda per entitas. Periksa register resmi.';if(!d.roster||d.roster==='5f6682c469f4ace733203e0181b0bc243b53235787f0e2fc54372a1e97b92ffc')write('model38',desc+' Bukan konfirmasi status Tbk, IPO atau kendali hukum.');
 if($('score-kpis'))$('score-kpis').innerHTML=[['Entitas',d.entities,'Aktif dalam register'],['Akun buku besar',d.coa,'Bagan akun grup'],['Peta jalan',d.done+' / '+d.roadmap,'Milestone selesai'],['Agen AI',d.agents,'Definisi aktif, bukan jumlah eksekusi']].map(([n,v,t])=>`<div class="card"><small>${n}</small><div class="kpi">${v}</div><small>${t}</small></div>`).join('');
-let age=(x,h)=>{let a=Date.parse(d.checked)-Date.parse(x);return !Number.isFinite(a)||a<0||a>h*3600000?'Perlu verifikasi':'Dalam batas waktu'};(function sync42(d){for(const o of document.querySelectorAll('option[data-unit42]')){const n=d.units?.[o.value];if(typeof n==='string'&&n.startsWith('PT '))o.textContent=o.value+' · '+n+o.dataset.unit42}})(d);write('fresh38',Number.isInteger(d.stale24)&&Number.isInteger(d.completed48)?'Harga pasar: '+d.stale24+' dari '+d.feeds+' sumber perlu diperiksa (24 jam). Pembaruan terbaru: '+time(d.market)+'. Agen dengan pekerjaan selesai dalam 48 jam: '+d.completed48+' dari '+d.agents+' (pemeriksaan SQL tidak dihitung). Terakhir selesai: '+time(d.lastAgent)+'.':'Cakupan harga dan pekerjaan agen belum tersedia.');if($('fresh38')&&Number.isInteger(d.runtime)&&Number.isInteger(d.integrations))$('fresh38').textContent+=' Konektor dengan bukti runtime: '+d.runtime+' dari '+d.integrations+'.';last49=d.forced+'https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html'+d.tables;render49();}
+let age=(x,h)=>{let a=Date.parse(d.checked)-Date.parse(x);return !Number.isFinite(a)||a<0||a>h*3600000?'Perlu verifikasi':'Dalam batas waktu'};(function sync42(d){for(const o of document.querySelectorAll('option[data-unit42]')){const n=d.units?.[o.value];if(typeof n==='string'&&n.startsWith('PT '))o.textContent=o.value+' · '+n+o.dataset.unit42}})(d);write('fresh38',Number.isInteger(d.stale24)&&Number.isInteger(d.completed48)?'Harga pasar: '+d.stale24+' dari '+d.feeds+' sumber perlu diperiksa (24 jam). Pembaruan terbaru: '+time(d.market)+'. Agen dengan pekerjaan selesai dalam 48 jam: '+d.completed48+' dari '+d.agents+' (pemeriksaan SQL tidak dihitung). Terakhir selesai: '+time(d.lastAgent)+'.':'Cakupan harga dan pekerjaan agen belum tersedia.');if($('fresh38')&&Number.isInteger(d.runtime)&&Number.isInteger(d.integrations))$('fresh38').textContent+=' Konektor dengan bukti runtime: '+d.runtime+' dari '+d.integrations+'.';last49=d.forced+'/'+d.tables;render49();}
 catch{if(ticket!==serial)return;for(const id of ['live-pill','score-kpis','fresh38','sec-matrix','gh-status','model38'])write(id,'Sumber belum tersedia. Jangan gunakan angka lama.');last49='—';render49()}};window.refresh38();setInterval(()=>{if(!document.hidden)window.refresh38()},300000)})()</script><script src="https://raw.githack.com/Slam691410/gio910/main/site/assets/gio-live-angka.js?v=20261226"></script><script src="https://raw.githack.com/Slam691410/gio910/main/site/assets/gio-db-sinkron.js?v=20261226sinkron5"></script></body>
 </html>
 <!-- align39 -->

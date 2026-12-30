@@ -1,9 +1,391 @@
-<!--gio-rw-v10--><script>(function(){"use strict";var B="https://raw.githack.com/Slam691410/gio910/main/site/";var H="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site";function tail(p){var s=p.split("#")[0],q=s.indexOf("?");var pq=q>-1?s.slice(0,q):s,tq=q>-1?s.slice(q):"";var h=p.slice(s.length);if(pq==="/")return H+"/index.html"+tq+h;if(pq.slice(-1)==="/")return H+pq+"index.html"+tq+h;if(/\.html?$/.test(pq))return H+pq+tq+h;return B+pq.slice(1)+tq+h}function rp(u){if(!u)return null;var mk=/^https?:\/\/kendali\.gio910\.biz\.id(\/.*)?$/.exec(u);if(mk){var hp=mk[1]||"/",hi=hp.indexOf("#");return H+"/kendali.html"+(hi>-1?hp.slice(hi):"")}var ma=/^https?:\/\/analisa\.gio910\.biz\.id(\/.*)?$/.exec(u);if(ma){var ap=ma[1]||"/";return H+(ap.indexOf("portofolio")>-1?"/investasi.html":"/gerai.html")}var m=/^(?:https?:)?\/\/(?:www\.)?gio910\.biz\.id(\/.*)?$/.exec(u);if(!m)m=/^https:\/\/raw\.githubusercontent\.com\/Slam691410\/gio910\/(?:main|HEAD)\/(?:site|github)(\/.*)?$/.exec(u);if(!m)m=/^https:\/\/(?:raw\.|rawcdn\.)?githack\.com\/Slam691410\/gio910\/main\/site(\/.*)?$/.exec(u);if(!m)m=/^https:\/\/github\.com\/Slam691410\/gio910\/blob\/(?:main|HEAD)\/(?:site|github)(\/.*)?$/.exec(u);if(!m)return null;return tail(m[1]||"/")}function cand(u){var r=rp(u);if(r!==null)return r;if(!u||u.charAt(0)==="#"||/^[a-z][a-z0-9+.-]*:/i.test(u))return null;if(u.indexOf("//")===0)return null;var p=u.replace(/^(?:\.\.\/|\.\/)+/,"");if(p.charAt(0)==="/")p=p.slice(1);if(!p)return null;return tail("/"+p)}function fv(u){if(!u||typeof u!=="string")return u;if(u.indexOf(H)===0)return B+u.slice(H.length).replace(/^\//,"");var mk=/^https?:\/\/kendali\.gio910\.biz\.id(\/.*)?$/.exec(u);if(mk)return B+"kendali.html";var ma=/^https?:\/\/analisa\.gio910\.biz\.id(\/.*)?$/.exec(u);if(ma)return B+(((ma[1]||"/").indexOf("portofolio")>-1)?"investasi.html":"gerai.html");var m=/^(?:https?:)?\/\/(?:www\.)?gio910\.biz\.id(\/.*)?$/.exec(u);var p=null;if(m)p=m[1]||"/";else{var h=/^https:\/\/raw\.githubusercontent\.com\/Slam691410\/gio910\/(?:main|HEAD)\/(?:site|github)(\/.*)?$/.exec(u);if(h)p=h[1]||"/"}if(/^[a-z][a-z0-9+.-]*:/i.test(u)&&!m&&!p)return u;if(u.indexOf("//")===0&&!m&&!p)return u;if(p===null){p=u.replace(/^(?:\.\.\/|\.\/)+/,"");if(p.charAt(0)==="/")p=p.slice(1)}if(!p||p.charAt(0)==="#")return u;if(p.indexOf("api/")===0)return "https://gio910gerai.vercel.app/"+p;return B+p}function fix(n){if(!n)return;if(n.nodeType===9){var all=n.querySelectorAll("a[href],img[src],img[srcset],iframe[src]");for(var i=0;i<all.length;i++)fix(all[i]);return}if(n.nodeType!==1)return;var t=n.tagName;if(t==="IMG"){var s=n.getAttribute("src");if(s){var r=cand(s);if(r!==null&&r!==s)n.setAttribute("src",r)}var ss=n.getAttribute("srcset");if(ss&&ss.indexOf("gio910.biz.id")>-1)n.setAttribute("srcset",ss.replace(/(?:https?:)?\/\/(?:www\.)?gio910\.biz\.id\/|https:\/\/raw\.githubusercontent\.com\/Slam691410\/gio910\/(?:main|HEAD)\/(?:site|github)\//g,B))}if(t==="A"){var h=n.getAttribute("href");if(h){var r2=cand(h);if(r2!==null&&r2!==h)n.setAttribute("href",r2)}}if(t==="IFRAME"){var fs=n.getAttribute("src");if(fs){var rf=cand(fs);if(rf!==null&&rf!==fs)n.setAttribute("src",rf)}}var st=n.getAttribute&&n.getAttribute("style");if(st&&(st.indexOf("gio910.biz.id")>-1||st.indexOf("raw.githubusercontent.com/Slam691410")>-1))n.setAttribute("style",st.replace(/(?:https?:)?\/\/(?:www\.)?gio910\.biz\.id\/|https:\/\/raw\.githubusercontent\.com\/Slam691410\/gio910\/(?:main|HEAD)\/(?:site|github)\//g,B));if(n.querySelectorAll){var q=n.querySelectorAll("a[href],img[src],img[srcset],iframe[src]");for(var j=0;j<q.length;j++)fix(q[j])}}try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){fix(ms[i].target);for(var j=0;j<ms[i].addedNodes.length;j++)fix(ms[i].addedNodes[j])}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src","srcset","href","style"]})}catch(e){}try{var of0=window.fetch;if(of0)window.fetch=function(i,o){try{if(typeof i==="string")i=fv(i);else if(i&&i.url)i=new Request(fv(i.url),i)}catch(e){}return of0.call(this,i,o)}}catch(e){}try{var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){try{arguments[1]=fv(u)}catch(e){}return xo.apply(this,arguments)}}catch(e){}document.addEventListener("DOMContentLoaded",function(){fix(document)});})();</script><!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Kit cetak & QR • GIO910</title><style>*{box-sizing:border-box}body{max-width:940px;margin:auto;padding:22px;background:#f1f6f6;color:#092842;font:16px/1.45 system-ui}header{display:flex;justify-content:space-between;align-items:center;gap:12px}a{color:#07655f}button{font:inherit;background:#075a58;color:white;padding:10px 15px;border:none;border-radius:11px;cursor:pointer}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px}article{border:1px solid #b8cdd2;background:white;text-align:center;border-radius:14px;padding:16px;break-inside:avoid}h2{font-size:18px;margin:5px}h1{letter-spacing:-.04em}small{color:#436372}img{display:block;width:100%;max-width:175px;margin:auto}article a{font-size:12px;overflow-wrap:anywhere}article b{color:#04746a;letter-spacing:2px}section{margin-top:20px;padding:18px;background:#ddecf1;border-radius:12px}@page{size:A4;margin:12mm}@media print{body{padding:0;background:white;font:11pt Arial}header,button,footer{display:none}main{grid-template-columns:1fr 1fr}img{width:39mm}h1{font-size:19pt}article{padding:8px}article a{font-size:9pt;text-decoration:none}section{padding:8px;break-inside:avoid}}</style><header>
+<!--gio-rw-v10--><script>(function(){"use strict";var B="https://raw.githack.com/Slam691410/gio910/main/site/";var H="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site";function tail(p){var s=p.split("#")[0],q=s.indexOf("?");var pq=q>-1?s.slice(0,q):s,tq=q>-1?s.slice(q):"";var h=p.slice(s.length);if(pq==="/")return H+"/index.html"+tq+h;if(pq.slice(-1)==="/")return H+pq+"index.html"+tq+h;if(/\.html?$/.test(pq))return H+pq+tq+h;return B+pq.slice(1)+tq+h}function rp(u){if(!u)return null;var mk=/^https?:\/\/kendali\.gio910\.biz\.id(\/.*)?$/.exec(u);if(mk){var hp=mk[1]||"/",hi=hp.indexOf("#");return H+"/kendali.html"+(hi>-1?hp.slice(hi):"")}var ma=/^https?:\/\/analisa\.gio910\.biz\.id(\/.*)?$/.exec(u);if(ma){var ap=ma[1]||"/";return H+(ap.indexOf("portofolio")>-1?"/investasi.html":"/gerai.html")}var m=/^(?:https?:)?\/\/(?:www\.)?gio910\.biz\.id(\/.*)?$/.exec(u);if(!m)m=/^https:\/\/raw\.githubusercontent\.com\/Slam691410\/gio910\/(?:main|HEAD)\/(?:site|github)(\/.*)?$/.exec(u);if(!m)m=/^https:\/\/(?:raw\.|rawcdn\.)?githack\.com\/Slam691410\/gio910\/main\/site(\/.*)?$/.exec(u);if(!m)m=/^https:\/\/github\.com\/Slam691410\/gio910\/blob\/(?:main|HEAD)\/(?:site|github)(\/.*)?$/.exec(u);if(!m)return null;return tail(m[1]||"/")}function cand(u){var r=rp(u);if(r!==null)return r;if(!u||u.charAt(0)==="#"||/^[a-z][a-z0-9+.-]*:/i.test(u))return null;if(u.indexOf("//")===0)return null;var p=u.replace(/^(?:\.\.\/|\.\/)+/,"");if(p.charAt(0)==="/")p=p.slice(1);if(!p)return null;return tail("/"+p)}function fv(u){if(!u||typeof u!=="string")return u;if(u.indexOf(H)===0)return B+u.slice(H.length).replace(/^\//,"");var mk=/^https?:\/\/kendali\.gio910\.biz\.id(\/.*)?$/.exec(u);if(mk)return B+"kendali.html";var ma=/^https?:\/\/analisa\.gio910\.biz\.id(\/.*)?$/.exec(u);if(ma)return B+(((ma[1]||"/").indexOf("portofolio")>-1)?"investasi.html":"gerai.html");var m=/^(?:https?:)?\/\/(?:www\.)?gio910\.biz\.id(\/.*)?$/.exec(u);var p=null;if(m)p=m[1]||"/";else{var h=/^https:\/\/raw\.githubusercontent\.com\/Slam691410\/gio910\/(?:main|HEAD)\/(?:site|github)(\/.*)?$/.exec(u);if(h)p=h[1]||"/"}if(/^[a-z][a-z0-9+.-]*:/i.test(u)&&!m&&!p)return u;if(u.indexOf("//")===0&&!m&&!p)return u;if(p===null){p=u.replace(/^(?:\.\.\/|\.\/)+/,"");if(p.charAt(0)==="/")p=p.slice(1)}if(!p||p.charAt(0)==="#")return u;if(p.indexOf("api/")===0)return "https://gio910gerai.vercel.app/"+p;return B+p}function fix(n){if(!n)return;if(n.nodeType===9){var all=n.querySelectorAll("a[href],img[src],img[srcset],iframe[src]");for(var i=0;i<all.length;i++)fix(all[i]);return}if(n.nodeType!==1)return;var t=n.tagName;if(t==="IMG"){var s=n.getAttribute("src");if(s){var r=cand(s);if(r!==null&&r!==s)n.setAttribute("src",r)}var ss=n.getAttribute("srcset");if(ss&&ss.indexOf("gio910.biz.id")>-1)n.setAttribute("srcset",ss.replace(/(?:https?:)?\/\/(?:www\.)?gio910\.biz\.id\/|https:\/\/raw\.githubusercontent\.com\/Slam691410\/gio910\/(?:main|HEAD)\/(?:site|github)\//g,B))}if(t==="A"){var h=n.getAttribute("href");if(h){var r2=cand(h);if(r2!==null&&r2!==h)n.setAttribute("href",r2)}}if(t==="IFRAME"){var fs=n.getAttribute("src");if(fs){var rf=cand(fs);if(rf!==null&&rf!==fs)n.setAttribute("src",rf)}}var st=n.getAttribute&&n.getAttribute("style");if(st&&(st.indexOf("gio910.biz.id")>-1||st.indexOf("raw.githubusercontent.com/Slam691410")>-1))n.setAttribute("style",st.replace(/(?:https?:)?\/\/(?:www\.)?gio910\.biz\.id\/|https:\/\/raw\.githubusercontent\.com\/Slam691410\/gio910\/(?:main|HEAD)\/(?:site|github)\//g,B));if(n.querySelectorAll){var q=n.querySelectorAll("a[href],img[src],img[srcset],iframe[src]");for(var j=0;j<q.length;j++)fix(q[j])}}try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){fix(ms[i].target);for(var j=0;j<ms[i].addedNodes.length;j++)fix(ms[i].addedNodes[j])}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src","srcset","href","style"]})}catch(e){}try{var of0=window.fetch;if(of0)window.fetch=function(i,o){try{if(typeof i==="string")i=fv(i);else if(i&&i.url)i=new Request(fv(i.url),i)}catch(e){}return of0.call(this,i,o)}}catch(e){}try{var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){try{arguments[1]=fv(u)}catch(e){}return xo.apply(this,arguments)}}catch(e){}document.addEventListener("DOMContentLoaded",function(){fix(document)});})();</script><script data-gio-snap="1">(function(){
+  "use strict";
+  if (window.__GIO_SNAP_GUARD__) return;
+  var real = window.fetch;
+  if (typeof real !== "function") return;
+  window.__GIO_SNAP_GUARD__ = 1;
+  var SNAP_NAME = "gio-snapshot.json";
+  var state = { d: null, p: null, failAt: 0 };
+
+  function hasHeader(h, name) {
+    if (!h) return false;
+    name = String(name).toLowerCase();
+    try {
+      if (typeof h.get === "function") return !!(h.has ? h.has(name) : h.get(name));
+      if (Object.prototype.toString.call(h) === "[object Array]") {
+        for (var i = 0; i < h.length; i++) { if (String(h[i][0] || "").toLowerCase() === name) return true; }
+        return false;
+      }
+      for (var k in h) { if (String(k).toLowerCase() === name && h[k] !== undefined) return true; }
+    } catch (_) {}
+    return false;
+  }
+
+  function stripQS(u) { return String(u || "").replace(/[?#].*$/, ""); }
+
+  function candidates() {
+    var out = [], seen = {};
+    function add(u) {
+      if (!u) return;
+      var base = stripQS(u);
+      if (base.indexOf(SNAP_NAME) < 0) base = base.replace(/[^\/]+$/, SNAP_NAME);
+      if (seen[base]) return;
+      seen[base] = 1;
+      out.push(base);
+    }
+    try {
+      var sc = document.querySelectorAll('script[src*="assets/"]');
+      for (var i = 0; i < sc.length && i < 8; i++) {
+        var s = stripQS(sc[i].getAttribute("src") || sc[i].src || "");
+        var m = /^(.*\/assets\/)[^\/]+$/.exec(s);
+        if (m) add(m[1] + SNAP_NAME);
+      }
+    } catch (_) {}
+    try {
+      var href = String(location.href || "");
+      var mh = /htmlpreview\.github\.io\/\?https:\/\/github\.com\/Slam691410\/gio910\/blob\/main\/(site|github)\//.exec(href);
+      if (mh) add("https://raw.githack.com/Slam691410/gio910/main/" + mh[1] + "/assets/" + SNAP_NAME);
+    } catch (_) {}
+    try {
+      var dir = stripQS(location.href).replace(/[^\/]*$/, "");
+      add(dir + "assets/" + SNAP_NAME);
+      add(dir + "../assets/" + SNAP_NAME);
+    } catch (_) {}
+    add("https://raw.githack.com/Slam691410/gio910/main/site/assets/" + SNAP_NAME);
+    add("https://slam691410.github.io/gio910/assets/" + SNAP_NAME);
+    add("https://raw.githubusercontent.com/Slam691410/gio910/main/site/assets/" + SNAP_NAME);
+    return out;
+  }
+
+  function loadSeq(list, idx) {
+    if (idx >= list.length) return Promise.resolve(null);
+    var u = list[idx];
+    var pr;
+    try { pr = real(u, { cache: "force-cache", headers: { Accept: "application/json" } }); }
+    catch (_) { return loadSeq(list, idx + 1); }
+    return Promise.resolve(pr).then(function (r) {
+      if (!r || !r.ok) return loadSeq(list, idx + 1);
+      return Promise.resolve(r.json()).catch(function () { return null; }).then(function (j) {
+        if (j && j.responses && typeof j.responses === "object") return j;
+        return loadSeq(list, idx + 1);
+      });
+    }, function () { return loadSeq(list, idx + 1); });
+  }
+
+  function snapReady() {
+    if (state.d) return Promise.resolve(state.d);
+    if (state.p) return state.p;
+    if (state.failAt && Date.now() - state.failAt < 20000) return Promise.resolve(null);
+    state.p = loadSeq(candidates(), 0).then(function (d) {
+      state.p = null;
+      if (d) { state.d = d; state.failAt = 0; } else { state.failAt = Date.now(); }
+      return d;
+    }, function () { state.p = null; state.failAt = Date.now(); return null; });
+    return state.p;
+  }
+
+  function snapRes(v) {
+    return {
+      ok: true, status: 200, statusText: "OK (snapshot)", __gioSnapshot: true,
+      headers: { get: function (k) { return String(k || "").toLowerCase() === "content-type" ? "application/json" : null; } },
+      json: function () { return Promise.resolve(v); },
+      text: function () { return Promise.resolve(JSON.stringify(v)); },
+      clone: function () { return this; }
+    };
+  }
+
+  function rewriteErr(e) {
+    try {
+      if (e && typeof e.message === "string" && /Failed to fetch|NetworkError|Load failed|Request is not defined|fetch failed/i.test(e.message)) {
+        e.message = "Server data belum bisa dihubungi dari perangkat ini. Periksa koneksi lalu coba lagi.";
+      }
+    } catch (_) {}
+    return e;
+  }
+
+  function rows(R, key, sub) {
+    try {
+      var o = R[key];
+      if (!o) return [];
+      if (Array.isArray(o)) return o;
+      if (sub && Array.isArray(o[sub])) return o[sub];
+      for (var k in o) { if (Array.isArray(o[k])) return o[k]; }
+    } catch (_) {}
+    return [];
+  }
+
+  function mCash(r) {
+    if (!r) return r;
+    return {
+      ID: r.code || r.id, _uuid: r.id,
+      Tanggal: r.tx_date || String(r.created_at || "").slice(0, 10),
+      Jenis: r.kind || "Masuk", Kategori: r.coa || "", coa: r.coa || "",
+      Nominal: Number(r.amount || 0), Keterangan: r.note || "", Oleh: r.created_by_name || "",
+      Status: r.status || "Draft", Rekonsiliasi: r.reconciliation || "Belum",
+      entitas: r.entity || "PT HOLDING (induk)", lampiran: r.attachment || "",
+      periode: r.period || "", dibuatOleh: r.created_by || "", disetujuiOleh: r.approved_by || ""
+    };
+  }
+
+  function mIntake(r) {
+    if (!r) return r;
+    return {
+      ID: r.code || r.id, _uuid: r.id, Judul: r.title || "", Kategori: r.category || "Investasi",
+      Nilai: Number(r.amount || 0), Unit: r.unit || "", Pengaju: r.submitter_name || "",
+      PengajuID: r.submitter_id || "", Status: r.status || "Masuk", Riwayat: r.history || "",
+      TanggalBuat: r.created_date || "", tenggat: r.due_date || "",
+      lampiran: Array.isArray(r.attachments) ? r.attachments : [],
+      dasarPersetujuan: r.approval_basis || "", entitas: r.entity || "PT HOLDING (induk)"
+    };
+  }
+
+  function mAbsen(r) {
+    if (!r) return r;
+    var dist = r.distance_m != null ? Number(r.distance_m) : null;
+    var isOut = !!(r.outside_office || (dist != null && dist > 300) ||
+      (r.work_mode && r.work_mode !== "WFO Kantor Pusat") ||
+      /luar kantor|remote|wfh|dinas|lapangan/i.test(String(r.location || "")));
+    return {
+      ID: r.code || r.id, _uuid: r.id, Tanggal: r.att_date || "", Jam: r.att_time || "",
+      Nama: r.employee_name || "", UserID: r.user_code || r.user_id || "", Jenis: r.kind || "in",
+      Lokasi: r.location || "", LocationNote: r.location_note || "",
+      WorkMode: r.work_mode || (isOut ? "Luar Kantor / Remote" : "WFO Kantor Pusat"),
+      OutsideOffice: isOut, Lat: r.lat, Lng: r.lng, JarakMeter: dist,
+      FaceDigest: r.face_digest || "",
+      LivenessScore: r.liveness_score != null ? Number(r.liveness_score) : null,
+      SecondFactorType: r.second_factor_type || "", VoicePhrase: r.voice_phrase || "",
+      Metode: r.method || "", StatusVerifikasi: r.status || "Menunggu", DiverifikasiOleh: r.verified_by || ""
+    };
+  }
+
+  function mAudit(r) {
+    if (!r) return r;
+    var oldS = r.old_value != null ? (typeof r.old_value === "string" ? r.old_value : JSON.stringify(r.old_value)) : "";
+    var newS = r.new_value != null ? (typeof r.new_value === "string" ? r.new_value : JSON.stringify(r.new_value)) : "";
+    return {
+      Waktu: r.created_at || "",
+      Siapa: r.actor_name || (r.metadata && r.metadata.actor_name) || r.user_id || "Sistem",
+      Aksi: r.action || "", Modul: r.entity_type || "",
+      objekId: r.entity_id || (r.metadata && r.metadata.entity_ref) || "",
+      nilaiLama: oldS, nilaiBaru: newS, Sebelum: oldS, Sesudah: newS,
+      prevHash: r.hash_prev || "", hash: r.hash_curr || ""
+    };
+  }
+
+  function mDoc(r) {
+    if (!r) return r;
+    var o = {};
+    for (var k in r) o[k] = r[k];
+    o.ID = r.id || r.code || r.ID || r.title || "";
+    o.Judul = r.title || "";
+    o.Jenis = r.document_type || "";
+    o.Kategori = r.category || "";
+    o.Entitas = r.entity_code || "";
+    o.Klasifikasi = r.confidentiality || "";
+    o.Oleh = r.author_name || r.entity_code || "";
+    o.Tanggal = r.updated_at || r.created_at || "";
+    o.Isi = r.summary || r.content || ("Klasifikasi: " + (r.confidentiality || "-") + " \u00b7 Kategori: " + (r.category || "-"));
+    return o;
+  }
+
+  function sysStatus(d, R) {
+    var ss = R["system-status"] && R["system-status"].status;
+    var fs = R["finance/summary"] || {};
+    return {
+      ok: true,
+      mode: "snapshot-statistik",
+      ditarik: (ss && ss.ditarik) || (d.__meta && d.__meta.ditarik) || null,
+      tables: {
+        pengguna: rows(R, "karyawan", "karyawan").length,
+        tugas: rows(R, "tugas", "tugas").length,
+        intake: rows(R, "intake", "intake").length,
+        keuangan: rows(R, "keuangan", "kas").length,
+        absen: rows(R, "absen", "absensi").length,
+        dokumen: rows(R, "documents", "documents").length,
+        audit: rows(R, "audit-trail", "audit").length
+      },
+      timezone: "Asia/Jakarta (WIB)",
+      activeSessions: 0,
+      closedPeriods: fs.closedPeriods || [],
+      coaCount: (fs.coa || []).length,
+      storagePath: "assets/" + SNAP_NAME
+    };
+  }
+
+  function dashboardOf(R) {
+    var tg = rows(R, "tugas", "tugas"), ik = rows(R, "intake", "intake");
+    var dk = rows(R, "documents", "documents"), au = rows(R, "audit-trail", "audit");
+    var ab = rows(R, "absen", "absensi");
+    var fs = (R["finance/summary"] && R["finance/summary"].totals) || {};
+    var done = 0, antre = 0, menunggu = 0;
+    for (var i = 0; i < tg.length; i++) { if (/selesai|done/i.test(String(tg[i].status || tg[i].Status || ""))) done++; }
+    for (var j = 0; j < ik.length; j++) { if (/masuk|direview|perlu info/i.test(String(ik[j].status || ""))) antre++; }
+    for (var m = 0; m < ab.length; m++) { if (/menunggu/i.test(String(ab[m].status || ""))) menunggu++; }
+    return {
+      antrean: antre, totalIntake: ik.length, tugasSelesai: done, totalTugas: tg.length,
+      saldoKas: Number(fs.kas1101 || 0), totalMasuk: Number(fs.pendapatanOperasional || 0),
+      totalKeluar: Number(fs.bebanOperasional || 0), biayaBulanIni: 0,
+      dcptTarget: 1462200000, entitasAktif: 7, dokumen: dk.length, absenMenunggu: menunggu,
+      auditTerakhir: au.slice(0, 8).map(mAudit),
+      financeSummary: R["finance/summary"] || null, terbatas: false
+    };
+  }
+
+  function configRowsOf(d) {
+    var cf = d.__rest__ && d.__rest__.configurations;
+    if (cf && typeof cf === "object") {
+      var out = [];
+      for (var k in cf) out.push({ key: k, value: cf[k], category: null });
+      if (out.length) return out;
+    }
+    return (d.responses && d.responses.config && d.responses.config.configs) || [];
+  }
+
+  function cfgByQuery(cf, q) {
+    var m = /(?:^|&)key=eq\.([^&]+)/.exec(q);
+    if (m) {
+      var key = decodeURIComponent(m[1]);
+      if (cf[key] === undefined) return undefined;
+      return [{ key: key, value: cf[key] }];
+    }
+    m = /(?:^|&)key=in\.\(([^)]*)\)/.exec(q);
+    if (m) {
+      var out = [], ks = m[1].split(",");
+      for (var i = 0; i < ks.length; i++) {
+        var kk = decodeURIComponent(ks[i].trim());
+        if (cf[kk] !== undefined) out.push({ key: kk, value: cf[kk] });
+      }
+      return out.length ? out : undefined;
+    }
+    return undefined;
+  }
+
+  function qp(q, name) {
+    var re = new RegExp("(?:^|&)" + name + "=([^&]*)");
+    var m = re.exec(q || "");
+    return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : "";
+  }
+
+  function route(p, R, d, apiKey) {
+    function A(key) { return R[key]; }
+    if (p === "tugas") { var tg = rows(R, "tugas", "tugas"); return apiKey ? { success: true, tugas: tg } : tg; }
+    if (p === "keuangan") { var ks = rows(R, "keuangan", "kas"); return apiKey ? { kas: ks } : ks.map(mCash); }
+    if (p === "intake") { var ik = rows(R, "intake", "intake"); return apiKey ? { intake: ik } : ik.map(mIntake); }
+    if (p === "absen") { var ab = rows(R, "absen", "absensi"); return apiKey ? { absensi: ab } : ab.map(mAbsen); }
+    if (p === "attendance/live") return A("attendance/live");
+    if (p === "documents") return { success: true, documents: rows(R, "documents", "documents").map(mDoc) };
+    if (p === "dokumen") return rows(R, "documents", "documents").map(mDoc);
+    if (p === "audit-trail") return { audit: rows(R, "audit-trail", "audit") };
+    if (p === "audit") return rows(R, "audit-trail", "audit").map(mAudit);
+    if (p === "audit/verify") return A("audit/verify");
+    if (p === "audit/denials") return A("audit/denials");
+    if (p === "karyawan") return { karyawan: rows(R, "karyawan", "karyawan") };
+    if (p === "pengguna") { var kr = rows(R, "karyawan", "karyawan"); return apiKey ? { karyawan: kr } : kr; }
+    if (p === "auth/profiles") { var pf = rows(R, "auth/profiles", "profiles"); return apiKey ? { profiles: pf } : pf; }
+    // Jangan pernah menyamaratakan sesi: auth/me tetap memakai server asli.
+    if (p === "auth/me") return undefined;
+    if (p === "media") return A("media");
+    if (p === "health") return A("health");
+    if (p === "system-status") return { status: sysStatus(d, R) };
+    if (p === "system/status") return sysStatus(d, R);
+    if (p === "dashboard") return dashboardOf(R);
+    if (p === "config") return { configs: configRowsOf(d) };
+    if (p === "finance/summary") {
+      var fs = A("finance/summary");
+      if (!fs) return undefined;
+      var w = {};
+      for (var c in fs) w[c] = fs[c];
+      w.summary = fs;
+      return w;
+    }
+    if (p === "finance/journals" || p === "finance/pajak" || p === "finance/payroll" ||
+        p === "finance/deposits" || p === "finance/procurement" || p === "finance/tagihan") return A(p);
+    if (p === "copyhub/orders" || p === "copyhub/blog" || p === "copyhub/config" || p === "copyhub/params") return A(p);
+    if (p === "connectors" || p === "agents" || p === "crm" || p === "facility" || p === "registers" ||
+        p === "seo/inquiries" || p === "blockchain/overview" || p === "integrations/overview" ||
+        p === "holding/catalog" || p === "holding/portfolio" || p === "kyc/list" || p === "kyc/me") return A(p);
+    if (p === "live-overview" || p === "live_overview") return A("live-overview");
+    if (p === "absen/challenge") return undefined;
+    if (A(p) !== undefined && p.indexOf("/") < 0) return A(p);
+    if (A(p.replace(/_/g, "-")) !== undefined) return A(p.replace(/_/g, "-"));
+    return undefined;
+  }
+
+  function lookup(d, url, apiKey) {
+    if (!d || !d.responses) return undefined;
+    var R = d.responses, REST = d.__rest__ || {};
+    var s = String(url || "");
+    var h = s.indexOf("#"); if (h > -1) s = s.slice(0, h);
+    var q = "", qi = s.indexOf("?");
+    if (qi > -1) { q = s.slice(qi + 1); s = s.slice(0, qi); }
+    var p = s;
+    var ir = p.indexOf("/rest/v1/");
+    if (ir > -1) {
+      var tbl = p.slice(ir + 9).split("/")[0];
+      var alias = { dokumen: "documents", audit: "audit-trail", pengguna: "karyawan" };
+      if (alias[tbl]) tbl = alias[tbl];
+      if (tbl === "configurations") return cfgByQuery(REST.configurations || {}, q);
+      if (tbl === "gio_live_facts") return REST.gio_live_facts || (R["__facts__"] && R["__facts__"][0] ? [{ facts: R["__facts__"][0].facts || R["__facts__"][0] }] : undefined);
+      if (tbl === "ai_agent_definitions") return REST.ai_agent_definitions;
+      if (tbl === "documents") { var dl = rows(R, "documents", "documents"); return dl.length ? dl.map(mDoc) : undefined; }
+      if (REST[tbl] !== undefined) return REST[tbl];
+      if (R[tbl] !== undefined) {
+        var rv = R[tbl];
+        if (Array.isArray(rv)) return rv;
+        if (rv && typeof rv === "object") {
+          for (var rk in rv) { if (Array.isArray(rv[rk])) return rv[rk]; }
+        }
+      }
+      return undefined;
+    }
+    var i = p.indexOf("/functions/v1/gio910-api");
+    if (i > -1) p = p.slice(i + 24);
+    i = p.indexOf("/api/");
+    if (i > -1) p = p.slice(i + 5);
+    else if (p.indexOf("/api") === 0) p = p.slice(4);
+    p = p.replace(/^\/+|\/+$/g, "");
+    if (!p) return undefined;
+    if (p === "hub" || p.indexOf("hub/") === 0) {
+      var sc = qp(q, "scope"), pt = qp(q, "path");
+      if (!sc && p.indexOf("hub/") === 0) { var rest2 = p.slice(4); var sl = rest2.indexOf("/"); if (sl > -1) { sc = rest2.slice(0, sl); pt = rest2.slice(sl + 1); } else { sc = rest2; pt = ""; } }
+      if (sc) p = pt ? (sc + "/" + pt) : sc;
+    }
+    return route(p, R, d, apiKey);
+  }
+
+  window.fetch = function (input, init) {
+    var self = this, args = arguments;
+    var url = typeof input === "string" ? input : ((input && input.url) || "");
+    var method = String((init && init.method) || (input && input.method) || "GET").toUpperCase();
+    if (method !== "GET" || !url) return real.apply(self, args);
+    var apiKey = hasHeader(init && init.headers, "apikey");
+    var pr;
+    try { pr = real.apply(self, args); } catch (e0) { pr = Promise.reject(e0); }
+    return pr.then(function (r) {
+      if (r && r.ok) return r;
+      return snapReady().then(function (d) {
+        var v = lookup(d, url, apiKey);
+        if (v === undefined || v === null) return r;
+        return snapRes(v);
+      }, function () { return r; });
+    }, function (e) {
+      return snapReady().then(function (d) {
+        var v = lookup(d, url, apiKey);
+        if (v !== undefined && v !== null) return snapRes(v);
+        throw rewriteErr(e);
+      }, function () { throw rewriteErr(e); });
+    });
+  };
+
+  window.__gioSnapLookup = function (url, apiKey) { return lookup(state.d, url, apiKey !== false); };
+  window.__GIO_SNAP_STATE__ = state;
+  snapReady();
+})();</script><!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Kit cetak & QR • GIO910</title><style>*{box-sizing:border-box}body{max-width:940px;margin:auto;padding:22px;background:#f1f6f6;color:#092842;font:16px/1.45 system-ui}header{display:flex;justify-content:space-between;align-items:center;gap:12px}a{color:#07655f}button{font:inherit;background:#075a58;color:white;padding:10px 15px;border:none;border-radius:11px;cursor:pointer}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px}article{border:1px solid #b8cdd2;background:white;text-align:center;border-radius:14px;padding:16px;break-inside:avoid}h2{font-size:18px;margin:5px}h1{letter-spacing:-.04em}small{color:#436372}img{display:block;width:100%;max-width:175px;margin:auto}article a{font-size:12px;overflow-wrap:anywhere}article b{color:#04746a;letter-spacing:2px}section{margin-top:20px;padding:18px;background:#ddecf1;border-radius:12px}@page{size:A4;margin:12mm}@media print{body{padding:0;background:white;font:11pt Arial}header,button,footer{display:none}main{grid-template-columns:1fr 1fr}img{width:39mm}h1{font-size:19pt}article{padding:8px}article a{font-size:9pt;text-decoration:none}section{padding:8px;break-inside:avoid}}</style><header>
 <!--gio-speech-v1--><script>(function(){"use strict";
 if(window.__GIO_SPEECH__)return;window.__GIO_SPEECH__=1;
 var RULES=[
 [/Failed to fetch|NetworkError|Load failed|Request is not defined|fetch failed|ERR_NETWORK|net::ERR_[A-Z_]+/gi,"server data belum bisa dihubungi"],
-[/HTTP\s*402|Payment required|DEPLOYMENT_DISABLED/gi,"layanan data sedang nonaktif sementara (kuota/billing penyedia)"],
+[/HTTP\s*402|Payment required|DEPLOYMENT_DISABLED/gi,"layanan data sedang nonaktif sementara"],
 [/HTTP\s*429/gi,"terlalu banyak permintaan, tunggu sebentar"],
 [/HTTP\s*401/gi,"perlu masuk/login dulu"],
 [/HTTP\s*403/gi,"akses ditolak server"],
@@ -21,7 +403,7 @@ window.msgmanusia=window.msgmanusia||function(e){
  var t=clean(s);
  if(t===s&&/^(TypeError|Error)[:\s]/.test(s))t=s.replace(/^(TypeError|Error)[:\s]+/,"");
  if(/^server data belum bisa dihubungi$/i.test(t))return "Server data belum bisa dihubungi dari perangkat ini. Periksa koneksi lalu coba lagi.";
- if(/^layanan data sedang nonaktif sementara/i.test(t))return "Layanan data sedang nonaktif sementara karena kuota/billing penyedia. Data tersimpan tetap bisa dibuka.";
+ if(/^layanan data sedang nonaktif sementara/i.test(t))return "Layanan data sedang nonaktif sementara. Data tersimpan tetap bisa dibuka.";
  if(/^server data sedang bermasalah/i.test(t))return "Server data sedang bermasalah. Coba lagi sebentar.";
  if(/^perlu masuk\/login dulu$/i.test(t))return "Perlu masuk (login) dulu untuk membuka data ini.";
  if(/^akses ditolak server$/i.test(t))return "Akses ditolak server. Pastikan Anda sudah masuk dengan akun yang benar.";
@@ -47,4 +429,4 @@ try{
 }catch(e){}
 })();</script><!--/gio-speech-v1-->
 
-<a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/ekosistem.html">← Pusat Ekosistem</a><button onclick="window.print()">Cetak / simpan PDF</button></header><h1>GIO910 · Kode QR layanan</h1><p>Pindai atau pilih alamat di bawah. Kode ini membuka layanan resmi, bukan kode pembayaran, pengambilan paket, atau akses pegawai.</p><main><article><b>GIO910</b><h2>Gerai Online</h2><a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/gerai.html#store"><img alt="QR Gerai Online" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACdklEQVR4nO2bzW3cMBCF3wsJ+Eh14FKkDlKSa0oHZCkuIAB5XEDCy4GkrHUQxEZk2QyGp93ldxhg8GY4P0vhPSd9excOGG+88cYbb7zxf+LZjgeXQpLTRi7FAyj9brnQHuNP5mdJUgYUAWB+fhDS440AnCRJ9/xH22P8yXzpCk0ToBhWKBYPLgBI+qvtMf4c3r/6zlmbJ+BWznmCUK61x/gP5tPkpIithmYun22P8f/Ed/0GASgA5ggAIQPAjQCAYwvkq9lv/Jv4RJKcAKB48OnZg0t5EICtPp+vtcf4k/iq34NC0wQKZaPS5NCEfZ09xp/LoxY/syTMuf8W4QSEtUOhIYpfzX7j38YXEghrdS2f8kbM2al5ulh8HpSv+lXsWpW01iZH72r0/obpd0T+rv4NGQQA1k8hQygTgfCzc1/NfuP/ctTOCqBnXcUg9ay7Nk3L9Dsg38NwdegKKfebQ/4FYPF5SH6vjzYPlAdxjqsXsHmlx/39DLfyGnuMP5ff43N7ZEnZScpuL3tdDdKm3yH5Q/2reJgFOtUkPPfsbPl3ZD6x1b9cCinpRuBlvj8BXK60x/iT+GN8Vj7Wv0B4uXBW/w7ObyQf25oGlzrfJ5GmjVzCzfpXY/L1/UzAifMP3l+6lYAH0pRl7+ch+bv4rF4Ex3rn+uDB+pNj8y/7k3WIVLtWeWuPrGT7V6Pyx/pI2bVJw5zbkl2XrtVHg/Ldvxm1IVkdCnT/1hPMv/8Jr1h8dW3bzwlN2Fw+xR7jT+YPXeddv8n2r0blf9ufRPHVrUrf21fa/HdYfl/TALDPEvr+1b6TZfl3VJ72/27jjTfeeOONv5z/BaU60LAP2Ax7AAAAAElFTkSuQmCC">gio910.biz.id/gerai.html#store</a></article><article><b>GIO910</b><h2>Panduan mesin</h2><a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/info.html"><img alt="QR Panduan mesin" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACm0lEQVR4nO2bQYrjQAxFn8aGLG3oA/go5avNkfoGrqPkAAF7GbD5s6gqJ+lMMzQ4JmakRYjLb/FBUZVKUkz8xOKvH+HgvPPOO++8885/x1u2Oi1aP9UQzQym8q7fUY/zG/NBkjSC9YB+dzPQzFhPJUnSI/9qPc5vxJOcF0YgjJU0pLW5fIyVgErpJzC8m37nf8xXIraVrJ9Oz5enA+h3/s7qL88Wxg+MBogtRvjcV4/z2/LFv42ACQRXE5NB+GxRXttNj/Mv4aOZmbVg/XSS9eRT13qWlD7vq8f5jfgUv7cIFdNi0FxNsbtaDuz99Dj/Ct76qSbfettKGlLoVspvWTx+j8nn+xGNdLsEQzOT10bQsL71+9HB+Pv8OVo1G42w8JnXxQQWziV8306/8/8w3ducihxAJWhykYOQyh0ev8fjy/5cEmYNzUzZlR+/uX+PywfNQHM1wrls2TmSAai8/nxoPlqNdK6BRtLvTiK2N8zz54Pyd/lzTpNH8oE7pENY60ns+/Nh+TAuBlNdWoOldEU412ggNw7fVr/z31iuX8X2AjQXA06y2F5qwgDEtgKmk2wfPc5vy6/930q5/9vMlCJH3ppT9uX58xH5cq6WMY3U31+PXg2An7/H5Uv8ao1aSLfeXKSEMr3j/j0g/1i/KgVnjTfH33Jq9+9R+dv8ZMqVrZOsnyzl1MRufuRfrcf5jfm71hEgjYsRu5Jfef3q8PyUJ5ytT1ffYtHMCONiOdN6V/3O/92+ztcpdjOK7ShjqmfBUsP04fF7TP55fvJsKLu2WOxmLAx76HF+W/5pfjJ2gtRQaC41NKMsDEutffQ4vy2/9n+B9DeFkbVdeCtdef3qoPzz/GR6SAnzXeN/Jz3OO++88847/z/wfwBLusCGTKf+egAAAABJRU5ErkJggg==">gio910.biz.id/info.html</a></article><article><b>GIO910</b><h2>Promo & lokasi</h2><a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/lokal.html"><img alt="QR Promo & lokasi" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACjklEQVR4nO2bTYrjMBBGX40NXsowB8hRlJsNc6S5gXWUvoG1DNh8s5DkThp6mgbHE0NpkdjRW3wg6lcVE99Z6ce3cHDeeeedd9555z/jra4eu7Ja2UrWA7ntXQ/U4/zOfJQkzaApD7IrYL90M6CTJOmRf7Ye53fmc7PQNAJpXI00gl0BM+uP1uP8Pnz/4d3iPJrIPcQ/PSIfq8f5J/PpIpHGrnzY9X/rcX4XPkiaAOJbD7CapnArmZak5Wg9zu/DV/+cykl25c3i/HOx+DbI2NLpY/Q4vy9fzveuSZlGTGRQGjsgPDYwX02/81+sUvxEScQZiHNXPTVh88qhIppeTb/zX6xS3U5B0hQWNLWCtzxNdNWA/XzPyBf/bGCIPAjCjAEoivpUkSP0OL8v3+wXaG54QVNxzV3paRVP7fZ7Rv4x/m4OOVSfXY5b5cPP93x8PbcahJeSXwHdw3GD2+85+S3+dovBIMhAnIB02fLnsnuEHuefwkfdrEXd1SD3aNruHKJu9sg/W4/zO/HcuWZg88/Q4q/k8ffsvP16G1TS5HSpuTLk7X5/rDeFr6rf+c9W60/m1ZSuQzXd1NyxSvWbB3n8PSV/nz9Lm+mGWgTXnFpe/56aNxtXs2tzyLXdkQeV39LY+XzOOflH+1VpbbS9rjU+5PcLp+bf5yeJ82o1YZ5rpVQnKQ/U4/zO/Pv85G/rqV75stBaz17/npRv/eeZWvrGNgt7VxMTthbmq+l3/t/r4/ykyCPEae0NBhlhLhsWpyP0OP9sPkhlCPp9fiOZuX8+Nx/aJXAaV6v/ZAAg99g1+PzkSfkaf+vq7iNxue6fobQ7PP6ekf84P1kbkizlq73i/Q3nnXfeeeed34//C82ZwuL9Nlu0AAAAAElFTkSuQmCC">gio910.biz.id/lokal.html</a></article><article><b>GIO910</b><h2>Kemitraan lokasi</h2><a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/iklan.html#mitra"><img alt="QR Kemitraan lokasi" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACiklEQVR4nO2bTW7bMBBG31QCvJSAHiBHoW7QIxU5Um8gHsUHCCAuA0j4uiApuUGDJKisWsDMwpDMt/iA8ZDzQ5v4isVvX8LBeeedd955551/j7diLUQzs4HFiGYGqa4NB+pxfmc+SJImsKGTNALQzdhAI0nSn/y99Ti/M59KhGpMLTakiwgTaARyYB+rx/k78UGvBiyWnfzf9Tj/T3z75t3oXhAJFHuM8OtYPc7vy1f/dgISCBaIP+bWgpZW5bvD9Dh/Fz6amVkPNqSL7Of1IkgX2cCS0+dj9Ti/E5/jd4tQxb7JW3Pen3NgH6fH+XvwNuSsuQVYjDCVSqmssnj8npOnFLfdDHQzGteCN0i1SOrKq8ZH0+/8B6ZiM6WrQSONXf1aExAmcP+ekq/xC9WDOVZrOEszBM3ld+D+PSWf3Ugyg3RbEtuQWvTcgw0H6nF+L746M/UQn4TRTRD7SQaNalq1Pj2afuc/x3czhGuLxmSWn3TdItnz55Py9Vy9eWpETrJoBF3Jrv38PTffyIZkZkM3U+vf1xLJI37+npsP02LEp61IAmlqpOceYJskPah+59+xfMRaGEV149ISn+acaRndixHk5+9J+dJ/jtbMlptY+fxd6sLQQuxfaov60fQ7/4GVXuRUsqqcUOX+xmph7WZ5fnUyfu1Par1m1WhrOG9NaO9PnpK/7U+SRwtzSa3GnEk3Zfrg/j0xv96fzBb7xWyguvZ4Pc7vzNf7k/muZJjqejSzm9eH1e/85/htSJhHv2Xw4PdjT8r/5f7kRNmV0/eyN+fBwyF6nN+Xr/VRPn9LVlWiNt/pKOWS10en5N/mz3VXVs2ftX24f8/Hm/+/23nnnXfeeecP538DQ+mxdq1mkmgAAAAASUVORK5CYII=">gio910.biz.id/iklan.html#mitra</a></article><article><b>GIO910</b><h2>Pasang iklan</h2><a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/iklan.html#apply"><img alt="QR Pasang iklan" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACjklEQVR4nO2aTWrkMBCFvxobeilDDtBHsW+QI+VMcwPrKDlAwFoGbN4sJHmSHppMmB5jQRX0n/0tHqhLr6osE9+J+ONbODjvvPPOO++88/d4K9FjE5vZlMpPSPXedKAe5x/F9/ljnAHSE4rWiXgVkAYTdCsAdowe5/8Pn/YMDe9mL8tmZgPYBJRMPlSP84/h+5vfRuhk0UCkAZGO1eP8AbykFbOhk01n0OP8P/NB0gwwLpuZ2UWa2bLpSlqP1uP8Q/lolg0X0kWMC9jL0gnYcvl8rB7nH8Rn//1zSLkZceiA8Pne2fQ7/0VIkhilnLUQVjTTCcK+K4eCaD6bfuf/hs/WW0y4k70sm0G6qKx08v25Ub72R+lpVTSAsPWKAyhOZaoh8PlGo3xeX8uvsGCki4zw1hthQaTBILzV/8HZ9Dv/RWgPxoVsvZqD8huj1twfZcb9tzG+rhtQi6yuVMzj0lX/rXd9fVvjP8wnFa1bFa8rgq1XvO71M93q/tskX/ujpdv36RVpT2Lo8ibt+dskX/13IW/IpQmuJpxX1f23cd6mIBGvK8TriqR3g7Q/3x/Kk8Kz6nf+XtT5ZBqAZDD+7HOva+PyhHL3my5y/22S57fr5l5oBsqQsr65/7bLl/qKsFdVufXdh9CAz59b5+vSrjC+WrZem4CPDx4O1OP8o/iavzlq/pYmCeq4o/P8bZofa5OkOZ+P7XMlXXJa71aM+aT6nb8Xv0fPn/pfSmmVI3j/2yh/e35S8SqIz2+9wUVGWPJ1y0ekz6bf+W/zm9nLa8+H8xvRz1+1ytf8DQISMC7kWYbiM0DqV/Pnv83y9+pnqXS9C7j/tsvfnp+8+aZ6pV4/m37nnXfeeeedb5H/BQTss+g7U43FAAAAAElFTkSuQmCC">gio910.biz.id/iklan.html#apply</a></article><article><b>GIO910</b><h2>Karir</h2><a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/karir.html"><img alt="QR Karir" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACcUlEQVR4nO2bTYrcMBCFX0WCXtqQA/go8g1ypDBHmhtYR/EBAtYyIPOykMp2phkmTTxOK1QtzIz0LQrEqz+phXjE4peHcMB444033njjjX+Pl2oeiP0qIn1dA5LujRf6Y/zJfCBJLoCMAMhZBIEZMsKRJPk7/9n+GH8yn6pCOcERsXflQDkBKMK+1h/jz+H9/dLqAaxCpK/3zdOz+W/8Y7x8nz0QFkcAq2bdf+eP8X/Hq347AkgAgewRhwzEb9mzrl3mj/Hn8jgWT3As0j1+dC+Q5PRs/hv/gfGNTR0JoNZXtbDed5/Nf+P/hJcx+fIBkgfCsoqeNCAjVrnUH+PP4mv+LQl3+CkIe7ZNPgOpB2O/UMJ0hT/Gn8tv/dHqEV5vLDqNQz1lIgESZpXv0/lv/AdW6qugqbdE5cAMTl0GyYzyr+XfFvmiX0ZxWcLsM+p8w1HQARJeezD2P2DxuUl+q593wZJAl0vpjLAAqmnTb7N8FF9HVwBAzlpJV7P6uVFe8+9SZVo/pf91BLoqZ8u/TfJ6bl0GuTgNzQugf7mya/G5ZT7MN5YmGOmmV4PpRr70OKw9rf/Gv2d7fAbgSmg+Dim72h+ZfpvkNT4DWjBrOQ10umH5t1n+qN/trqie72b7JYOdb2P82/ujEpChDe/eBFt8bpjf30+WIjrMHnzpVylNcCm8LvTH+LP44/yZi9PUC+AgYsu/zfP6flLGdCO56H4UEYTFUcZL/TH+c3hOZRZZn+ZUOSex+eT/wYsMW5G1zZ/jYO/bG+Xv8u+ELQkfKmnLv43yd+8nS2jWmbSOrmx+1Sgv9vtu44033njjjb+c/wWzCAAz1kSQXgAAAABJRU5ErkJggg==">gio910.biz.id/karir.html</a></article></main><section><strong>Rancangan mesin • belum menjadi spesifikasi pabrikan</strong><br>Per kabinet: 1.220 × 1.948 × 875 mm (lebar × tinggi × dalam). Target Vending: 160 tutup Twizo, 144 AQUA 600 ml, 192 Fitbar dan 36 loker cas. Dropbox: 13 S, 3 M dan 2 L. Perlu uji beban, daya, dimensi dan pengeluaran produk. Layanan mengikuti ketersediaan lokasi.</section><footer><p><a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/kit-cetak.html">← Studio materi cetak</a> · <a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/gerai.html">Kembali ke Gerai</a></p></footer><script src="https://raw.githack.com/Slam691410/gio910/main/site/assets/gio-live-angka.js?v=20261226"></script><script src="https://raw.githack.com/Slam691410/gio910/main/site/assets/kai-config.js?v=20261226rls252"></script><script src="https://raw.githack.com/Slam691410/gio910/main/site/assets/gio-db-sinkron.js?v=20261226sinkron5"></script></html>
+<a href="/ekosistem.html">← Pusat Ekosistem</a><button onclick="window.print()">Cetak / simpan PDF</button></header><h1>GIO910 · Kode QR layanan</h1><p>Pindai atau pilih alamat di bawah. Kode ini membuka layanan resmi, bukan kode pembayaran, pengambilan paket, atau akses pegawai.</p><main><article><b>GIO910</b><h2>Gerai Online</h2><a href="https://gio910.biz.id/gerai.html#store"><img alt="QR Gerai Online" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACdklEQVR4nO2bzW3cMBCF3wsJ+Eh14FKkDlKSa0oHZCkuIAB5XEDCy4GkrHUQxEZk2QyGp93ldxhg8GY4P0vhPSd9excOGG+88cYbb7zxf+LZjgeXQpLTRi7FAyj9brnQHuNP5mdJUgYUAWB+fhDS440AnCRJ9/xH22P8yXzpCk0ToBhWKBYPLgBI+qvtMf4c3r/6zlmbJ+BWznmCUK61x/gP5tPkpIithmYun22P8f/Ed/0GASgA5ggAIQPAjQCAYwvkq9lv/Jv4RJKcAKB48OnZg0t5EICtPp+vtcf4k/iq34NC0wQKZaPS5NCEfZ09xp/LoxY/syTMuf8W4QSEtUOhIYpfzX7j38YXEghrdS2f8kbM2al5ulh8HpSv+lXsWpW01iZH72r0/obpd0T+rv4NGQQA1k8hQygTgfCzc1/NfuP/ctTOCqBnXcUg9ay7Nk3L9Dsg38NwdegKKfebQ/4FYPF5SH6vjzYPlAdxjqsXsHmlx/39DLfyGnuMP5ff43N7ZEnZScpuL3tdDdKm3yH5Q/2reJgFOtUkPPfsbPl3ZD6x1b9cCinpRuBlvj8BXK60x/iT+GN8Vj7Wv0B4uXBW/w7ObyQf25oGlzrfJ5GmjVzCzfpXY/L1/UzAifMP3l+6lYAH0pRl7+ch+bv4rF4Ex3rn+uDB+pNj8y/7k3WIVLtWeWuPrGT7V6Pyx/pI2bVJw5zbkl2XrtVHg/Ldvxm1IVkdCnT/1hPMv/8Jr1h8dW3bzwlN2Fw+xR7jT+YPXeddv8n2r0blf9ufRPHVrUrf21fa/HdYfl/TALDPEvr+1b6TZfl3VJ72/27jjTfeeOONv5z/BaU60LAP2Ax7AAAAAElFTkSuQmCC">gio910.biz.id/gerai.html#store</a></article><article><b>GIO910</b><h2>Panduan mesin</h2><a href="https://gio910.biz.id/info.html"><img alt="QR Panduan mesin" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACm0lEQVR4nO2bQYrjQAxFn8aGLG3oA/go5avNkfoGrqPkAAF7GbD5s6gqJ+lMMzQ4JmakRYjLb/FBUZVKUkz8xOKvH+HgvPPOO++8885/x1u2Oi1aP9UQzQym8q7fUY/zG/NBkjSC9YB+dzPQzFhPJUnSI/9qPc5vxJOcF0YgjJU0pLW5fIyVgErpJzC8m37nf8xXIraVrJ9Oz5enA+h3/s7qL88Wxg+MBogtRvjcV4/z2/LFv42ACQRXE5NB+GxRXttNj/Mv4aOZmbVg/XSS9eRT13qWlD7vq8f5jfgUv7cIFdNi0FxNsbtaDuz99Dj/Ct76qSbfettKGlLoVspvWTx+j8nn+xGNdLsEQzOT10bQsL71+9HB+Pv8OVo1G42w8JnXxQQWziV8306/8/8w3ducihxAJWhykYOQyh0ev8fjy/5cEmYNzUzZlR+/uX+PywfNQHM1wrls2TmSAai8/nxoPlqNdK6BRtLvTiK2N8zz54Pyd/lzTpNH8oE7pENY60ns+/Nh+TAuBlNdWoOldEU412ggNw7fVr/z31iuX8X2AjQXA06y2F5qwgDEtgKmk2wfPc5vy6/930q5/9vMlCJH3ppT9uX58xH5cq6WMY3U31+PXg2An7/H5Uv8ao1aSLfeXKSEMr3j/j0g/1i/KgVnjTfH33Jq9+9R+dv8ZMqVrZOsnyzl1MRufuRfrcf5jfm71hEgjYsRu5Jfef3q8PyUJ5ytT1ffYtHMCONiOdN6V/3O/92+ztcpdjOK7ShjqmfBUsP04fF7TP55fvJsKLu2WOxmLAx76HF+W/5pfjJ2gtRQaC41NKMsDEutffQ4vy2/9n+B9DeFkbVdeCtdef3qoPzz/GR6SAnzXeN/Jz3OO++88847/z/wfwBLusCGTKf+egAAAABJRU5ErkJggg==">gio910.biz.id/info.html</a></article><article><b>GIO910</b><h2>Promo & lokasi</h2><a href="https://gio910.biz.id/lokal.html"><img alt="QR Promo & lokasi" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACjklEQVR4nO2bTYrjMBBGX40NXsowB8hRlJsNc6S5gXWUvoG1DNh8s5DkThp6mgbHE0NpkdjRW3wg6lcVE99Z6ce3cHDeeeedd9555z/jra4eu7Ja2UrWA7ntXQ/U4/zOfJQkzaApD7IrYL90M6CTJOmRf7Ye53fmc7PQNAJpXI00gl0BM+uP1uP8Pnz/4d3iPJrIPcQ/PSIfq8f5J/PpIpHGrnzY9X/rcX4XPkiaAOJbD7CapnArmZak5Wg9zu/DV/+cykl25c3i/HOx+DbI2NLpY/Q4vy9fzveuSZlGTGRQGjsgPDYwX02/81+sUvxEScQZiHNXPTVh88qhIppeTb/zX6xS3U5B0hQWNLWCtzxNdNWA/XzPyBf/bGCIPAjCjAEoivpUkSP0OL8v3+wXaG54QVNxzV3paRVP7fZ7Rv4x/m4OOVSfXY5b5cPP93x8PbcahJeSXwHdw3GD2+85+S3+dovBIMhAnIB02fLnsnuEHuefwkfdrEXd1SD3aNruHKJu9sg/W4/zO/HcuWZg88/Q4q/k8ffsvP16G1TS5HSpuTLk7X5/rDeFr6rf+c9W60/m1ZSuQzXd1NyxSvWbB3n8PSV/nz9Lm+mGWgTXnFpe/56aNxtXs2tzyLXdkQeV39LY+XzOOflH+1VpbbS9rjU+5PcLp+bf5yeJ82o1YZ5rpVQnKQ/U4/zO/Pv85G/rqV75stBaz17/npRv/eeZWvrGNgt7VxMTthbmq+l3/t/r4/ykyCPEae0NBhlhLhsWpyP0OP9sPkhlCPp9fiOZuX8+Nx/aJXAaV6v/ZAAg99g1+PzkSfkaf+vq7iNxue6fobQ7PP6ekf84P1kbkizlq73i/Q3nnXfeeeed34//C82ZwuL9Nlu0AAAAAElFTkSuQmCC">gio910.biz.id/lokal.html</a></article><article><b>GIO910</b><h2>Kemitraan lokasi</h2><a href="https://gio910.biz.id/iklan.html#mitra"><img alt="QR Kemitraan lokasi" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACiklEQVR4nO2bTW7bMBBG31QCvJSAHiBHoW7QIxU5Um8gHsUHCCAuA0j4uiApuUGDJKisWsDMwpDMt/iA8ZDzQ5v4isVvX8LBeeedd955551/j7diLUQzs4HFiGYGqa4NB+pxfmc+SJImsKGTNALQzdhAI0nSn/y99Ti/M59KhGpMLTakiwgTaARyYB+rx/k78UGvBiyWnfzf9Tj/T3z75t3oXhAJFHuM8OtYPc7vy1f/dgISCBaIP+bWgpZW5bvD9Dh/Fz6amVkPNqSL7Of1IkgX2cCS0+dj9Ti/E5/jd4tQxb7JW3Pen3NgH6fH+XvwNuSsuQVYjDCVSqmssnj8npOnFLfdDHQzGteCN0i1SOrKq8ZH0+/8B6ZiM6WrQSONXf1aExAmcP+ekq/xC9WDOVZrOEszBM3ld+D+PSWf3Ugyg3RbEtuQWvTcgw0H6nF+L746M/UQn4TRTRD7SQaNalq1Pj2afuc/x3czhGuLxmSWn3TdItnz55Py9Vy9eWpETrJoBF3Jrv38PTffyIZkZkM3U+vf1xLJI37+npsP02LEp61IAmlqpOceYJskPah+59+xfMRaGEV149ISn+acaRndixHk5+9J+dJ/jtbMlptY+fxd6sLQQuxfaov60fQ7/4GVXuRUsqqcUOX+xmph7WZ5fnUyfu1Par1m1WhrOG9NaO9PnpK/7U+SRwtzSa3GnEk3Zfrg/j0xv96fzBb7xWyguvZ4Pc7vzNf7k/muZJjqejSzm9eH1e/85/htSJhHv2Xw4PdjT8r/5f7kRNmV0/eyN+fBwyF6nN+Xr/VRPn9LVlWiNt/pKOWS10en5N/mz3VXVs2ftX24f8/Hm/+/23nnnXfeeecP538DQ+mxdq1mkmgAAAAASUVORK5CYII=">gio910.biz.id/iklan.html#mitra</a></article><article><b>GIO910</b><h2>Pasang iklan</h2><a href="https://gio910.biz.id/iklan.html#apply"><img alt="QR Pasang iklan" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACjklEQVR4nO2aTWrkMBCFvxobeilDDtBHsW+QI+VMcwPrKDlAwFoGbN4sJHmSHppMmB5jQRX0n/0tHqhLr6osE9+J+ONbODjvvPPOO++88/d4K9FjE5vZlMpPSPXedKAe5x/F9/ljnAHSE4rWiXgVkAYTdCsAdowe5/8Pn/YMDe9mL8tmZgPYBJRMPlSP84/h+5vfRuhk0UCkAZGO1eP8AbykFbOhk01n0OP8P/NB0gwwLpuZ2UWa2bLpSlqP1uP8Q/lolg0X0kWMC9jL0gnYcvl8rB7nH8Rn//1zSLkZceiA8Pne2fQ7/0VIkhilnLUQVjTTCcK+K4eCaD6bfuf/hs/WW0y4k70sm0G6qKx08v25Ub72R+lpVTSAsPWKAyhOZaoh8PlGo3xeX8uvsGCki4zw1hthQaTBILzV/8HZ9Dv/RWgPxoVsvZqD8huj1twfZcb9tzG+rhtQi6yuVMzj0lX/rXd9fVvjP8wnFa1bFa8rgq1XvO71M93q/tskX/ujpdv36RVpT2Lo8ibt+dskX/13IW/IpQmuJpxX1f23cd6mIBGvK8TriqR3g7Q/3x/Kk8Kz6nf+XtT5ZBqAZDD+7HOva+PyhHL3my5y/22S57fr5l5oBsqQsr65/7bLl/qKsFdVufXdh9CAz59b5+vSrjC+WrZem4CPDx4O1OP8o/iavzlq/pYmCeq4o/P8bZofa5OkOZ+P7XMlXXJa71aM+aT6nb8Xv0fPn/pfSmmVI3j/2yh/e35S8SqIz2+9wUVGWPJ1y0ekz6bf+W/zm9nLa8+H8xvRz1+1ytf8DQISMC7kWYbiM0DqV/Pnv83y9+pnqXS9C7j/tsvfnp+8+aZ6pV4/m37nnXfeeeedb5H/BQTss+g7U43FAAAAAElFTkSuQmCC">gio910.biz.id/iklan.html#apply</a></article><article><b>GIO910</b><h2>Karir</h2><a href="https://gio910.biz.id/karir.html"><img alt="QR Karir" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACcUlEQVR4nO2bTYrcMBCFX0WCXtqQA/go8g1ypDBHmhtYR/EBAtYyIPOykMp2phkmTTxOK1QtzIz0LQrEqz+phXjE4peHcMB444033njjjX+Pl2oeiP0qIn1dA5LujRf6Y/zJfCBJLoCMAMhZBIEZMsKRJPk7/9n+GH8yn6pCOcERsXflQDkBKMK+1h/jz+H9/dLqAaxCpK/3zdOz+W/8Y7x8nz0QFkcAq2bdf+eP8X/Hq347AkgAgewRhwzEb9mzrl3mj/Hn8jgWT3As0j1+dC+Q5PRs/hv/gfGNTR0JoNZXtbDed5/Nf+P/hJcx+fIBkgfCsoqeNCAjVrnUH+PP4mv+LQl3+CkIe7ZNPgOpB2O/UMJ0hT/Gn8tv/dHqEV5vLDqNQz1lIgESZpXv0/lv/AdW6qugqbdE5cAMTl0GyYzyr+XfFvmiX0ZxWcLsM+p8w1HQARJeezD2P2DxuUl+q593wZJAl0vpjLAAqmnTb7N8FF9HVwBAzlpJV7P6uVFe8+9SZVo/pf91BLoqZ8u/TfJ6bl0GuTgNzQugf7mya/G5ZT7MN5YmGOmmV4PpRr70OKw9rf/Gv2d7fAbgSmg+Dim72h+ZfpvkNT4DWjBrOQ10umH5t1n+qN/trqie72b7JYOdb2P82/ujEpChDe/eBFt8bpjf30+WIjrMHnzpVylNcCm8LvTH+LP44/yZi9PUC+AgYsu/zfP6flLGdCO56H4UEYTFUcZL/TH+c3hOZRZZn+ZUOSex+eT/wYsMW5G1zZ/jYO/bG+Xv8u+ELQkfKmnLv43yd+8nS2jWmbSOrmx+1Sgv9vtu44033njjjb+c/wWzCAAz1kSQXgAAAABJRU5ErkJggg==">gio910.biz.id/karir.html</a></article></main><section><strong>Rancangan mesin • belum menjadi spesifikasi pabrikan</strong><br>Per kabinet: 1.220 × 1.948 × 875 mm (lebar × tinggi × dalam). Target Vending: 160 tutup Twizo, 144 AQUA 600 ml, 192 Fitbar dan 36 loker cas. Dropbox: 13 S, 3 M dan 2 L. Perlu uji beban, daya, dimensi dan pengeluaran produk. Layanan mengikuti ketersediaan lokasi.</section><footer><p><a href="/kit-cetak.html">← Studio materi cetak</a> · <a href="/gerai.html">Kembali ke Gerai</a></p></footer><script src="https://raw.githack.com/Slam691410/gio910/main/site/assets/gio-live-angka.js?v=20261226"></script><script src="https://raw.githack.com/Slam691410/gio910/main/site/assets/kai-config.js?v=20261226rls252"></script><script src="https://raw.githack.com/Slam691410/gio910/main/site/assets/gio-db-sinkron.js?v=20261226sinkron5"></script></html>

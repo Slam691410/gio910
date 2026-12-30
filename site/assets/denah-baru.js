@@ -39,7 +39,7 @@
     frame = document.createElement("iframe");
     frame.className = "denah-baru-frame";
     frame.title = "Denah Kantor 3D GIO910";
-    frame.src = "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/denah3d.html";
+    frame.src = "/denah3d.html";
     frame.setAttribute("loading", "eager");
     frame.setAttribute("allow", "camera; microphone; geolocation; fullscreen");
     frame.addEventListener("load", function () {

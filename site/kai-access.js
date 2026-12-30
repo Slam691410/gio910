@@ -255,7 +255,7 @@
             '<p style="margin:0 0 18px;font-size:13px;color:#9fb0d0;line-height:1.55">Halaman <b>' + String(embed).toUpperCase() + '</b> hanya tersedia setelah verifikasi Biometrik e-KYC (Muka KTP/KIA/Paspor + Suara + Maps ATAU Muka + OTP + ZIP Terenkripsi + Maps).</p>' +
             '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">' +
             '<button type="button" id="kai-gate-login-btn" style="background:#38bdf8;color:#061e2e;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer">🛡️ Verifikasi Biometrik e-KYC</button>' +
-            '<a href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html" style="background:#1c2d4f;color:#dbeafe;border:1px solid #2b4370;border-radius:10px;padding:10px 16px;font-weight:700;text-decoration:none">← Portal Utama</a>' +
+            '<a href="/index.html" style="background:#1c2d4f;color:#dbeafe;border:1px solid #2b4370;border-radius:10px;padding:10px 16px;font-weight:700;text-decoration:none">← Portal Utama</a>' +
             '</div></div>';
           document.body.appendChild(gate);
           var btn = gate.querySelector("#kai-gate-login-btn");
@@ -263,7 +263,7 @@
             if (window.__KAI_SECURITY__ && typeof window.__KAI_SECURITY__.openBiometricEntryModal === "function") { window.__KAI_SECURITY__.openBiometricEntryModal(); } else if (window.KAI_ACCESS_HUB && typeof window.KAI_ACCESS_HUB.openLogin === "function") {
               window.KAI_ACCESS_HUB.openLogin();
             } else {
-              window.location.href = "https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/index.html#login";
+              window.location.href = "/index.html#login";
             }
           };
         }
