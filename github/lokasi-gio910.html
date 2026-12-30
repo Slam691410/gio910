@@ -1,2 +1,51 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lokasi GIO910 · Kreo Selatan</title><meta name="description" content="Informasi lokasi Gerai Inovasi Olahan 910 di Kreo Selatan, Tangerang."><style>*{box-sizing:border-box}body{margin:0;background:#f3f7f6;color:#102d3d;font:16px/1.65 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:22px}nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap;padding:10px 0 28px}nav strong{margin-right:auto;display:flex;align-items:center;gap:10px}nav strong img{width:44px;height:44px;object-fit:contain}a{color:#087663}h1{font-size:clamp(36px,5vw,60px);line-height:1.1;margin:.3em 0}.tag{color:#087663;letter-spacing:.12em;font-size:12px;font-weight:700}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}.card{background:#fff;border:1px solid #dce9e5;border-radius:18px;padding:24px}.photo{width:100%;max-height:650px;object-fit:cover;object-position:center;border-radius:18px;display:block}.map{width:100%;height:auto;max-height:550px;object-fit:contain;object-position:top;border-radius:10px;background:#f6f7f5}.btn{display:inline-block;background:#0b806e;color:white;padding:12px 17px;border-radius:9px;text-decoration:none;font-weight:700}.note{color:#526971;font-size:14px}footer{margin-top:24px}.details{display:grid;gap:18px}@media(max-width:700px){.grid{grid-template-columns:1fr}.photo{max-height:540px}main{padding:18px}}
+<!doctype html><html lang="id"><head>
+<!--gio-speech-v1--><script>(function(){"use strict";
+if(window.__GIO_SPEECH__)return;window.__GIO_SPEECH__=1;
+var RULES=[
+[/Failed to fetch|NetworkError|Load failed|Request is not defined|fetch failed|ERR_NETWORK|net::ERR_[A-Z_]+/gi,"server data belum bisa dihubungi"],
+[/HTTP\s*402|Payment required|DEPLOYMENT_DISABLED/gi,"layanan data sedang nonaktif sementara (kuota/billing penyedia)"],
+[/HTTP\s*429/gi,"terlalu banyak permintaan, tunggu sebentar"],
+[/HTTP\s*401/gi,"perlu masuk/login dulu"],
+[/HTTP\s*403/gi,"akses ditolak server"],
+[/HTTP\s*404/gi,"data tidak ditemukan di server"],
+[/HTTP\s*5\d\d/gi,"server data sedang bermasalah, coba lagi sebentar"]
+];
+function fast(s){return s.indexOf("etch")>-1||s.indexOf("HTTP")>-1||s.indexOf("Payment")>-1||s.indexOf("DEPLOY")>-1||s.indexOf("etwork")>-1||s.indexOf("oad failed")>-1||s.indexOf("ERR_")>-1||s.indexOf("quest is not")>-1;}
+function clean(s){
+ if(typeof s!=="string"||s.length>400000||!fast(s))return s;
+ var t=s;for(var i=0;i<RULES.length;i++)t=t.replace(RULES[i][0],RULES[i][1]);
+ return t;
+}
+window.msgmanusia=window.msgmanusia||function(e){
+ var s=(e&&e.message!==undefined)?String(e.message):String(e==null?"":e);
+ var t=clean(s);
+ if(t===s&&/^(TypeError|Error)[:\s]/.test(s))t=s.replace(/^(TypeError|Error)[:\s]+/,"");
+ if(/^server data belum bisa dihubungi$/i.test(t))return "Server data belum bisa dihubungi dari perangkat ini. Periksa koneksi lalu coba lagi.";
+ if(/^layanan data sedang nonaktif sementara/i.test(t))return "Layanan data sedang nonaktif sementara karena kuota/billing penyedia. Data tersimpan tetap bisa dibuka.";
+ if(/^server data sedang bermasalah/i.test(t))return "Server data sedang bermasalah. Coba lagi sebentar.";
+ if(/^perlu masuk\/login dulu$/i.test(t))return "Perlu masuk (login) dulu untuk membuka data ini.";
+ if(/^akses ditolak server$/i.test(t))return "Akses ditolak server. Pastikan Anda sudah masuk dengan akun yang benar.";
+ if(/^data tidak ditemukan di server$/i.test(t))return "Data tidak ditemukan di server.";
+ if(/^terlalu banyak permintaan/i.test(t))return "Terlalu banyak permintaan ke server. Tunggu sebentar lalu coba lagi.";
+ return t||"Terjadi kesalahan. Coba lagi.";
+};
+try{
+ var d=Object.getOwnPropertyDescriptor(Node.prototype,"textContent");
+ if(d&&d.set)Object.defineProperty(Node.prototype,"textContent",{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){try{return d.set.call(this,clean(v));}catch(e){return d.set.call(this,v);}}});
+}catch(e){}
+try{
+ var dh=Object.getOwnPropertyDescriptor(Element.prototype,"innerHTML");
+ if(dh&&dh.set)Object.defineProperty(Element.prototype,"innerHTML",{configurable:true,enumerable:dh.enumerable,get:dh.get,set:function(v){try{return dh.set.call(this,typeof v==="string"?clean(v):v);}catch(e){return dh.set.call(this,v);}}});
+}catch(e){}
+try{var oa=window.alert;if(typeof oa==="function")window.alert=function(m){return oa.call(window,typeof m==="string"?clean(m):m);};}catch(e){}
+try{
+ var of=window.fetch;
+ if(typeof of==="function")window.fetch=function(){var p=of.apply(this,arguments);return p&&p.catch?p.catch(function(e){
+  try{if(e&&typeof e.message==="string"&&/Failed to fetch|NetworkError|Load failed|Request is not defined|fetch failed/i.test(e.message)){e.message="Server data belum bisa dihubungi dari perangkat ini. Periksa koneksi lalu coba lagi.";}}catch(_){}
+  throw e;
+ }):p;};
+}catch(e){}
+})();</script><!--/gio-speech-v1-->
+
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lokasi GIO910 · Kreo Selatan</title><meta name="description" content="Informasi lokasi Gerai Inovasi Olahan 910 di Kreo Selatan, Tangerang."><style>*{box-sizing:border-box}body{margin:0;background:#f3f7f6;color:#102d3d;font:16px/1.65 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:22px}nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap;padding:10px 0 28px}nav strong{margin-right:auto;display:flex;align-items:center;gap:10px}nav strong img{width:44px;height:44px;object-fit:contain}a{color:#087663}h1{font-size:clamp(36px,5vw,60px);line-height:1.1;margin:.3em 0}.tag{color:#087663;letter-spacing:.12em;font-size:12px;font-weight:700}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}.card{background:#fff;border:1px solid #dce9e5;border-radius:18px;padding:24px}.photo{width:100%;max-height:650px;object-fit:cover;object-position:center;border-radius:18px;display:block}.map{width:100%;height:auto;max-height:550px;object-fit:contain;object-position:top;border-radius:10px;background:#f6f7f5}.btn{display:inline-block;background:#0b806e;color:white;padding:12px 17px;border-radius:9px;text-decoration:none;font-weight:700}.note{color:#526971;font-size:14px}footer{margin-top:24px}.details{display:grid;gap:18px}@media(max-width:700px){.grid{grid-template-columns:1fr}.photo{max-height:540px}main{padding:18px}}
 </style><script src="/assets/kai-config.js?v=20261226rls252"></script></head><body><main><nav><strong><img src="/assets/identitas/1_20261216_053537_0000.png" alt="Lambang GIO910">GIO910</strong><a href="/lokal.html">Lokasi layanan</a><a href="/gerai.html">Gerai</a><a href="/info.html">Panduan</a></nav><div class="tag">INFORMASI LOKASI</div><h1>Gerai Inovasi Olahan 910</h1><p>Kreo Selatan · Larangan · Kota Tangerang</p><div class="grid"><img class="photo" src="/assets/lokasi/2_20261216_053416_0001.png" alt="Foto bangunan lokasi GIO910 yang diberikan pemilik"><div class="details"><section class="card"><h2>Alamat</h2><p>Jl. Pesantren No. 35<br>RT 003/RW 005, Kreo Selatan<br>Larangan, Kota Tangerang 15156</p><p>Koordinat: −6.2385958, 106.7426009</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=-6.2385958%2C106.7426009" target="_blank" rel="noopener noreferrer">Buka di Google Maps ↗</a><p class="note">Alamat dan koordinat berdasarkan informasi yang diberikan pemilik. Jam layanan dan ketersediaan kunjungan belum dikonfirmasi.</p></section><section class="card"><h2>Denah lokasi</h2><img class="map" src="/assets/lokasi/1_20261216_053415_0000.png" alt="Tangkapan peta area lokasi GIO910 yang diberikan pemilik"><p class="note">Denah merupakan ilustrasi lokasi, bukan dokumen pengukuran atau bukti kepemilikan tanah.</p></section></div></div><footer><a href="/lokal.html">← Kembali ke lokasi layanan</a></footer></main><script src="/assets/gio-live-angka.js?v=20261226"></script><script src="/assets/gio-db-sinkron.js?v=20261226sinkron5"></script></body></html>
