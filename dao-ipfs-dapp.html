@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<!--gio-speech-v1--><script>(function(){"use strict";
+if(window.__GIO_SPEECH__)return;window.__GIO_SPEECH__=1;
+var RULES=[
+[/Failed to fetch|NetworkError|Load failed|Request is not defined|fetch failed|ERR_NETWORK|net::ERR_[A-Z_]+/gi,"server data belum bisa dihubungi"],
+[/HTTP\s*402|Payment required|DEPLOYMENT_DISABLED/gi,"layanan data sedang nonaktif sementara (kuota/billing penyedia)"],
+[/HTTP\s*429/gi,"terlalu banyak permintaan, tunggu sebentar"],
+[/HTTP\s*401/gi,"perlu masuk/login dulu"],
+[/HTTP\s*403/gi,"akses ditolak server"],
+[/HTTP\s*404/gi,"data tidak ditemukan di server"],
+[/HTTP\s*5\d\d/gi,"server data sedang bermasalah, coba lagi sebentar"]
+];
+function fast(s){return s.indexOf("etch")>-1||s.indexOf("HTTP")>-1||s.indexOf("Payment")>-1||s.indexOf("DEPLOY")>-1||s.indexOf("etwork")>-1||s.indexOf("oad failed")>-1||s.indexOf("ERR_")>-1||s.indexOf("quest is not")>-1;}
+function clean(s){
+ if(typeof s!=="string"||s.length>400000||!fast(s))return s;
+ var t=s;for(var i=0;i<RULES.length;i++)t=t.replace(RULES[i][0],RULES[i][1]);
+ return t;
+}
+window.msgmanusia=window.msgmanusia||function(e){
+ var s=(e&&e.message!==undefined)?String(e.message):String(e==null?"":e);
+ var t=clean(s);
+ if(t===s&&/^(TypeError|Error)[:\s]/.test(s))t=s.replace(/^(TypeError|Error)[:\s]+/,"");
+ if(/^server data belum bisa dihubungi$/i.test(t))return "Server data belum bisa dihubungi dari perangkat ini. Periksa koneksi lalu coba lagi.";
+ if(/^layanan data sedang nonaktif sementara/i.test(t))return "Layanan data sedang nonaktif sementara karena kuota/billing penyedia. Data tersimpan tetap bisa dibuka.";
+ if(/^server data sedang bermasalah/i.test(t))return "Server data sedang bermasalah. Coba lagi sebentar.";
+ if(/^perlu masuk\/login dulu$/i.test(t))return "Perlu masuk (login) dulu untuk membuka data ini.";
+ if(/^akses ditolak server$/i.test(t))return "Akses ditolak server. Pastikan Anda sudah masuk dengan akun yang benar.";
+ if(/^data tidak ditemukan di server$/i.test(t))return "Data tidak ditemukan di server.";
+ if(/^terlalu banyak permintaan/i.test(t))return "Terlalu banyak permintaan ke server. Tunggu sebentar lalu coba lagi.";
+ return t||"Terjadi kesalahan. Coba lagi.";
+};
+try{
+ var d=Object.getOwnPropertyDescriptor(Node.prototype,"textContent");
+ if(d&&d.set)Object.defineProperty(Node.prototype,"textContent",{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){try{return d.set.call(this,clean(v));}catch(e){return d.set.call(this,v);}}});
+}catch(e){}
+try{
+ var dh=Object.getOwnPropertyDescriptor(Element.prototype,"innerHTML");
+ if(dh&&dh.set)Object.defineProperty(Element.prototype,"innerHTML",{configurable:true,enumerable:dh.enumerable,get:dh.get,set:function(v){try{return dh.set.call(this,typeof v==="string"?clean(v):v);}catch(e){return dh.set.call(this,v);}}});
+}catch(e){}
+try{var oa=window.alert;if(typeof oa==="function")window.alert=function(m){return oa.call(window,typeof m==="string"?clean(m):m);};}catch(e){}
+try{
+ var of=window.fetch;
+ if(typeof of==="function")window.fetch=function(){var p=of.apply(this,arguments);return p&&p.catch?p.catch(function(e){
+  try{if(e&&typeof e.message==="string"&&/Failed to fetch|NetworkError|Load failed|Request is not defined|fetch failed/i.test(e.message)){e.message="Server data belum bisa dihubungi dari perangkat ini. Periksa koneksi lalu coba lagi.";}}catch(_){}
+  throw e;
+ }):p;};
+}catch(e){}
+})();</script><!--/gio-speech-v1-->
+
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>gio910gerai.dao · Full DAO &amp; Hybrid DAO Mandiri · PT GIO910</title>
+  <style>
+    :root { --bg:#070d1a; --card:#101a2f; --line:#1f2f4d; --txt:#e2e8f0; --muted:#94a3b8; --gold:#facc15; --blue:#3b82f6; --purple:#8b5cf6; --green:#10b981; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at top,#132242 0%,var(--bg) 60%); color:var(--txt); min-height:100vh; padding:24px 16px 48px; }
+    .wrap { max-width:980px; margin:0 auto; }
+    .hero { background:linear-gradient(135deg,#0f172a,#1e1b4b); border:1px solid rgba(250,204,21,.35); border-radius:18px; padding:24px; margin-bottom:18px; }
+    .pill { display:inline-block; padding:4px 11px; border-radius:999px; background:rgba(250,204,21,.14); color:var(--gold); font-size:11.5px; font-weight:700; letter-spacing:.35px; }
+    h1 { margin:10px 0 6px; font-size:26px; color:#fff; }
+    h2 { margin:0 0 10px; font-size:18px; color:#fff; }
+    p { margin:0 0 10px; color:var(--muted); line-height:1.55; font-size:13.5px; }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:16px 0 0; }
+    .tab { cursor:pointer; border:1px solid var(--line); background:#0c1528; color:#cbd5e1; padding:10px 16px; border-radius:11px; font-weight:600; font-size:13px; }
+    .tab.active { background:linear-gradient(135deg,#2563eb,#7c3aed); border-color:transparent; color:#fff; }
+    .panel { display:none; }
+    .panel.active { display:block; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; margin-bottom:16px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:10px 15px; border-radius:10px; text-decoration:none; border:0; cursor:pointer; font-weight:600; font-size:13px; color:#fff; background:var(--blue); }
+    .btn.purple { background:linear-gradient(135deg,#7c3aed,#9333ea); }
+    .btn.green { background:#059669; }
+    .btn.ghost { background:#172540; color:#e2e8f0; border:1px solid #2b3f66; }
+    .btn.danger { background:#b91c1c; }
+    .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    input, select { width:100%; padding:10px 12px; border-radius:10px; border:1px solid #2b3f66; background:#091122; color:#fff; font-size:13px; }
+    .field { flex:1; min-width:210px; }
+    label { display:block; font-size:11.5px; color:var(--muted); margin-bottom:4px; }
+    .ent { padding:12px; border-radius:12px; background:#0a1324; border:1px solid #1d2d4a; }
+    .ent b { color:#fff; font-size:13px; }
+    .ent small { display:block; color:var(--muted); font-size:11.5px; margin-top:3px; }
+    .tag { display:inline-block; padding:2px 7px; border-radius:999px; font-size:10.5px; font-weight:700; margin-bottom:4px; }
+    .tag.both { background:rgba(139,92,246,.2); color:#d8b4fe; }
+    .tag.hyb { background:rgba(16,185,129,.18); color:#6ee7b7; }
+    code { background:#091122; padding:2px 6px; border-radius:6px; color:#93c5fd; font-size:12px; }
+    .log { margin-top:10px; padding:12px; border-radius:10px; background:#091122; border:1px solid #1d2d4a; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; color:#a7f3d0; white-space:pre-wrap; word-break:break-all; }
+    .kpi { padding:12px; border-radius:12px; background:#091122; border:1px solid #1d2d4a; }
+    .kpi span { display:block; font-size:11px; color:var(--muted); }
+    .kpi strong { font-size:16px; color:#fff; }
+  </style>
+<script src="https://raw.githack.com/Slam691410/gio910/main/site/assets/kai-config.js?v=20261226rls252"></script><!--gio-rw-v10--><script>(function(){"use strict";var B="https://raw.githack.com/Slam691410/gio910/main/site/";var H="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site";function tail(p){var s=p.split("#")[0],q=s.indexOf("?");var pq=q>-1?s.slice(0,q):s,tq=q>-1?s.slice(q):"";var h=p.slice(s.length);if(pq==="/")return H+"/index.html"+tq+h;if(pq.slice(-1)==="/")return H+pq+"index.html"+tq+h;if(/\.html?$/.test(pq))return H+pq+tq+h;return B+pq.slice(1)+tq+h}function rp(u){if(!u)return null;var mk=/^https?:\/\/kendali\.gio910\.biz\.id(\/.*)?$/.exec(u);if(mk){var hp=mk[1]||"/",hi=hp.indexOf("#");return H+"/kendali.html"+(hi>-1?hp.slice(hi):"")}var ma=/^https?:\/\/analisa\.gio910\.biz\.id(\/.*)?$/.exec(u);if(ma){var ap=ma[1]||"/";return H+(ap.indexOf("portofolio")>-1?"/investasi.html":"/gerai.html")}var m=/^(?:https?:)?\/\/(?:www\.)?gio910\.biz\.id(\/.*)?$/.exec(u);if(!m)m=/^https:\/\/raw\.githubusercontent\.com\/Slam691410\/gio910\/(?:main|HEAD)\/(?:site|github)(\/.*)?$/.exec(u);if(!m)m=/^https:\/\/(?:raw\.|rawcdn\.)?githack\.com\/Slam691410\/gio910\/main\/site(\/.*)?$/.exec(u);if(!m)m=/^https:\/\/github\.com\/Slam691410\/gio910\/blob\/(?:main|HEAD)\/(?:site|github)(\/.*)?$/.exec(u);if(!m)return null;return tail(m[1]||"/")}function cand(u){var r=rp(u);if(r!==null)return r;if(!u||u.charAt(0)==="#"||/^[a-z][a-z0-9+.-]*:/i.test(u))return null;if(u.indexOf("//")===0)return null;var p=u.replace(/^(?:\.\.\/|\.\/)+/,"");if(p.charAt(0)==="/")p=p.slice(1);if(!p)return null;return tail("/"+p)}function fv(u){if(!u||typeof u!=="string")return u;if(u.indexOf(H)===0)return B+u.slice(H.length).replace(/^\//,"");var mk=/^https?:\/\/kendali\.gio910\.biz\.id(\/.*)?$/.exec(u);if(mk)return B+"kendali.html";var ma=/^https?:\/\/analisa\.gio910\.biz\.id(\/.*)?$/.exec(u);if(ma)return B+(((ma[1]||"/").indexOf("portofolio")>-1)?"investasi.html":"gerai.html");var m=/^(?:https?:)?\/\/(?:www\.)?gio910\.biz\.id(\/.*)?$/.exec(u);var p=null;if(m)p=m[1]||"/";else{var h=/^https:\/\/raw\.githubusercontent\.com\/Slam691410\/gio910\/(?:main|HEAD)\/(?:site|github)(\/.*)?$/.exec(u);if(h)p=h[1]||"/"}if(/^[a-z][a-z0-9+.-]*:/i.test(u)&&!m&&!p)return u;if(u.indexOf("//")===0&&!m&&!p)return u;if(p===null){p=u.replace(/^(?:\.\.\/|\.\/)+/,"");if(p.charAt(0)==="/")p=p.slice(1)}if(!p||p.charAt(0)==="#")return u;if(p.indexOf("api/")===0)return "https://gio910gerai.vercel.app/"+p;return B+p}function fix(n){if(!n)return;if(n.nodeType===9){var all=n.querySelectorAll("a[href],img[src],img[srcset],iframe[src]");for(var i=0;i<all.length;i++)fix(all[i]);return}if(n.nodeType!==1)return;var t=n.tagName;if(t==="IMG"){var s=n.getAttribute("src");if(s){var r=cand(s);if(r!==null&&r!==s)n.setAttribute("src",r)}var ss=n.getAttribute("srcset");if(ss&&ss.indexOf("gio910.biz.id")>-1)n.setAttribute("srcset",ss.replace(/(?:https?:)?\/\/(?:www\.)?gio910\.biz\.id\/|https:\/\/raw\.githubusercontent\.com\/Slam691410\/gio910\/(?:main|HEAD)\/(?:site|github)\//g,B))}if(t==="A"){var h=n.getAttribute("href");if(h){var r2=cand(h);if(r2!==null&&r2!==h)n.setAttribute("href",r2)}}if(t==="IFRAME"){var fs=n.getAttribute("src");if(fs){var rf=cand(fs);if(rf!==null&&rf!==fs)n.setAttribute("src",rf)}}var st=n.getAttribute&&n.getAttribute("style");if(st&&(st.indexOf("gio910.biz.id")>-1||st.indexOf("raw.githubusercontent.com/Slam691410")>-1))n.setAttribute("style",st.replace(/(?:https?:)?\/\/(?:www\.)?gio910\.biz\.id\/|https:\/\/raw\.githubusercontent\.com\/Slam691410\/gio910\/(?:main|HEAD)\/(?:site|github)\//g,B));if(n.querySelectorAll){var q=n.querySelectorAll("a[href],img[src],img[srcset],iframe[src]");for(var j=0;j<q.length;j++)fix(q[j])}}try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){fix(ms[i].target);for(var j=0;j<ms[i].addedNodes.length;j++)fix(ms[i].addedNodes[j])}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src","srcset","href","style"]})}catch(e){}try{var of0=window.fetch;if(of0)window.fetch=function(i,o){try{if(typeof i==="string")i=fv(i);else if(i&&i.url)i=new Request(fv(i.url),i)}catch(e){}return of0.call(this,i,o)}}catch(e){}try{var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){try{arguments[1]=fv(u)}catch(e){}return xo.apply(this,arguments)}}catch(e){}document.addEventListener("DOMContentLoaded",function(){fix(document)});})();</script></head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <span class="pill">WEB3 IPFS · gio910gerai.dao · MODE GANDA (WRAPPING + dAPP MANDIRI)</span>
+      <h1>PT GIO910 · Full DAO &amp; Hybrid DAO Gateway</h1>
+      <p>Halaman terdesentralisasi IPFS (tanpa CDN &amp; tanpa <code>&lt;iframe&gt;</code>). Pilih <b>Gerbang Portal</b> untuk masuk ke ekosistem penuh <code>gio910.biz.id</code>, atau gunakan <b>dApp Full DAO Mandiri</b> untuk voting langsung ke Blockchain Base lewat MetaMask meski server Web2 sedang offline.</p>
+      <div class="tabs">
+        <button class="tab active" type="button" data-tab="portal">🌐 Mode 1: Gerbang Portal &amp; 7 Entitas</button>
+        <button class="tab" type="button" data-tab="dapp">⛓️ Mode 2: dApp Full DAO Mandiri (IPFS On-Chain)</button>
+      </div>
+    </section>
+
+    <div id="tab-portal" class="panel active">
+      <section class="card">
+        <h2>Akses Langsung Konsol DAO PT GIO910 (v8.5.1)</h2>
+        <div class="row" style="margin-bottom:14px">
+          <a class="btn" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/dao/hybrid/dao-hybrid-widget.html" target="_blank" rel="noopener">🗳️ Konsol Hybrid DAO (Gratis) ↗</a>
+          <a class="btn purple" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/dao/full/dao-full-console.html" target="_blank" rel="noopener">⛓️ Konsol Full DAO (Base) ↗</a>
+          <a class="btn ghost" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/investasi.html#gioDaoEcosystemDock" target="_blank" rel="noopener">📊 Investasi Holding ↗</a>
+          <a class="btn ghost" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/rcos.html#gioDaoEcosystemDock" target="_blank" rel="noopener">🏛️ RCOS Direksi ↗</a>
+          <a class="btn ghost" href="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/gerai.html" target="_blank" rel="noopener">🛍️ Gerai (WordPress) ↗</a>
+          <a class="btn ghost" href="https://gio910gerai.wordpress.com/gerai-pt-gio910-tata-kelola-dao/" target="_blank" rel="noopener">📰 WordPress Resmi ↗</a>
+        </div>
+        <p style="font-size:12px">Catatan keamanan: Portal utama memakai <code>X-Frame-Options: SAMEORIGIN</code> dan Biometrik e-KYC Zero-Downgrade sehingga gerbang ini membuka portal di tab resmi tanpa <code>&lt;iframe&gt;</code>.</p>
+      </section>
+
+      <section class="card">
+        <h2>Peta Tata Kelola DAO · 7 Entitas PT GIO910 (60% Holding / 40% Publik PSAK 65)</h2>
+        <div class="grid">
+          <div class="ent"><span class="tag both">HYBRID + FULL DAO</span><br><b>ENT-HOLD · PT HOLDING (Induk)</b><small>Kas Timelock, Safe Multi-Sig, alokasi modal, closing GL, hak veto 60%.</small></div>
+          <div class="ent"><span class="tag both">HYBRID + FULL DAO</span><br><b>ENT-GERAI · PT Gerai Inovasi Olahan</b><small>Ekspansi cabang &amp; promo (Hybrid), Capex &amp; dividen 40% publik (Full).</small></div>
+          <div class="ent"><span class="tag both">HYBRID + FULL DAO</span><br><b>ENT-PROP · PT Properti</b><small>Superblok 900 unit: Capex/REIT/DIRE (Full), aturan tenant (Hybrid).</small></div>
+          <div class="ent"><span class="tag both">HYBRID + FULL DAO</span><br><b>ENT-DIGIP · PT Digital &amp; IP</b><small>Domain Web3 (.eth/.dao/.gio910), HKI, RWA (Full), roadmap SaaS (Hybrid).</small></div>
+          <div class="ent"><span class="tag both">HYBRID + FULL DAO</span><br><b>ENT-AGRI · PT Aset Produktif &amp; Agri</b><small>Greenhouse &amp; ESG/Green Bond (Full), offtaker &amp; kebun (Hybrid).</small></div>
+          <div class="ent"><span class="tag both">HYBRID + FULL DAO</span><br><b>ENT-KOLEK · PT Koleksi &amp; Kustodian</b><small>Akuisisi/pelepasan aset brankas via Safe+Timelock (Full), appraisal (Hybrid).</small></div>
+          <div class="ent"><span class="tag hyb">HYBRID ONLY · PII-SAFE</span><br><b>ENT-SSKAI · PT Shared Services / AI</b><small>SOP lintas PT &amp; SDM via Hybrid. KTP, Biometrik, Payroll &amp; POS Kasir tetap non-DAO (RLS).</small></div>
+        </div>
+      </section>
+    </div>
+
+    <div id="tab-dapp" class="panel">
+      <section class="card">
+        <h2>1. Koneksi Dompet Web3 &amp; Jaringan Base (100% Tanpa Server Web2)</h2>
+        <p>Berinteraksi langsung dengan Smart Contract <code>Gio910Token</code> &amp; <code>Gio910Governor</code> di jaringan Base melalui <code>window.ethereum</code> (MetaMask / Coinbase Wallet / Rabby).</p>
+        <div class="row" style="margin-bottom:12px">
+          <div class="field" style="max-width:260px">
+            <label for="dapp-chain">Jaringan Target</label>
+            <select id="dapp-chain">
+              <option value="0x14a34" selected>Base Sepolia Testnet (Chain ID 84532 · Gratis)</option>
+              <option value="0x2105">Base Mainnet (Chain ID 8453 · Produksi)</option>
+            </select>
+          </div>
+          <div style="align-self:flex-end" class="row">
+            <button id="btn-connect" class="btn purple" type="button">🦊 Hubungkan MetaMask</button>
+            <button id="btn-switch" class="btn ghost" type="button">🔄 Pindah ke Base</button>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="kpi"><span>Dompet Terhubung</span><strong id="kpi-wallet">Belum terhubung</strong></div>
+          <div class="kpi"><span>Saldo Token G910</span><strong id="kpi-bal">-</strong></div>
+          <div class="kpi"><span>Daya Suara Aktif (getVotes)</span><strong id="kpi-votes">-</strong></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Alamat Kontrak On-Chain PT GIO910</h2>
+        <div class="row">
+          <div class="field"><label for="inp-token">Alamat Gio910Token (0x...)</label><input id="inp-token" placeholder="0x... (isi setelah deploy Base Sepolia / Base)" /></div>
+          <div class="field"><label for="inp-gov">Alamat Gio910Governor (0x...)</label><input id="inp-gov" placeholder="0x... (isi setelah deploy Base Sepolia / Base)" /></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button id="btn-read" class="btn" type="button">📡 Baca Saldo &amp; Daya Suara</button>
+          <button id="btn-delegate" class="btn green" type="button">⚡ Aktivasi Hak Suara (delegate ke diri sendiri)</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>3. Cek Status &amp; Voting Langsung di <code>Gio910Governor</code></h2>
+        <div class="row">
+          <div class="field"><label for="inp-pid">Proposal ID (angka desimal atau 0x hex uint256)</label><input id="inp-pid" placeholder="Contoh: 1234567890..." /></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button id="btn-check-prop" class="btn ghost" type="button">🔎 Cek Status &amp; Perolehan Suara</button>
+          <button id="btn-vote-for" class="btn green" type="button">✅ Vote SETUJU (1)</button>
+          <button id="btn-vote-against" class="btn danger" type="button">❌ Vote TOLAK (0)</button>
+          <button id="btn-vote-abstain" class="btn ghost" type="button">⚪ Vote ABSTAIN (2)</button>
+        </div>
+        <div id="dapp-log" class="log">Siap. Hubungkan MetaMask, masukkan alamat Gio910Token &amp; Gio910Governor Base Sepolia/Base, lalu baca atau kirim suara langsung on-chain.</div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+  (function(){
+    const CHAINS = {
+      "0x14a34": { chainId: "0x14a34", chainName: "Base Sepolia", rpcUrls: ["https://sepolia.base.org"], blockExplorerUrls: ["https://sepolia.basescan.org"], nativeCurrency: { name: "ETH", symbol: "ETH", decimals: 18 } },
+      "0x2105": { chainId: "0x2105", chainName: "Base Mainnet", rpcUrls: ["https://mainnet.base.org"], blockExplorerUrls: ["https://basescan.org"], nativeCurrency: { name: "ETH", symbol: "ETH", decimals: 18 } }
+    };
+    const STATES = ["Pending", "Active", "Canceled", "Defeated", "Succeeded", "Queued", "Expired", "Executed"];
+    let account = "";
+    const $ = (id) => document.getElementById(id);
+    const log = (msg) => { $("dapp-log").textContent = "[" + new Date().toLocaleTimeString("id-ID") + "] " + msg; };
+    const isAddr = (v) => /^0x[a-fA-F0-9]{40}$/.test(String(v || "").trim());
+    const padAddr = (a) => a.toLowerCase().replace(/^0x/, "").padStart(64, "0");
+    const padUint = (n) => BigInt(String(n).trim()).toString(16).padStart(64, "0");
+    const fmt18 = (hex) => {
+      try {
+        const v = BigInt(hex || "0x0");
+        const whole = v / 1000000000000000000n;
+        const frac = (v % 1000000000000000000n).toString().padStart(18, "0").slice(0, 4);
+        return whole.toString() + "." + frac + " G910";
+      } catch (_) { return "0 G910"; }
+    };
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        $("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+    const qp = new URLSearchParams(window.location.search);
+    if (qp.get("token")) $("inp-token").value = qp.get("token");
+    if (qp.get("governor")) $("inp-gov").value = qp.get("governor");
+    async function ensureProvider() {
+      if (!window.ethereum) throw new Error("MetaMask / dompet Web3 tidak terdeteksi di browser ini.");
+      return window.ethereum;
+    }
+    async function switchChain() {
+      const eth = await ensureProvider();
+      const target = $("dapp-chain").value;
+      try { await eth.request({ method: "wallet_switchEthereumChain", params: [{ chainId: target }] }); }
+      catch (e) { if (e && e.code === 4902) { await eth.request({ method: "wallet_addEthereumChain", params: [CHAINS[target]] }); } else { throw e; } }
+      log("Berhasil pindah jaringan ke " + CHAINS[target].chainName + ".");
+    }
+    $("btn-connect").addEventListener("click", async () => {
+      try {
+        const eth = await ensureProvider();
+        const accs = await eth.request({ method: "eth_requestAccounts" });
+        account = accs[0] || "";
+        $("kpi-wallet").textContent = account ? (account.slice(0, 6) + "…" + account.slice(-4)) : "Belum terhubung";
+        log("Dompet terhubung: " + account);
+      } catch (e) { log("Gagal menghubungkan dompet: " + (e.message || e)); }
+    });
+    $("btn-switch").addEventListener("click", async () => { try { await switchChain(); } catch (e) { log("Gagal pindah jaringan: " + (e.message || e)); } });
+    $("btn-read").addEventListener("click", async () => {
+      try {
+        const eth = await ensureProvider();
+        if (!account) throw new Error("Hubungkan MetaMask terlebih dahulu.");
+        const tok = $("inp-token").value.trim();
+        if (!isAddr(tok)) throw new Error("Isi alamat Gio910Token yang valid (0x + 40 hex).");
+        const balHex = await eth.request({ method: "eth_call", params: [{ to: tok, data: "0x70a08231" + padAddr(account) }, "latest"] });
+        const votHex = await eth.request({ method: "eth_call", params: [{ to: tok, data: "0x9ab24eb0" + padAddr(account) }, "latest"] });
+        $("kpi-bal").textContent = fmt18(balHex);
+        $("kpi-votes").textContent = fmt18(votHex);
+        log("Berhasil membaca on-chain: Saldo=" + fmt18(balHex) + " | Daya Suara=" + fmt18(votHex));
+      } catch (e) { log("Gagal membaca kontrak: " + (e.message || e)); }
+    });
+    $("btn-delegate").addEventListener("click", async () => {
+      try {
+        const eth = await ensureProvider();
+        if (!account) throw new Error("Hubungkan MetaMask terlebih dahulu.");
+        const tok = $("inp-token").value.trim();
+        if (!isAddr(tok)) throw new Error("Alamat Gio910Token tidak valid.");
+        const tx = await eth.request({ method: "eth_sendTransaction", params: [{ from: account, to: tok, data: "0x5c19a95c" + padAddr(account) }] });
+        log("Transaksi delegate() terkirim! Tx Hash: " + tx);
+      } catch (e) { log("Gagal delegate: " + (e.message || e)); }
+    });
+    $("btn-check-prop").addEventListener("click", async () => {
+      try {
+        const eth = await ensureProvider();
+        const gov = $("inp-gov").value.trim();
+        const pid = $("inp-pid").value.trim();
+        if (!isAddr(gov)) throw new Error("Alamat Gio910Governor tidak valid.");
+        if (!pid) throw new Error("Masukkan Proposal ID.");
+        const stHex = await eth.request({ method: "eth_call", params: [{ to: gov, data: "0x3e4f49e6" + padUint(pid) }, "latest"] });
+        const stIdx = Number(BigInt(stHex || "0x0"));
+        const pvHex = await eth.request({ method: "eth_call", params: [{ to: gov, data: "0x544ffc9c" + padUint(pid) }, "latest"] });
+        const clean = (pvHex || "0x").replace(/^0x/, "").padEnd(192, "0");
+        log("Status Proposal: " + (STATES[stIdx] || ("Kode " + stIdx)) + "\nSetuju: " + fmt18("0x" + clean.slice(64, 128)) + "\nTolak: " + fmt18("0x" + clean.slice(0, 64)) + "\nAbstain: " + fmt18("0x" + clean.slice(128, 192)));
+      } catch (e) { log("Gagal membaca proposal: " + (e.message || e)); }
+    });
+    async function sendVote(support) {
+      try {
+        const eth = await ensureProvider();
+        if (!account) throw new Error("Hubungkan MetaMask terlebih dahulu.");
+        const gov = $("inp-gov").value.trim();
+        const pid = $("inp-pid").value.trim();
+        if (!isAddr(gov)) throw new Error("Alamat Gio910Governor tidak valid.");
+        if (!pid) throw new Error("Masukkan Proposal ID.");
+        const tx = await eth.request({ method: "eth_sendTransaction", params: [{ from: account, to: gov, data: "0x56781388" + padUint(pid) + padUint(support) }] });
+        log("Suara on-chain terkirim (support=" + support + ")! Tx Hash: " + tx);
+      } catch (e) { log("Gagal kirim vote: " + (e.message || e)); }
+    }
+    $("btn-vote-for").addEventListener("click", () => sendVote(1));
+    $("btn-vote-against").addEventListener("click", () => sendVote(0));
+    $("btn-vote-abstain").addEventListener("click", () => sendVote(2));
+  })();
+  </script>
+<script src="https://raw.githack.com/Slam691410/gio910/main/site/assets/gio-live-angka.js?v=20261226"></script><script src="https://raw.githack.com/Slam691410/gio910/main/site/assets/gio-db-sinkron.js?v=20261226sinkron5"></script></body>
+</html>

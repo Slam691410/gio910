@@ -1,0 +1,19 @@
+GIO910 - salinan situs site/ - v13, 30 Des 2026 (WIB)
+
+Skema failover mengikuti FAILOVER EKOSISTEM v4 di kendali.html:
+- 83 rantai x 4 tier dari tabel public.gio_ha_chain (89 baris di DB; 6 baris legacy
+  tanpa grup: cms, cs, email, payment, qr, workspace - 89-6=83).
+- Snapshot 83 rantai: rantai-snapshot.json (ditarik live 30 Des 2026).
+- Tangga hosting portal: T1 gio910.biz.id -> T2 cermin Vercel -> T3 alias Vercel -> T4 Paket Mandiri.
+- Paket T4 Mandiri: gio910-pusat-kendali-mandiri-t4.zip (t4_service.py + situs + snapshot).
+  Salinan resmi juga di Dropbox vault 02-Code-Mirror dan folder BCP Drive.
+- Bilah failover di index/kendali: status T1-T3 dari probe muat aset (200 saja yang ber-titik); promosi ke T1 otomatis hanya bila T1 benar-benar 200.
+- gas-mobile: fallback muncul bila aplikasi belum selesai dimuat 3,5 detik.
+- dao/full/index.html & dao/hybrid/index.html: stub pengarah ke konsol/widget DAO.
+- Tautan zip T4 di kendali diperbaiki (sebelumnya nama berkas menyertakan "(t4_service.py)").
+
+- Audit tautan v13: 809 referensi diperiksa, semua relatif-lolos diabolutkan ke cermin; 38 prefix dobel htmlpreview diperbaiki; stub portal.html/pro.html/pages/login.html; fallback shell denah3d & gas-unduh.
+- Zip T4 v13 berisi situs RELATIF (prefix cermin GitHub dilepas): jalan luring penuh di mesin sendiri, tanpa GitHub.
+
+Jujur: T2 GitLab Pages + T3 Cloudflare Pages masih menunggu token pemilik (sesuai catatan
+halaman kendali sendiri). Supabase/Dropbox bukan host render (text/plain / attachment).

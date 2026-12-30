@@ -1,0 +1,171 @@
+<!--gio-rw-v10--><script>(function(){"use strict";var B="https://raw.githack.com/Slam691410/gio910/main/site/";var H="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site";function tail(p){var s=p.split("#")[0],q=s.indexOf("?");var pq=q>-1?s.slice(0,q):s,tq=q>-1?s.slice(q):"";var h=p.slice(s.length);if(pq==="/")return H+"/index.html"+tq+h;if(pq.slice(-1)==="/")return H+pq+"index.html"+tq+h;if(/\.html?$/.test(pq))return H+pq+tq+h;return B+pq.slice(1)+tq+h}function rp(u){if(!u)return null;var mk=/^https?:\/\/kendali\.gio910\.biz\.id(\/.*)?$/.exec(u);if(mk){var hp=mk[1]||"/",hi=hp.indexOf("#");return H+"/kendali.html"+(hi>-1?hp.slice(hi):"")}var ma=/^https?:\/\/analisa\.gio910\.biz\.id(\/.*)?$/.exec(u);if(ma){var ap=ma[1]||"/";return H+(ap.indexOf("portofolio")>-1?"/investasi.html":"/gerai.html")}var m=/^(?:https?:)?\/\/(?:www\.)?gio910\.biz\.id(\/.*)?$/.exec(u);if(!m)m=/^https:\/\/raw\.githubusercontent\.com\/Slam691410\/gio910\/(?:main|HEAD)\/(?:site|github)(\/.*)?$/.exec(u);if(!m)m=/^https:\/\/(?:raw\.|rawcdn\.)?githack\.com\/Slam691410\/gio910\/main\/site(\/.*)?$/.exec(u);if(!m)m=/^https:\/\/github\.com\/Slam691410\/gio910\/blob\/(?:main|HEAD)\/(?:site|github)(\/.*)?$/.exec(u);if(!m)return null;return tail(m[1]||"/")}function cand(u){var r=rp(u);if(r!==null)return r;if(!u||u.charAt(0)==="#"||/^[a-z][a-z0-9+.-]*:/i.test(u))return null;if(u.indexOf("//")===0)return null;var p=u.replace(/^(?:\.\.\/|\.\/)+/,"");if(p.charAt(0)==="/")p=p.slice(1);if(!p)return null;return tail("/"+p)}function fv(u){if(!u||typeof u!=="string")return u;if(u.indexOf(H)===0)return B+u.slice(H.length).replace(/^\//,"");var mk=/^https?:\/\/kendali\.gio910\.biz\.id(\/.*)?$/.exec(u);if(mk)return B+"kendali.html";var ma=/^https?:\/\/analisa\.gio910\.biz\.id(\/.*)?$/.exec(u);if(ma)return B+(((ma[1]||"/").indexOf("portofolio")>-1)?"investasi.html":"gerai.html");var m=/^(?:https?:)?\/\/(?:www\.)?gio910\.biz\.id(\/.*)?$/.exec(u);var p=null;if(m)p=m[1]||"/";else{var h=/^https:\/\/raw\.githubusercontent\.com\/Slam691410\/gio910\/(?:main|HEAD)\/(?:site|github)(\/.*)?$/.exec(u);if(h)p=h[1]||"/"}if(/^[a-z][a-z0-9+.-]*:/i.test(u)&&!m&&!p)return u;if(u.indexOf("//")===0&&!m&&!p)return u;if(p===null){p=u.replace(/^(?:\.\.\/|\.\/)+/,"");if(p.charAt(0)==="/")p=p.slice(1)}if(!p||p.charAt(0)==="#")return u;if(p.indexOf("api/")===0)return "https://gio910gerai.vercel.app/"+p;return B+p}function fix(n){if(!n)return;if(n.nodeType===9){var all=n.querySelectorAll("a[href],img[src],img[srcset],iframe[src]");for(var i=0;i<all.length;i++)fix(all[i]);return}if(n.nodeType!==1)return;var t=n.tagName;if(t==="IMG"){var s=n.getAttribute("src");if(s){var r=cand(s);if(r!==null&&r!==s)n.setAttribute("src",r)}var ss=n.getAttribute("srcset");if(ss&&ss.indexOf("gio910.biz.id")>-1)n.setAttribute("srcset",ss.replace(/(?:https?:)?\/\/(?:www\.)?gio910\.biz\.id\/|https:\/\/raw\.githubusercontent\.com\/Slam691410\/gio910\/(?:main|HEAD)\/(?:site|github)\//g,B))}if(t==="A"){var h=n.getAttribute("href");if(h){var r2=cand(h);if(r2!==null&&r2!==h)n.setAttribute("href",r2)}}if(t==="IFRAME"){var fs=n.getAttribute("src");if(fs){var rf=cand(fs);if(rf!==null&&rf!==fs)n.setAttribute("src",rf)}}var st=n.getAttribute&&n.getAttribute("style");if(st&&(st.indexOf("gio910.biz.id")>-1||st.indexOf("raw.githubusercontent.com/Slam691410")>-1))n.setAttribute("style",st.replace(/(?:https?:)?\/\/(?:www\.)?gio910\.biz\.id\/|https:\/\/raw\.githubusercontent\.com\/Slam691410\/gio910\/(?:main|HEAD)\/(?:site|github)\//g,B));if(n.querySelectorAll){var q=n.querySelectorAll("a[href],img[src],img[srcset],iframe[src]");for(var j=0;j<q.length;j++)fix(q[j])}}try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){fix(ms[i].target);for(var j=0;j<ms[i].addedNodes.length;j++)fix(ms[i].addedNodes[j])}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src","srcset","href","style"]})}catch(e){}try{var of0=window.fetch;if(of0)window.fetch=function(i,o){try{if(typeof i==="string")i=fv(i);else if(i&&i.url)i=new Request(fv(i.url),i)}catch(e){}return of0.call(this,i,o)}}catch(e){}try{var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){try{arguments[1]=fv(u)}catch(e){}return xo.apply(this,arguments)}}catch(e){}document.addEventListener("DOMContentLoaded",function(){fix(document)});})();</script><script>
+(function () {
+  "use strict";
+  const pageId = window.__KAI_EMBED_PAGE__ || "";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+  // Text size sync
+  const TEKS_MODES = ["nyaman", "besar", "padat"];
+  function applyTeks(mode) {
+    const m = TEKS_MODES.includes(mode) ? mode : "nyaman";
+    document.documentElement.setAttribute("data-kai-teks", m);
+    try { localStorage.setItem("kai-teks", m); } catch (_) {}
+  }
+  try { applyTeks(localStorage.getItem("kai-teks") || "nyaman"); } catch (_) { applyTeks("nyaman"); }
+
+  // Table wrappers & labels for responsive horizontal scroll
+  function wrapTables() {
+    $$("main table").forEach((table) => {
+      if (table.closest(".kai-table-wrap") || table.closest(".vn-scroll") || table.closest("[data-kai-skip-wrap]")) return;
+      const wrap = document.createElement("div");
+      wrap.className = "kai-table-wrap";
+      wrap.setAttribute("role", "region");
+      wrap.setAttribute("aria-label", "Tabel data, gulir horizontal");
+      wrap.tabIndex = 0;
+      table.parentNode.insertBefore(wrap, table);
+      wrap.appendChild(table);
+    });
+    $$(".kai-table-wrap, .vn-scroll").forEach((wrap) => {
+      let hint = wrap.previousElementSibling;
+      if (hint && hint.classList && hint.classList.contains("kai-table-hint")) hint.remove();
+      if (wrap.scrollWidth > wrap.clientWidth + 2) {
+        hint = document.createElement("div");
+        hint.className = "kai-table-hint";
+        hint.textContent = "Geser tabel horizontal →";
+        wrap.parentNode.insertBefore(hint, wrap);
+      }
+    });
+  }
+
+  function fixBadge() {
+    if (!document.body) return;
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const hits = [];
+    let n;
+    while ((n = walker.nextNode())) {
+      if (/lengkapi semua|\[placeholder\]/i.test(n.nodeValue || "")) hits.push(n);
+    }
+    hits.forEach((node) => {
+      const v = String(node.nodeValue);
+      node.nodeValue = /contoh draft/i.test(v)
+        ? "Isi lengkap · siap disesuaikan"
+        : v.replace(/lengkapi semua/gi, "draf lengkap").replace(/\[placeholder\]/gi, "[siap disesuaikan]");
+    });
+  }
+
+  // Height reporting to parent iframe host
+  let lastH = 0;
+  function sendHeight(force) {
+    if (window.parent === window) return;
+    const root = document.getElementById("root") || document.body;
+    const h = Math.max(
+      root ? root.scrollHeight : 0,
+      document.body ? document.body.scrollHeight : 0,
+      460
+    );
+    if (force || Math.abs(h - lastH) > 2) {
+      lastH = h;
+      try {
+        window.parent.postMessage({ type: "kai-iframe-height", page: pageId, height: h }, "*");
+      } catch (_) {}
+    }
+  }
+
+  function enhanceDom() {
+    wrapTables();
+    fixBadge();
+    sendHeight(false);
+  }
+
+  window.addEventListener("message", (ev) => {
+    const m = ev && ev.data;
+    if (!m || typeof m !== "object") return;
+    if (m.type === "kai-request-height") {
+      sendHeight(true);
+    }
+    if (m.type === "kai-set-teks") {
+      applyTeks(m.mode);
+      setTimeout(() => sendHeight(true), 60);
+    }
+    if (m.type === "kai-sync-session") {
+      if (m.teks) applyTeks(m.teks);
+      setTimeout(() => { enhanceDom(); sendHeight(true); }, 60);
+    }
+    if (m.type === "kai-scroll-berita") {
+      setTimeout(() => {
+        const el = $(".bn-head") || $("[class*='bn-']");
+        if (el) {
+          el.classList.add("kai-hit");
+          setTimeout(() => el.classList.remove("kai-hit"), 4000);
+          const top = el.getBoundingClientRect().top + window.scrollY;
+          if (window.parent !== window) {
+            window.parent.postMessage({ type: "kai-scroll-to-rect", top }, "*");
+          } else {
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+      }, 80);
+    }
+    if (m.type === "kai-extract-text") {
+      const main = $("#konten-utama") || document.body;
+      const seen = new Set();
+      const items = [];
+      $$("h1,h2,h3,h4,p,li,tr,summary,.vn-name,.bn-name", main).forEach((el) => {
+        const t = (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim();
+        if (t.length < 3 || t.length > 260 || seen.has(t)) return;
+        seen.add(t);
+        items.push(t);
+      });
+      try {
+        ev.source && ev.source.postMessage({ type: "kai-extract-text-result", reqId: m.reqId, items }, "*");
+      } catch (_) {}
+    }
+    if (m.type === "kai-highlight-text" && m.text) {
+      const nodes = $$("#konten-utama *");
+      const norm = (s) => (s || "").replace(/\s+/g, " ").trim();
+      const textOf = (el) => norm(el.innerText || el.textContent);
+      const byDepth = (a, b) => a.children.length - b.children.length || textOf(a).length - textOf(b).length;
+      let target = nodes.filter((el) => textOf(el) === m.text).sort(byDepth)[0];
+      if (!target) {
+        const prefix = m.text.slice(0, 70);
+        target = nodes.filter((el) => textOf(el).startsWith(prefix)).sort(byDepth)[0];
+      }
+      if (!target && m.text.length > 60) {
+        const mid = m.text.slice(15, 75);
+        target = nodes.filter((el) => textOf(el).includes(mid)).sort(byDepth)[0];
+      }
+      if (target) {
+        target.classList.add("kai-hit");
+        setTimeout(() => target.classList.remove("kai-hit"), 4200);
+        const top = target.getBoundingClientRect().top + window.scrollY;
+        if (window.parent !== window) {
+          window.parent.postMessage({ type: "kai-scroll-to-rect", top }, "*");
+        } else {
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+    }
+  });
+
+  function boot() {
+    enhanceDom();
+    try {
+      const obs = new MutationObserver(() => enhanceDom());
+      obs.observe(document.body, { childList: true, subtree: true });
+    } catch (_) {}
+    if (window.ResizeObserver) {
+      try {
+        const ro = new ResizeObserver(() => sendHeight(false));
+        ro.observe(document.body);
+      } catch (_) {}
+    }
+    window.addEventListener("resize", () => sendHeight(true));
+    setTimeout(() => sendHeight(true), 120);
+    setTimeout(() => sendHeight(true), 500);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>

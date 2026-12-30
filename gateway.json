@@ -1,0 +1,14 @@
+{
+  "engine": "v9.2.0",
+  "shared_env_wired": {
+    "KAI_APP_VERSION": true,
+    "KAI_SUPABASE_ANON_KEY": true,
+    "KAI_SUPABASE_API_URL": true,
+    "KAI_SUPABASE_AUTH_URL": true,
+    "KAI_SUPABASE_HUB_URL": true,
+    "KAI_SUPABASE_INVEST_URL": true,
+    "KAI_SUPABASE_OPS_URL": true,
+    "KAI_SUPABASE_URL": true
+  },
+  "_snapshot": "Statis — nama kunci shared env vars tim Vercel gio-910 per 2026-12-30 (nilai tidak disertakan). Pengganti /api/gateway agar halaman parameter bekerja di host statis mana pun."
+}
