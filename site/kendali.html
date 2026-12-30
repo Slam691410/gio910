@@ -390,8 +390,8 @@ table {
 
 <!--gio-rw-v10--><script>(function(){"use strict";var B="https://raw.githack.com/Slam691410/gio910/main/site/";var H="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site";function tail(p){var s=p.split("#")[0],q=s.indexOf("?");var pq=q>-1?s.slice(0,q):s,tq=q>-1?s.slice(q):"";var h=p.slice(s.length);if(pq==="/")return H+"/index.html"+tq+h;if(pq.slice(-1)==="/")return H+pq+"index.html"+tq+h;if(/\.html?$/.test(pq))return H+pq+tq+h;return B+pq.slice(1)+tq+h}function rp(u){if(!u)return null;var mk=/^https?:\/\/kendali\.gio910\.biz\.id(\/.*)?$/.exec(u);if(mk){var hp=mk[1]||"/",hi=hp.indexOf("#");return H+"/kendali.html"+(hi>-1?hp.slice(hi):"")}var ma=/^https?:\/\/analisa\.gio910\.biz\.id(\/.*)?$/.exec(u);if(ma){var ap=ma[1]||"/";return H+(ap.indexOf("portofolio")>-1?"/investasi.html":"/gerai.html")}var m=/^(?:https?:)?\/\/(?:www\.)?gio910\.biz\.id(\/.*)?$/.exec(u);if(!m)m=/^https:\/\/raw\.githubusercontent\.com\/Slam691410\/gio910\/(?:main|HEAD)\/(?:site|github)(\/.*)?$/.exec(u);if(!m)m=/^https:\/\/(?:raw\.|rawcdn\.)?githack\.com\/Slam691410\/gio910\/main\/site(\/.*)?$/.exec(u);if(!m)m=/^https:\/\/github\.com\/Slam691410\/gio910\/blob\/(?:main|HEAD)\/(?:site|github)(\/.*)?$/.exec(u);if(!m)return null;return tail(m[1]||"/")}function cand(u){var r=rp(u);if(r!==null)return r;if(!u||u.charAt(0)==="#"||/^[a-z][a-z0-9+.-]*:/i.test(u))return null;if(u.indexOf("//")===0)return null;var p=u.replace(/^(?:\.\.\/|\.\/)+/,"");if(p.charAt(0)==="/")p=p.slice(1);if(!p)return null;return tail("/"+p)}function fv(u){if(!u||typeof u!=="string")return u;if(u.indexOf(H)===0)return B+u.slice(H.length).replace(/^\//,"");var mk=/^https?:\/\/kendali\.gio910\.biz\.id(\/.*)?$/.exec(u);if(mk)return B+"kendali.html";var ma=/^https?:\/\/analisa\.gio910\.biz\.id(\/.*)?$/.exec(u);if(ma)return B+(((ma[1]||"/").indexOf("portofolio")>-1)?"investasi.html":"gerai.html");var m=/^(?:https?:)?\/\/(?:www\.)?gio910\.biz\.id(\/.*)?$/.exec(u);var p=null;if(m)p=m[1]||"/";else{var h=/^https:\/\/raw\.githubusercontent\.com\/Slam691410\/gio910\/(?:main|HEAD)\/(?:site|github)(\/.*)?$/.exec(u);if(h)p=h[1]||"/"}if(/^[a-z][a-z0-9+.-]*:/i.test(u)&&!m&&!p)return u;if(u.indexOf("//")===0&&!m&&!p)return u;if(p===null){p=u.replace(/^(?:\.\.\/|\.\/)+/,"");if(p.charAt(0)==="/")p=p.slice(1)}if(!p||p.charAt(0)==="#")return u;if(p.indexOf("api/")===0)return "https://gio910gerai.vercel.app/"+p;return B+p}function fix(n){if(!n)return;if(n.nodeType===9){var all=n.querySelectorAll("a[href],img[src],img[srcset],iframe[src]");for(var i=0;i<all.length;i++)fix(all[i]);return}if(n.nodeType!==1)return;var t=n.tagName;if(t==="IMG"){var s=n.getAttribute("src");if(s){var r=cand(s);if(r!==null&&r!==s)n.setAttribute("src",r)}var ss=n.getAttribute("srcset");if(ss&&ss.indexOf("gio910.biz.id")>-1)n.setAttribute("srcset",ss.replace(/(?:https?:)?\/\/(?:www\.)?gio910\.biz\.id\/|https:\/\/raw\.githubusercontent\.com\/Slam691410\/gio910\/(?:main|HEAD)\/(?:site|github)\//g,B))}if(t==="A"){var h=n.getAttribute("href");if(h){var r2=cand(h);if(r2!==null&&r2!==h)n.setAttribute("href",r2)}}if(t==="IFRAME"){var fs=n.getAttribute("src");if(fs){var rf=cand(fs);if(rf!==null&&rf!==fs)n.setAttribute("src",rf)}}var st=n.getAttribute&&n.getAttribute("style");if(st&&(st.indexOf("gio910.biz.id")>-1||st.indexOf("raw.githubusercontent.com/Slam691410")>-1))n.setAttribute("style",st.replace(/(?:https?:)?\/\/(?:www\.)?gio910\.biz\.id\/|https:\/\/raw\.githubusercontent\.com\/Slam691410\/gio910\/(?:main|HEAD)\/(?:site|github)\//g,B));if(n.querySelectorAll){var q=n.querySelectorAll("a[href],img[src],img[srcset],iframe[src]");for(var j=0;j<q.length;j++)fix(q[j])}}try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){fix(ms[i].target);for(var j=0;j<ms[i].addedNodes.length;j++)fix(ms[i].addedNodes[j])}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src","srcset","href","style"]})}catch(e){}try{var of0=window.fetch;if(of0)window.fetch=function(i,o){try{if(typeof i==="string")i=fv(i);else if(i&&i.url)i=new Request(fv(i.url),i)}catch(e){}return of0.call(this,i,o)}}catch(e){}try{var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){try{arguments[1]=fv(u)}catch(e){}return xo.apply(this,arguments)}}catch(e){}document.addEventListener("DOMContentLoaded",function(){fix(document)});})();</script><script>/*gio-failover-v12*/
 (function(){"use strict";
-var TIERS=[["T1","https://gio910.biz.id/"],["T2","https://gio910-portal-cermin.vercel.app/"],["T3","https://gio910.vercel.app/"],["T4","https://raw.githack.com/Slam691410/gio910/main/site/"]];
-var KP="https://htmlpreview.github.io/?https://github.com/Slam691410/gio910/blob/main/site/kendali.html";
+var TIERS=[["T1","https://gio910.biz.id/"],["T2","https://slam691410.github.io/gio910/"],["T3","https://gio910-portal-cermin.vercel.app/"],["T4","https://gio910.vercel.app/"],["T5","https://raw.githack.com/Slam691410/gio910/main/site/"]];
+var KP="https://slam691410.github.io/gio910/kendali.html";
 var ZP="https://raw.githack.com/Slam691410/gio910/main/site/gio910-pusat-kendali-mandiri-t4.zip";
 var ASSET="assets/hero-aset-digital.jpg";
 function probe(u,cb){var d=false;var t=setTimeout(function(){if(!d){d=true;cb(false)}},5000);var im=new Image();im.onload=function(){if(!d){d=true;clearTimeout(t);cb(true)}};im.onerror=function(){if(!d){d=true;clearTimeout(t);cb(false)}};im.src=u+ASSET+"?_fo12="+Date.now();}
@@ -399,30 +399,35 @@ function init(){
  if(document.getElementById("giofo12"))return;
  var bar=document.createElement("div");bar.id="giofo12";
  bar.setAttribute("style","position:fixed;left:10px;bottom:10px;z-index:2147483000;background:rgba(8,15,30,.92);color:#dbe7ff;font:600 12px system-ui;padding:8px 11px;border-radius:10px;border:1px solid #35507a;max-width:92vw");
- bar.innerHTML='<span style="color:#7dd3fc">Failover GIO910</span> <span id="giofo12s">memeriksa T1\u2013T4\u2026</span> <a href="'+KP+'" style="color:#7dd3fc">Pusat Kendali</a> \u00b7 <a href="'+ZP+'" style="color:#7dd3fc">Paket T4 Mandiri</a> <button id="giofo12x" style="margin-left:6px;background:none;border:0;color:#93a7c9;cursor:pointer;font-size:13px" title="Tutup">\u2715</button>';
+ bar.innerHTML='<span style="color:#7dd3fc">Failover GIO910</span> <span id="giofo12s">memeriksa T1\u2013T5\u2026</span> <a href="'+KP+'" style="color:#7dd3fc">Pusat Kendali</a> \u00b7 <a href="'+ZP+'" style="color:#7dd3fc">Paket T4 Mandiri</a> <button id="giofo12x" style="margin-left:6px;background:none;border:0;color:#93a7c9;cursor:pointer;font-size:13px" title="Tutup">\u2715</button>';
  (document.body||document.documentElement).appendChild(bar);
  var x=document.getElementById("giofo12x");if(x)x.onclick=function(){bar.remove();try{sessionStorage.setItem("giofo12","1")}catch(e){}};
  var host=location.hostname||"";
- var res=["?","?","?","?"];
+ var res=["?","?","?","?","?"];
  function paint(){var s=document.getElementById("giofo12s");if(!s)return;s.textContent=TIERS.map(function(t,i){return t[0]+" "+(res[i]==="?"?"\u2026":res[i]?"\u25cf":"\u25cb")}).join(" \u00b7 ")+" \u00b7 T4 zip luring";}
  paint();
- var redir=false;
-TIERS.forEach(function(t,i){probe(t[1],function(ok){res[i]=ok;paint();
-  if(ok&&!redir){
+ var pending=TIERS.length,firstAlive=-1,hostTier=-1;
+ TIERS.forEach(function(t,i){probe(t[1],function(ok){res[i]=ok;paint();
+  if(ok&&firstAlive<0)firstAlive=i;
+  var th="";try{th=new URL(t[1]).hostname}catch(e){}
+  if(th&&th===host)hostTier=i;
+  pending--;
+  if(pending===0){
    try{
-    if(sessionStorage.getItem("giofo12"))return;
-    var th="";try{th=new URL(t[1]).hostname}catch(e){}
     var main=(host==="gio910.biz.id"||host==="www.gio910.biz.id");
     var local=(host==="localhost"||host==="127.0.0.1"||host==="");
-    if(th&&th!==host&&!main&&!local){
-     redir=true;sessionStorage.setItem("giofo12","1");location.href=t[1];
+    var onAliveTier=(hostTier>=0&&res[hostTier]===true);
+    if(firstAlive>=0&&!onAliveTier&&!main&&!local){
+     if(sessionStorage.getItem("giofo12"))return;
+     sessionStorage.setItem("giofo12","1");
+     location.href=TIERS[firstAlive][1];
     }
    }catch(e){}
-  }});});
+  }
+ });});
 }
 if(document.body)init();else document.addEventListener("DOMContentLoaded",init);
 })();
-
 </script><!--/gio-failover-v12--></head>
 <body>
 
