@@ -1264,7 +1264,7 @@
         if (isWrite && !BUSINESS_ERR.test(e1.message)) {
           enqueueOutbox(kind, route, token, payload, e1);
           logAct(label, "queue");
-          fail(new Error("Tidak terkirim (" + e1.message + "). Tindakan disimpan di antrean luring dan akan dikirim ulang otomatis."));
+          fail(new Error("Tidak terkirim ke server data (koneksi sedang bermasalah). Tindakan sudah disimpan di antrean luring dan akan dikirim ulang otomatis."));
           return;
         }
         logAct(label, "fail");
