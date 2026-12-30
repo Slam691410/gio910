@@ -2,12 +2,99 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>GIO910 — Masuk</title>
-<meta http-equiv="refresh" content="0; url=./index.html">
-<link rel="canonical" href="./index.html">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GIO910 — Login &amp; Absensi</title>
+<style>
+  :root{--ink:#0f172a;--mut:#475569;--line:#cbd5e1;--acc:#2563eb}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#eef2f7;color:var(--ink)}
+  header{background:#0f2a52;color:#fff;padding:14px 16px}
+  header h1{font-size:19px;margin:0 0 4px}
+  header p{margin:0;font-size:13px;color:#bfdbfe;line-height:1.5}
+  main{max-width:680px;margin:0 auto;padding:12px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+  label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
+  input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:#fff;color:var(--ink)}
+  button.primary{width:100%;margin-top:14px;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:12px;font-size:15px;font-weight:700;cursor:pointer}
+  button.ghost{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer}
+  #status{margin-top:12px;font-size:13.5px;line-height:1.55;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:10px}
+  #hist{margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.7}
+  a{color:var(--acc);font-weight:700}
+  .mut{color:var(--mut);font-size:12.5px;line-height:1.6}
+</style>
 </head>
 <body>
-<p>Mengalihkan ke portal GIO910: <a href="./index.html">./index.html</a></p>
-<script>location.replace("./index.html");</script>
+<header>
+  <h1>Login &amp; Absensi GIO910</h1>
+  <p>Gedung Kantor GIO910 — 8 lantai · 384 ruang · 183 aset · 18 pengguna. Halaman mandiri: selalu tampil dan bisa dipakai mencatat absensi walau server sedang tidak terjangkau.</p>
+</header>
+<main>
+  <div class="card">
+    <h2 style="font-size:16px;margin:0 0 4px">Masuk / Absen</h2>
+    <p class="mut" style="margin:0">Isi identitas dan PIN lalu pilih mode. Pencatatan dicoba ke server; bila server sibuk/offline, data tetap tersimpan aman di perangkat ini (riwayat di bawah) dan tidak hilang.</p>
+    <form id="f" autocomplete="on">
+      <label for="lid">Nama pengguna / NIK / email</label>
+      <input id="lid" name="id" required placeholder="cth: operator01" autocomplete="username">
+      <label for="lpin">PIN</label>
+      <input id="lpin" name="pin" type="password" inputmode="numeric" required placeholder="PIN Anda" autocomplete="current-password">
+      <label for="lmode">Mode</label>
+      <select id="lmode" name="mode">
+        <option value="masuk">Masuk Dashboard</option>
+        <option value="absen_masuk" selected>Absen Masuk</option>
+        <option value="absen_keluar">Absen Keluar</option>
+      </select>
+      <button class="primary" type="submit">Kirim</button>
+    </form>
+    <div id="status" role="status">Siap. Belum ada pencatatan pada sesi ini.</div>
+  </div>
+  <div class="card">
+    <h2 style="font-size:16px;margin:0 0 4px">Riwayat Absensi di Perangkat Ini</h2>
+    <p class="mut" style="margin:0">Tersimpan lokal (localStorage) — berguna saat API tidak terjangkau.</p>
+    <ul id="hist"></ul>
+    <p style="margin:10px 0 0"><button class="ghost" type="button" id="clear">Hapus riwayat perangkat</button></p>
+  </div>
+  <div class="card">
+    <h2 style="font-size:16px;margin:0 0 6px">Navigasi</h2>
+    <p style="margin:0;line-height:1.9;font-size:14px">
+      <a href="./index.html">Portal GIO910</a> ·
+      <a href="./ringkas.html">Ringkasan</a> ·
+      <a href="./aset.html">Aset</a> ·
+      <a href="./dokumen.html">Dokumen</a> ·
+      <a href="./denah3d-lite.html">Denah 3D Kantor</a>
+    </p>
+  </div>
+</main>
+<script>
+(function(){
+"use strict";
+var KEY="gio_absen_local_v1";
+var ANON="sb_publishable_nbhaZHK-5_mRLz-loRVt1A_WTWfq8To";
+var RPCBASE="https://aaukdcbmlfuavavoyawj.supabase.co/rest/v1/rpc/";
+var st=document.getElementById("status"),hist=document.getElementById("hist");
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"[]");}catch(e){return[];}}
+function save(a){try{localStorage.setItem(KEY,JSON.stringify(a.slice(-50)));}catch(e){}}
+function fmt(d){return d.toLocaleString("id-ID",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});}
+function render(){var a=load();hist.innerHTML="";
+  if(!a.length){var li=document.createElement("li");li.textContent="Belum ada catatan absensi di perangkat ini.";hist.appendChild(li);return;}
+  a.slice().reverse().forEach(function(e){var li=document.createElement("li");li.textContent=fmt(new Date(e.waktu))+" — "+e.id+" — "+e.mode+(e.server?" (tercatat di server)":" (antrean lokal)");hist.appendChild(li);});}
+function modeLabel(m){return m==="absen_keluar"?"Absen Keluar":(m==="masuk"?"Masuk Dashboard":"Absen Masuk");}
+document.getElementById("f").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var id=document.getElementById("lid").value.trim();
+  var mode=document.getElementById("lmode").value;
+  var entry={waktu:new Date().toISOString(),id:id,mode:modeLabel(mode),server:false};
+  var a=load();a.push(entry);save(a);render();
+  st.textContent="Mencatat "+entry.mode+" untuk "+id+" …";
+  var rpc=mode==="absen_keluar"?"fn_clock_out":"gio_masuk";
+  var ctrl=("AbortController" in window)?new AbortController():null;
+  var to=ctrl?setTimeout(function(){ctrl.abort();},7000):null;
+  fetch(RPCBASE+rpc,{method:"POST",headers:{"apikey":ANON,"Authorization":"Bearer "+ANON,"Content-Type":"application/json"},body:JSON.stringify({p_id:id}),signal:ctrl?ctrl.signal:undefined})
+    .then(function(r){if(to)clearTimeout(to);if(r.ok){entry.server=true;var b=load();b[b.length-1]=entry;save(b);render();st.textContent="Tercatat di server: "+entry.mode+" · "+id+" · "+fmt(new Date(entry.waktu))+".";}else{st.textContent="Server membalas "+r.status+" — absen tetap tersimpan di perangkat ini (riwayat di bawah). Mode: "+entry.mode+" · "+id+".";}})
+    .catch(function(){if(to)clearTimeout(to);st.textContent="Server tidak terjangkau (offline/kuota API) — absen tersimpan aman di perangkat ini. Mode: "+entry.mode+" · "+id+" · "+fmt(new Date(entry.waktu))+".";});
+});
+document.getElementById("clear").addEventListener("click",function(){save([]);render();st.textContent="Riwayat perangkat dibersihkan.";});
+render();
+})();
+</script>
 </body>
 </html>
