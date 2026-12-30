@@ -480,7 +480,7 @@ function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
 var CX=42,CZ=18,STACK=4.4,ROOMH=2.6;
 var cv=document.getElementById("cv"),info=document.getElementById("info");
 var ctx=null; try{ctx=cv.getContext("2d");}catch(e){ctx=null;}
-var az=-0.72,el=0.62,zoom=1,sel="all",selRoom=null,interacted=false,polys=[],selTop=null,selCen=null;
+var az=-0.6,el=0.65,zoom=1,sel="all",selRoom=null,interacted=false,polys=[],selTop=null,selCen=null;
 function dims(){var w=cv.clientWidth||320,h=cv.clientHeight||340;return[w,h];}
 function fitCanvas(){var d=dims(),dpr=window.devicePixelRatio||1;var W=Math.round(d[0]*dpr),H=Math.round(d[1]*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}if(ctx)ctx.setTransform(dpr,0,0,dpr,0,0);return d;}
 var cA=Math.cos(az),sA=Math.sin(az),cE=Math.cos(el),sE=Math.sin(el);
@@ -502,7 +502,7 @@ function draw(){
   ctx.clearRect(0,0,W,H);
   var faces=[];
   function addBox(x,z,w,dd,y0,y1,base,fi,ri,isSlab){
-    var cs=[[x,y0,z],[x+w,y0,z],[x+w,y0,z+dd],[x,z+dd,z+dd]];
+    var cs=[[x,y0,z],[x+w,y0,z],[x+w,y0,z+dd],[x,y0,z+dd]];
     var ct=[[x,y1,z],[x+w,y1,z],[x+w,y1,z+dd],[x,y1,z+dd]];
     var F=[
       {pts:ct,k:1.3,top:true},
@@ -514,10 +514,10 @@ function draw(){
     for(var j=0;j<F.length;j++){var f=F[j];if(!f.top&&f.nz<=0.02&&!isSlab)continue;if(!f.top&&f.nz<=0.02&&isSlab)continue;
       var sp=f.pts.map(function(c){return P(c[0],c[1],c[2]);});
       var dep=0;for(var q=0;q<4;q++)dep+=sp[q][2];dep/=4;
-      faces.push({sp:sp,dep:dep,color:shade(base,f.k),top:!!f.top,fi:fi,ri:ri});}
+      faces.push({sp:sp,dep:(isSlab?-1e9:dep),color:shade(base,f.k),top:!!f.top,fi:fi,ri:ri});}
   }
   for(var k=0;k<fl.length;k++){var fi=fl[k],yo=yOff(fi);
-    addBox(0,0,84,36,yo-0.35,yo,"#aebfd2",fi,-1,true);
+    if(sel!=='all')addBox(0,0,84,36,yo-0.35,yo,"#aebfd2",fi,-1,true);
     var rooms=FLOORS[fi];
     for(var r=0;r<rooms.length;r++){var rm=rooms[r];addBox(rm.x,rm.z,rm.w,rm.d,yo,yo+ROOMH,col(rm.tipe),fi,r,false);}
   }
@@ -592,7 +592,7 @@ for(var f3=0;f3<8;f3++){var det=document.createElement("details");if(f3===0)det.
   det.appendChild(tb);lists.appendChild(det);}
 if(!ctx){info.innerHTML="<b>Canvas tidak tersedia di perangkat ini.</b> Daftar lengkap "+TOTAL+" ruang tetap tersedia di bawah (68 KB data tertanam, tanpa jaringan).";}
 showInfo();fitCanvas();
-(function loop(){if(!interacted)az+=0.0016;draw();requestAnimationFrame(loop);})();
+(function loop(){var f=(loop.f=(loop.f||0)+1);if(!interacted)az=-0.6+Math.sin(f*0.005)*0.55;draw();requestAnimationFrame(loop);})();
 })();
 </script>
 </body>
