@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GIO910 — Denah 3D Gedung Kantor (8 Lantai, 384 Ruang)</title>
+<style>
+  :root{--ink:#0f172a;--mut:#475569;--line:#cbd5e1;--card:#ffffff;--bg:#eef2f7;--acc:#2563eb}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:#0f2a52;color:#fff;padding:14px 16px}
+  header h1{font-size:19px;margin:0 0 4px}
+  header p{margin:0;font-size:13px;color:#bfdbfe;line-height:1.5}
+  main{max-width:1100px;margin:0 auto;padding:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+  #stage{position:relative}
+  canvas#cv{display:block;width:100%;height:62vh;min-height:340px;border-radius:10px;background:linear-gradient(#dbeafe,#f8fafc);touch-action:none;cursor:grab}
+  canvas#cv:active{cursor:grabbing}
+  .hint{font-size:12px;color:var(--mut);margin-top:6px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+  .chip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer}
+  .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+  #info{font-size:14px;line-height:1.55;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:10px;margin-top:10px}
+  #info b{color:#1e3a8a}
+  details{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:#fff}
+  summary{padding:10px 12px;font-weight:700;font-size:14px;cursor:pointer}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  td,th{border-top:1px solid #e2e8f0;padding:6px 8px;text-align:left;vertical-align:top}
+  th{background:#f1f5f9}
+  .tag{display:inline-block;padding:1px 7px;border-radius:999px;background:#e2e8f0;font-size:11px;font-weight:700}
+  a.btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;border-radius:8px;padding:9px 14px;font-size:14px}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--mut);margin-top:8px}
+  .sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px;border:1px solid rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Denah 3D Gedung Kantor GIO910</h1>
+  <p>Model 3D interaktif dari layout resmi <b>denah.layout.v1</b> di basis data: 8 lantai (B1–F7), 384 ruang. Seret untuk memutar, ketuk ruangan untuk detail. Halaman ini mandiri — data tertanam langsung, tidak bergantung pada API yang sedang dibatasi.</p>
+</header>
+<main>
+  <div class="card" id="stage">
+    <div class="chips" id="chips" role="tablist" aria-label="Pilih lantai"></div>
+    <canvas id="cv" aria-label="Model 3D denah gedung"></canvas>
+    <div class="hint">Geser jari untuk memutar model 3D • cubit dua jari / scroll untuk zoom • ketuk sebuah ruangan untuk melihat namanya.</div>
+    <div id="info">Memuat model 3D…</div>
+    <div class="legend" id="legend"></div>
+  </div>
+  <div class="card">
+    <h2 style="font-size:16px;margin:2px 0 8px">Daftar Ruang per Lantai (384 ruang)</h2>
+    <div id="lists"></div>
+    <p style="font-size:12.5px;color:var(--mut)">Sumber: tabel <b>configurations</b> kunci <b>denah.layout.v1</b> (terverifikasi 30 Des 2026). Versi lengkap interaktif: <a href="./denah3d.html">denah3d.html</a> • <a href="./index.html">Kembali ke Portal</a></p>
+  </div>
+</main>
+<script>
+"use strict";
+/* GIO910 denah3d-lite 30Des2026 — data layout tertanam dari configurations.denah.layout.v1.
+   Format baris: 'id','nama',x,z,lebar,lebarZ,'tipe' (koordinat meter dari denah resmi). */
+var FLOOR_META=[
+ {kode:"B1",nama:"Basement"},
+ {kode:"F1",nama:"Lantai 1"},
+ {kode:"F2",nama:"Lantai 2"},
+ {kode:"F3",nama:"Lantai 3"},
+ {kode:"F4",nama:"Lantai 4"},
+ {kode:"F5",nama:"Lantai 5"},
+ {kode:"F6",nama:"Lantai 6"},
+ {kode:"F7",nama:"Lantai 7"}
+];
+var RAW=[
+`
+'F0R1','Ruang Pantau CCTV & Security',0.6,18.4,7.25,4.5,'teknis'
+'F0R2','Ruang Security',8.05,18.4,7.25,4.5,'gudang'
+'F0R3','Ruang Driver',15.5,18.4,7.25,4.5,'lounge'
+'F0R4','Lift & Tangga',28,3.6,4.4,4.8,'lift'
+'F0R5','OB & Housekeeping',28,10.4,10.93,6,'kerja'
+'F0R6','Ruang Ganti Staf & Shower',28,18.4,14.58,4.5,'toilet'
+'F0R7','MEP & Utilitas Gedung',0.6,10.4,11.2,6,'teknis'
+'F0R8','Gudang Operasional & Peralatan',32.4,2.4,11.6,6,'gudang'
+'F0R9','Parkir & Drop-off Servis Driver',0.6,2.4,17.07,6,'parkir'
+'F0R10','Tangga Darurat Barat',5.2,24.9,2.4,6,'tangga'
+'B1ST','Lift & Tangga',70,3.6,4.4,4.8,'lift'
+'B1SD','Tangga Darurat',47.2,24.9,2.4,6,'tangga'
+'F0TC','Toilet',12.8,10.4,12.8,2.4,'toilet'
+'fl0-0','Ruang OB & Fasilitas',17.87,2.4,3.96,6,'kerja'
+'fl0-1','Ruang Perlengkapan Security',22.03,2.4,3.97,6,'gudang'
+'fl0-2','Ruang Arsip B1',39.13,10.4,4.87,6,'gudang'
+'fl0-3','Ruang Tunggu Driver',22.95,18.4,3.05,4.5,'lounge'
+'fl0-4','Ruang Keamanan Tambahan',0.6,24.9,4.6,6.1,'kerja'
+'fl0-5','Ruang OB & Fasilitas 2',7.6,24.9,6,6.1,'kerja'
+'fl0-6','Ruang Perlengkapan Security 2',13.8,24.9,6,6.1,'gudang'
+'fl0-7','Ruang Arsip B1 2',20,24.9,6,6.1,'gudang'
+'fl0-8','Ruang Tunggu Driver 2',28,24.9,7.9,6.1,'lounge'
+'fl0-9','Ruang Keamanan Tambahan 2',36.1,24.9,7.9,6.1,'kerja'
+'fl0-10','Ruang OB & Fasilitas 3',0.6,33,7.07,3,'kerja'
+'fl0-11','Ruang Perlengkapan Security 3',7.87,33,7.07,3,'gudang'
+'fl0-12','Ruang Arsip B1 3',15.14,33,7.07,3,'gudang'
+'fl0-13','Ruang Tunggu Driver 3',22.41,33,7.07,3,'lounge'
+'fl0-14','Ruang Keamanan Tambahan 3',29.68,33,7.07,3,'kerja'
+'fl0-15','Ruang OB & Fasilitas 4',36.95,33,7.05,3,'kerja'
+`,
+`
+'F1R1','Arsip',66.98,10.4,3.2,6,'gudang'
+'F1R2','Server Pod AI',70.38,10.4,3.2,6,'teknis'
+'F1R3','Gudang Dokumen',73.78,10.4,3.2,6,'gudang'
+'F1R4','Pantry & Smart Vending IoT',41.6,0.4,2.4,8,'pantry'
+'F1R5','Toilet',78.62,0.4,4.4,4.8,'toilet'
+'F1R6','Lift & Tangga',28,3.6,4.4,4.8,'lift'
+'F1R9','Ruang Pelatihan & Seminar',53.42,0.4,13,8,'aula'
+'F1R11','Ruang Istirahat Staf',45.1,10.4,8.88,6,'lounge'
+'F1R12','Ruang Briefing Harian',54.18,10.4,8.8,6,'rapat'
+'F1R13','Ruang Kreatif & Brainstorm',28,10.4,9.15,6,'rapat'
+'F1R14','Lobi Utama & Resepsionis',74.4,0.4,2.19,8,'lounge'
+'F1R16','Gerai Pos & Smart Dropbox IoT',66.62,0.4,2.52,8,'gerai'
+'F1R15','Tangga Darurat',5.2,24.9,2.4,6,'tangga'
+'G1R1','Gerai GIO910',0.6,0.4,25.52,8,'gerai'
+'G1R2','Gudang Gerai',63.18,10.4,3.6,6,'gudang'
+'G1R4','Toilet',45.02,0.4,4,5,'toilet'
+'G1R5','Pantry',49.22,0.4,4.2,5,'pantry'
+'F1ST','Lift & Tangga',70,3.6,4.4,4.8,'lift'
+'F1SD','Tangga Darurat',47.2,24.9,2.4,6,'tangga'
+'F1R17','Ruang Arsip Cadangan',32.4,0.4,9,8,'gudang'
+'F1R18','Gudang Berkas & Dokumen',0.6,10.4,11.73,6,'gudang'
+'F1R19','Ruang Koordinasi Tamu',12.53,10.4,11.47,6,'rapat'
+'fl1-0','Gerai ATK & Fotokopi',76.79,0.4,1.83,8,'gerai'
+'fl1-1','Ruang Staf Gedung Baru',24.2,10.4,1.8,6,'kerja'
+'fl1-2','Toko Aksesoris',77.18,10.4,5.84,6,'gerai'
+'fl1-3','Ruang Display Produk',0.6,18.4,6.2,4.5,'gerai'
+'fl1-4','Ruang Layanan Gerai',7,18.4,6.2,4.5,'gerai'
+'fl1-5','Gerai ATK & Fotokopi 2',13.4,18.4,6.2,4.5,'gerai'
+'fl1-6','Ruang Staf Gedung Baru 2',19.8,18.4,6.2,4.5,'kerja'
+'fl1-7','Toko Aksesoris 2',28,18.4,7.69,4.5,'gerai'
+'fl1-8','Ruang Display Produk 2',35.89,18.4,7.69,4.5,'gerai'
+'fl1-9','Ruang Layanan Gerai 2',43.78,18.4,7.69,4.5,'gerai'
+'fl1-10','Gerai ATK & Fotokopi 3',51.67,18.4,7.69,4.5,'gerai'
+'fl1-11','Ruang Staf Gedung Baru 3',59.56,18.4,7.69,4.5,'kerja'
+'fl1-12','Toko Aksesoris 3',67.45,18.4,7.69,4.5,'gerai'
+'fl1-13','Ruang Display Produk 3',75.34,18.4,7.68,4.5,'gerai'
+'fl1-14','Ruang Layanan Gerai 3',0.6,24.9,4.6,6.1,'gerai'
+'fl1-15','Gerai ATK & Fotokopi 4',7.6,24.9,6,6.1,'gerai'
+'fl1-16','Ruang Staf Gedung Baru 4',13.8,24.9,6,6.1,'kerja'
+'fl1-17','Toko Aksesoris 4',20,24.9,6,6.1,'gerai'
+'fl1-18','Ruang Display Produk 4',28,24.9,4.1,6.1,'gerai'
+'fl1-19','Ruang Layanan Gerai 4',32.3,24.9,4.1,6.1,'gerai'
+'fl1-20','Gerai ATK & Fotokopi 5',44,24.9,3.2,6.1,'gerai'
+'fl1-21','Ruang Staf Gedung Baru 5',49.6,24.9,6.52,6.1,'kerja'
+'fl1-22','Toko Aksesoris 5',56.32,24.9,6.52,6.1,'gerai'
+'fl1-23','Ruang Display Produk 5',63.04,24.9,6.52,6.1,'gerai'
+'fl1-24','Ruang Layanan Gerai 5',69.76,24.9,6.52,6.1,'gerai'
+'fl1-25','Gerai ATK & Fotokopi 6',76.48,24.9,6.54,6.1,'gerai'
+'fl1-26','Ruang Staf Gedung Baru 6',0.6,33,7.31,3,'kerja'
+'fl1-27','Toko Aksesoris 6',8.11,33,7.31,3,'gerai'
+'fl1-28','Ruang Display Produk 6',15.62,33,7.31,3,'gerai'
+'fl1-29','Ruang Layanan Gerai 6',23.13,33,7.31,3,'gerai'
+'fl1-30','Gerai ATK & Fotokopi 7',30.64,33,7.31,3,'gerai'
+'fl1-31','Ruang Staf Gedung Baru 7',38.15,33,7.31,3,'kerja'
+'fl1-32','Toko Aksesoris 7',45.66,33,7.31,3,'gerai'
+'fl1-33','Ruang Display Produk 7',53.17,33,7.31,3,'gerai'
+'fl1-34','Ruang Layanan Gerai 7',60.68,33,7.31,3,'gerai'
+'fl1-35','Gerai ATK & Fotokopi 8',68.19,33,7.31,3,'gerai'
+'fl1-36','Ruang Staf Gedung Baru 8',75.7,33,7.32,3,'kerja'
+`,
+`
+'F2R1','Ruang Interview Kandidat',16.44,18.4,7.22,4.5,'rapat'
+'F2R2','Ruang Konferensi Video',57.94,18.4,6.49,4.5,'rapat'
+'F2R3','Ruang Istirahat & Kopi',43.49,18.4,7.22,4.5,'lounge'
+'F2R4','Ruang Data & Analisa',64.63,18.4,5.5,4.5,'rapat'
+'F2R5','Lift & Tangga',28,3.6,4.4,4.8,'lift'
+'F2R6','Ruang Rapat',73.96,10.4,7.06,6,'rapat'
+'F2R11','Ruang Kolaborasi',62,10.4,11.76,6,'rapat'
+'F2R12','Tangga Darurat',5.2,24.9,2.4,6,'tangga'
+'F2S1','GM 1 · Agri & Pangan',0.6,0.4,17.01,8,'staf'
+'F2S2','GM 3 · Gerai & Ritel',74.4,0.4,10.82,8,'staf'
+'F2S3','GM 7 · Kemitraan',50.91,18.4,6.83,4.5,'direksi'
+'F2TO','Toilet',49.22,0.4,4.2,6,'toilet'
+'F2PA','Pantry',81.02,10.4,4.2,4.8,'pantry'
+'F2ST','Lift & Tangga',70,3.6,4.4,4.8,'lift'
+'F2SD','Tangga Darurat',47.2,24.9,2.4,6,'tangga'
+'F2R13','Ruang Data Cadangan',49.8,10.4,12,6,'teknis'
+'F2R14','Gudang Peralatan',0.6,18.4,15.64,4.5,'gudang'
+'F2R15','Ruang Meeting Kecil',28,18.4,15.29,4.5,'rapat'
+'F3S1','GM 2 · Digital & IP',32.4,0.4,16.82,8,'staf'
+'F3S2','GM 4 · Koleksi & Kustodian',0.6,10.4,21.6,6,'staf'
+'F4S1','GM 5 · Properti',53.42,0.4,16.58,8,'staf'
+'F4S2','GM 6 · Sentra Sistem',28,10.4,21.6,6,'staf'
+'fl2-0','Ruang Kerja',17.81,0.4,5,8,'kerja'
+'fl2-1','Ruang Staf',23.01,0.4,4.99,8,'kerja'
+'fl2-2','Ruang Fokus',22.4,10.4,3.6,6,'kerja'
+'fl2-3','Ruang Koordinasi',23.86,18.4,2.14,4.5,'rapat'
+'fl2-4','Ruang Layanan Tim',70.33,18.4,7.35,4.5,'kerja'
+'fl2-5','Ruang Kerja Bersama',77.88,18.4,7.34,4.5,'kerja'
+'fl2-6','Ruang Kerja 2',0.6,24.9,4.6,6.1,'kerja'
+'fl2-7','Ruang Staf 2',7.6,24.9,6,6.1,'kerja'
+'fl2-8','Ruang Fokus 2',13.8,24.9,6,6.1,'kerja'
+'fl2-9','Ruang Koordinasi 2',20,24.9,6,6.1,'rapat'
+'fl2-10','Ruang Layanan Tim 2',28,24.9,6.27,6.1,'kerja'
+'fl2-11','Ruang Kerja Bersama 2',34.47,24.9,6.27,6.1,'kerja'
+'fl2-12','Ruang Kerja 3',40.94,24.9,6.26,6.1,'kerja'
+'fl2-13','Ruang Staf 3',49.6,24.9,6.96,6.1,'kerja'
+'fl2-14','Ruang Fokus 3',56.76,24.9,6.96,6.1,'kerja'
+'fl2-15','Ruang Koordinasi 3',63.92,24.9,6.96,6.1,'rapat'
+'fl2-16','Ruang Layanan Tim 3',71.08,24.9,6.96,6.1,'kerja'
+'fl2-17','Ruang Kerja Bersama 3',78.24,24.9,6.98,6.1,'kerja'
+'fl2-18','Ruang Kerja 4',0.6,33,7.51,3,'kerja'
+'fl2-19','Ruang Staf 4',8.31,33,7.51,3,'kerja'
+'fl2-20','Ruang Fokus 4',16.02,33,7.51,3,'kerja'
+'fl2-21','Ruang Koordinasi 4',23.73,33,7.51,3,'rapat'
+'fl2-22','Ruang Layanan Tim 4',31.44,33,7.51,3,'kerja'
+'fl2-23','Ruang Kerja Bersama 4',39.15,33,7.51,3,'kerja'
+'fl2-24','Ruang Kerja 5',46.86,33,7.51,3,'kerja'
+'fl2-25','Ruang Staf 5',54.57,33,7.51,3,'kerja'
+'fl2-26','Ruang Fokus 5',62.28,33,7.51,3,'kerja'
+'fl2-27','Ruang Koordinasi 5',69.99,33,7.51,3,'rapat'
+'fl2-28','Ruang Layanan Tim 5',77.7,33,7.52,3,'kerja'
+`,
+`
+'F3R1','Ruang Lokakarya & Pelatihan',16.11,18.4,7.22,4.5,'aula'
+'F3R2','Ruang Kreatif & Konten',76.61,18.4,6.49,4.5,'rapat'
+'F3R3','Ruang Tenang & Refleksi',7.6,24.9,5.33,6.1,'lounge'
+'F3R4','Ruang Perencanaan Proyek',0.6,24.9,4.06,6.1,'rapat'
+'F3R5','Lift & Tangga',28,3.6,4.4,4.8,'lift'
+'F3R6','Ruang Rapat',54.89,18.4,10.66,4.5,'rapat'
+'F3R7','Ruang Wawancara Kandidat',53.42,0.4,12.97,8,'rapat'
+'F3R9','Suite Staf HRD & Payroll',0.6,0.4,17.22,8,'kerja'
+'F3R11','Ruang Kolaborasi',40.2,10.4,11.76,6,'rapat'
+'F3R12','Tangga Darurat',5.2,24.9,2.4,6,'tangga'
+'F3TO','Toilet',49.22,0.4,4.2,6,'toilet'
+'F3PA','Pantry',74.42,0.4,4.2,5,'pantry'
+'F3ST','Lift & Tangga',70,3.6,4.4,4.8,'lift'
+'F3SD','Tangga Darurat',47.2,24.9,2.4,6,'tangga'
+'F3R13','Ruang Rekrutmen Tamu',28,10.4,12,6,'rapat'
+'F3R14','Gudang Berkas HRD',64.12,10.4,11.73,6,'gudang'
+'F3R15','Ruang Istirahat Tamu',28,18.4,15.29,4.5,'lounge'
+'F1R7','Keuangan & Strategi',0.6,10.4,16.53,6,'staf'
+'F2R7','SDM & Umum',18.02,0.4,9.98,8,'staf'
+'F2R9','Legal & Corporate Sec.',32.4,0.4,16.82,8,'staf'
+'F4R11','Kepatuhan & Risiko',65.75,18.4,10.66,4.5,'staf'
+'F4R12','Sarana & Prasarana',43.49,18.4,11.2,4.5,'staf'
+'F4R14','Investasi & Portofolio',17.33,10.4,8.67,6,'staf'
+'F4R15','Operasional & Transformasi',0.6,18.4,15.31,4.5,'staf'
+'F4R16','Pemasaran & Komunikasi',52.16,10.4,11.76,6,'staf'
+'fl3-0','Teknologi Informasi',66.59,0.4,3.41,8,'staf'
+'fl3-1','Ruang Koordinasi Staf',78.62,0.4,5.36,8,'rapat'
+'fl3-2','Ruang Fokus Staf',76.05,10.4,7.93,6,'kerja'
+'fl3-3','Ruang Istirahat Staf',23.53,18.4,2.47,4.5,'lounge'
+'fl3-4','Ruang Arsip SDM',13.13,24.9,6.33,6.1,'gudang'
+'fl3-5','Suite Staf Tambahan 2',19.66,24.9,6.34,6.1,'kerja'
+'fl3-6','Ruang Koordinasi Staf 2',28,24.9,6.27,6.1,'rapat'
+'fl3-7','Ruang Fokus Staf 2',34.47,24.9,6.27,6.1,'kerja'
+'fl3-8','Ruang Istirahat Staf 2',40.94,24.9,6.26,6.1,'lounge'
+'fl3-9','Ruang Arsip SDM 2',49.6,24.9,6.72,6.1,'gudang'
+'fl3-10','Suite Staf Tambahan 3',56.52,24.9,6.72,6.1,'kerja'
+'fl3-11','Ruang Koordinasi Staf 3',63.44,24.9,6.72,6.1,'rapat'
+'fl3-12','Ruang Fokus Staf 3',70.36,24.9,6.72,6.1,'kerja'
+'fl3-13','Ruang Istirahat Staf 3',77.28,24.9,6.7,6.1,'lounge'
+'fl3-14','Ruang Arsip SDM 3',0.6,33,7.4,3,'gudang'
+'fl3-15','Suite Staf Tambahan 4',8.2,33,7.4,3,'kerja'
+'fl3-16','Ruang Koordinasi Staf 4',15.8,33,7.4,3,'rapat'
+'fl3-17','Ruang Fokus Staf 4',23.4,33,7.4,3,'kerja'
+'fl3-18','Ruang Istirahat Staf 4',31,33,7.4,3,'lounge'
+'fl3-19','Ruang Arsip SDM 4',38.6,33,7.4,3,'gudang'
+'fl3-20','Suite Staf Tambahan 5',46.2,33,7.4,3,'kerja'
+'fl3-21','Ruang Koordinasi Staf 5',53.8,33,7.4,3,'rapat'
+'fl3-22','Ruang Fokus Staf 5',61.4,33,7.4,3,'kerja'
+'fl3-23','Ruang Istirahat Staf 5',69,33,7.4,3,'lounge'
+'fl3-24','Ruang Arsip SDM 5',76.6,33,7.38,3,'gudang'
+`,
+`
+'F4R4','Ruang Pameran & Showroom',52.32,33,10.84,3,'gerai'
+'F4R5','Ruang Arsip Aktif',0.6,24.9,4.6,6.1,'gudang'
+'F4R6','Ruang Pelatihan Kecil',63.36,33,10.84,3,'aula'
+'F4R7','Ruang Peralatan & Loker',78.62,0.4,3.1,8,'gudang'
+'F4R8','Lift & Tangga',28,3.6,4.4,4.8,'lift'
+'F4R10','Ruang Rapat',17.83,24.9,7.86,6.1,'rapat'
+'F4R17','Tangga Darurat',5.2,24.9,2.4,6,'tangga'
+'F4TO','Toilet',41.02,0.4,4.2,6,'toilet'
+'F4PA','Pantry',74.42,0.4,4.2,5,'pantry'
+'F4ST','Lift & Tangga',70,3.6,4.4,4.8,'lift'
+'F4SD','Tangga Darurat',47.2,24.9,2.4,6,'tangga'
+'F4R18','Ruang Audit Cadangan',32.4,0.4,8.62,8,'kerja'
+'F4R19','Gudang Arsip Aktif',52.4,10.4,11.73,6,'gudang'
+'F4R20','Ruang Koordinasi Proyek',64.33,10.4,11.47,6,'rapat'
+'F5R4','Dir. Bisnis & Komersial',67.95,24.9,7.5,6.1,'direksi'
+'F5R5','Dir. Pemasaran',75.65,24.9,7.5,6.1,'direksi'
+'F5R6','Dir. HRD & PR',0.6,33,15.24,3,'direksi'
+'F5R7','Dir. Akuntansi',38.23,24.9,7.61,6.1,'direksi'
+'F5R10','Ruang Rapat Direktur',49.6,24.9,9.14,6.1,'rapat'
+'F5R11','Ruang Review Privat',74.4,33,9.43,3,'rapat'
+'F5R14','Ruang Strategi Direktur',0.6,0.4,10.37,8,'rapat'
+'F5R15','Ruang Rapat / Review',56.3,0.4,10.71,8,'rapat'
+'F6R4','Ruang CEO',28,18.4,13.6,4.5,'direksi'
+'F6R5','Ruang CFO',41.8,18.4,13.6,4.5,'direksi'
+'F6R6','Ruang COO',55.6,18.4,13.6,4.5,'direksi'
+'F6R9','Asisten CEO',15.02,18.4,9.07,4.5,'direksi'
+'F6R10','VP Kepatuhan & Risiko',16.04,33,13.6,3,'direksi'
+'F6R11','VP Audit Internal',41.24,33,10.88,3,'direksi'
+'F6R14','Ruang Rapat Eksekutif',11.17,0.4,10.2,8,'rapat'
+'F6R15','Dir. Audit Keuangan',76,10.4,5.6,6,'direksi'
+'F6R16','Dir. Audit Operasional',29.84,33,11.2,3,'direksi'
+'F6R18','Ruang Sit-in CFO',21.57,0.4,6.43,8,'rapat'
+'F6R19','Gudang Dokumen Keuangan',0.6,10.4,12,6,'gudang'
+'F6R20','Ruang Briefing Eksekutif',12.8,10.4,12,6,'rapat'
+'F7R4','Komisaris Utama',69.4,18.4,13.6,4.5,'direksi'
+'F7R5','Komisaris',7.6,24.9,10.03,6.1,'direksi'
+'F7R6','Komisaris Independen',28,24.9,10.03,6.1,'direksi'
+'F7R9','Komite Audit',58.94,24.9,8.81,6.1,'direksi'
+'F7R10','Boardroom',0.6,18.4,14.22,4.5,'rapat'
+'F7R13','Aula / Forum Dewan',45.22,0.4,10.88,8,'aula'
+'F7R17','Ruang Komite Cadangan',28,10.4,12,6,'rapat'
+'F7R18','Gudang Arsip Komisaris',40.2,10.4,12,6,'gudang'
+'fl4-0','Ruang Fokus Eksekutif',67.21,0.4,2.79,8,'kerja'
+'fl4-1','Ruang Koordinasi Eksekutif',81.92,0.4,2.08,8,'rapat'
+'fl4-2','Ruang Arsip Tim',81.8,10.4,2.2,6,'gudang'
+'fl4-3','Ruang Kerja Tim',24.29,18.4,1.71,4.5,'kerja'
+`,
+`
+'F5R8','Lift & Tangga',28,3.6,4.4,5.8,'lift'
+'F5R12','Lounge',64.57,22.85,9.83,2.05,'lounge'
+'F5R16','Tangga Darurat',5.2,24.9,2.4,6,'tangga'
+'F5ST','Lift & Tangga',70,3.6,4.4,5.8,'lift'
+'F5SD','Tangga Darurat',47.2,24.9,2.4,6,'tangga'
+'G5RTC','Toilet',33.95,22.85,3.06,3.45,'toilet'
+'G6R1','Ballroom Utama',2.1,2.4,25.9,7,'aula'
+'G6R2','Ruang Persiapan & Panitia',46.9,2.4,20.06,7,'rapat'
+'G6R3','Pantry & Catering',46.9,18.9,15.9,1.95,'pantry'
+'F7R11','Lounge',49.4,22.85,14.97,2.05,'lounge'
+'G7R1','Restoran & Ruang Makan',2.1,14,28.4,2.9,'restoran'
+'G7R2','Bar & Sky Lounge',2.1,18.9,39.92,1.95,'restoran'
+'G7R3','Dapur Restoran',46.9,14,27.5,2.9,'pantry'
+'G7R4','Terrace & Sky Garden',7.4,22.85,26.55,2.05,'lounge'
+'fl5-0','Ruang Persiapan F&B',32.4,2.4,6.15,7,'pantry'
+'fl5-1','Ruang Inventaris F&B',38.75,2.4,6.15,7,'gudang'
+'fl5-2','Ruang Staf F&B',67.16,2.4,2.84,7,'pantry'
+'fl5-3','Ruang VIP Restoran',30.7,14,9.84,2.9,'lounge'
+'fl5-4','Ruang Barista',40.74,14,4.16,2.9,'pantry'
+'fl5-5','Ruang Persiapan F&B 2',42.22,18.9,2.68,1.95,'pantry'
+'fl5-6','Ruang Inventaris F&B 2',63,18.9,8.55,1.95,'gudang'
+'fl5-7','Ruang Staf F&B 2',71.75,18.9,2.65,1.95,'pantry'
+'fl5-8','Ruang VIP Restoran 2',2.1,22.85,3.3,2.05,'lounge'
+'fl5-9','Ruang Barista 2',37.01,22.85,5.85,2.05,'pantry'
+'fl5-10','Ruang Persiapan F&B 3',43.06,22.85,1.84,2.05,'pantry'
+'fl5-11','Ruang Inventaris F&B 3',2.1,24.9,3.1,6.1,'gudang'
+'fl5-12','Ruang Staf F&B 3',7.6,24.9,6.44,6.1,'pantry'
+'fl5-13','Ruang VIP Restoran 3',14.24,24.9,6.44,6.1,'lounge'
+'fl5-14','Ruang Barista 3',20.88,24.9,6.44,6.1,'pantry'
+'fl5-15','Ruang Persiapan F&B 4',27.52,24.9,6.43,6.1,'pantry'
+'fl5-16','Ruang Inventaris F&B 4',36.35,24.9,4.17,6.1,'gudang'
+'fl5-17','Ruang Staf F&B 4',40.72,24.9,4.18,6.1,'pantry'
+'fl5-18','Ruang VIP Restoran 4',49.6,24.9,6.05,6.1,'lounge'
+'fl5-19','Ruang Barista 4',55.85,24.9,6.05,6.1,'pantry'
+'fl5-20','Ruang Persiapan F&B 5',62.1,24.9,6.05,6.1,'pantry'
+'fl5-21','Ruang Inventaris F&B 5',68.35,24.9,6.05,6.1,'gudang'
+'fl5-22','Ruang Staf F&B 5',2.1,33,6.97,3,'pantry'
+'fl5-23','Ruang VIP Restoran 5',9.27,33,6.97,3,'lounge'
+'fl5-24','Ruang Barista 5',16.44,33,6.97,3,'pantry'
+'fl5-25','Ruang Persiapan F&B 6',23.61,33,6.97,3,'pantry'
+'fl5-26','Ruang Inventaris F&B 6',30.78,33,6.97,3,'gudang'
+'fl5-27','Ruang Staf F&B 6',37.95,33,6.97,3,'pantry'
+'fl5-28','Ruang VIP Restoran 6',46.9,33,6.73,3,'lounge'
+'fl5-29','Ruang Barista 6',53.83,33,6.73,3,'pantry'
+'fl5-30','Ruang Persiapan F&B 7',60.76,33,6.73,3,'pantry'
+'fl5-31','Ruang Inventaris F&B 7',67.69,33,6.71,3,'gudang'
+`,
+`
+'F6R7','Lift & Tangga',28,3.6,4.4,5.8,'lift'
+'F6R12','Ruang Kolaborasi',42.31,2.4,8.23,7,'rapat'
+'F6R17','Tangga Darurat',5.2,24.9,2.4,6,'tangga'
+'F6ST','Lift & Tangga',70,3.6,4.4,5.8,'lift'
+'F6SD','Tangga Darurat',47.2,24.9,2.4,6,'tangga'
+'G6RTC','Toilet',73.8,22.3,2.4,4.8,'toilet'
+'G1R3','Lobi & Resepsionis',0.74,2.4,10.22,7,'lounge'
+'G5R1','Resepsionis',11.16,2.4,9.77,7,'lounge'
+'G5R2','Lobi & Ruang Tunggu',32.4,2.4,9.71,7,'lounge'
+'G5S1','Kamar Hotel 1',0.74,14,6,6.3,'kamar'
+'G5S2','Kamar Hotel 2',6.94,14,6,6.3,'kamar'
+'G5S3','Kamar Hotel 3',13.14,14,6,6.3,'kamar'
+'G5R3','Service & Housekeeping',74.4,2.4,8.23,7,'kerja'
+'kf604','Kamar Hotel 4',19.34,14,3.6,6.3,'kamar'
+'kf605','Kamar Hotel 5',28,14,3.6,6.3,'kamar'
+'kf606','Kamar Hotel 6',31.8,14,3.6,6.3,'kamar'
+'kf607','Kamar Hotel 7',35.6,14,3.6,6.3,'kamar'
+'kf608','Kamar Hotel 8',39.4,14,3.6,6.3,'kamar'
+'kf609','Kamar Hotel 9',43.2,14,3.6,6.3,'kamar'
+'kf610','Kamar Hotel 10',47,14,3.6,6.3,'kamar'
+'kf611','Kamar Hotel 11',50.8,14,3.6,6.3,'kamar'
+'kf612','Kamar Hotel 12',54.6,14,3.6,6.3,'kamar'
+'ff60','Dapur & Pantry',50.74,2.4,5.14,7,'pantry'
+'ff61','Laundry',56.08,2.4,5.14,7,'pantry'
+'ff62','Gym & Kebugaran',61.42,2.4,5.14,7,'lounge'
+'fl6-0','Ruang Tunggu Tamu',21.13,2.4,4.87,7,'lounge'
+'fl6-1','Kesehatan & Spa',66.76,2.4,3.24,7,'lounge'
+'fl6-2','Keperawatan',23.14,14,2.86,6.3,'lounge'
+'fl6-3','Area Bermain',58.4,14,6.05,6.3,'lounge'
+'fl6-4','Perpustakaan',64.65,14,6.05,6.3,'lounge'
+'fl6-5','Ruang Tunggu Tamu 2',70.9,14,6.05,6.3,'lounge'
+'fl6-6','Kesehatan & Spa 2',77.15,14,6.05,6.3,'lounge'
+'fl6-7','Keperawatan 2',0.74,22.3,4.66,2.6,'lounge'
+'fl6-8','Area Bermain 2',7.4,22.3,6.07,2.6,'lounge'
+'fl6-9','Perpustakaan 2',13.67,22.3,6.07,2.6,'lounge'
+'fl6-10','Ruang Tunggu Tamu 3',19.94,22.3,6.06,2.6,'lounge'
+'fl6-11','Kesehatan & Spa 3',28,22.3,6.33,2.6,'lounge'
+'fl6-12','Keperawatan 3',34.53,22.3,6.33,2.6,'lounge'
+'fl6-13','Area Bermain 3',41.06,22.3,6.34,2.6,'lounge'
+'fl6-14','Perpustakaan 3',49.4,22.3,8,2.6,'lounge'
+'fl6-15','Ruang Tunggu Tamu 4',57.6,22.3,8,2.6,'lounge'
+'fl6-16','Kesehatan & Spa 4',65.8,22.3,8,2.6,'lounge'
+'fl6-17','Keperawatan 4',76.2,22.3,7,2.6,'lounge'
+'fl6-18','Area Bermain 4',0.74,24.9,4.46,6.1,'lounge'
+'fl6-19','Perpustakaan 4',7.6,24.9,6,6.1,'lounge'
+'fl6-20','Ruang Tunggu Tamu 5',13.8,24.9,6,6.1,'lounge'
+'fl6-21','Kesehatan & Spa 5',20,24.9,6,6.1,'lounge'
+'fl6-22','Keperawatan 5',28,24.9,6.27,6.1,'lounge'
+'fl6-23','Area Bermain 5',34.47,24.9,6.27,6.1,'lounge'
+'fl6-24','Perpustakaan 5',40.94,24.9,6.26,6.1,'lounge'
+'fl6-25','Ruang Tunggu Tamu 6',49.6,24.9,7.93,6.1,'lounge'
+'fl6-26','Kesehatan & Spa 6',57.73,24.9,7.93,6.1,'lounge'
+'fl6-27','Keperawatan 6',65.86,24.9,7.94,6.1,'lounge'
+'fl6-28','Area Bermain 6',76.2,24.9,7,6.1,'lounge'
+'fl6-29','Perpustakaan 6',0.74,33,6.17,3,'lounge'
+'fl6-30','Ruang Tunggu Tamu 7',7.11,33,6.17,3,'lounge'
+'fl6-31','Kesehatan & Spa 7',13.48,33,6.17,3,'lounge'
+'fl6-32','Keperawatan 7',19.85,33,6.15,3,'lounge'
+'fl6-33','Area Bermain 7',28,33,7.71,3,'lounge'
+'fl6-34','Perpustakaan 7',35.91,33,7.71,3,'lounge'
+'fl6-35','Ruang Tunggu Tamu 8',43.82,33,7.71,3,'lounge'
+'fl6-36','Kesehatan & Spa 8',51.73,33,7.71,3,'lounge'
+'fl6-37','Keperawatan 8',59.64,33,7.71,3,'lounge'
+'fl6-38','Area Bermain 8',67.55,33,7.71,3,'lounge'
+'fl6-39','Perpustakaan 8',75.46,33,7.74,3,'lounge'
+`,
+`
+'F7R7','Lift & Tangga',28,3.6,4.4,5.8,'lift'
+'F7R14','Pantry',52.6,14,5.6,6.4,'pantry'
+'F7R15','Ruang Tenang',21.22,2.4,5.12,7,'lounge'
+'F7R16','Tangga Darurat',5.2,24.9,2.4,6,'tangga'
+'F7ST','Lift & Tangga',70,3.6,4.4,5.8,'lift'
+'F7SD','Tangga Darurat',47.2,24.9,2.4,6,'tangga'
+'G7RTC','Toilet',14.2,28.5,2.4,4.8,'toilet'
+'F7R19','Ruang Refleksi & Istirahat',32.4,2.4,10.29,7,'lounge'
+'G5S4','Kamar Hotel 13',5.2,14,5.39,6.9,'kamar'
+'G5S5','Kamar Hotel 14',58.2,14,5.59,6.9,'kamar'
+'G5S6','Kamar Hotel 15',63.99,14,5.59,6.9,'kamar'
+'F5R17','Ruang Briefing Hotel',69.78,14,4,6.9,'rapat'
+'F5R18','Gudang Linen & Housekeeping',47.2,2.4,10.29,7,'gudang'
+'F5R19','Ruang Tamu Menunggu',57.69,2.4,10.29,7,'lounge'
+'kf716','Kamar Hotel 16',47.2,14,3.6,6.9,'kamar'
+'kf717','Kamar Hotel 17',10.79,14,3.6,6.9,'kamar'
+'kf718','Kamar Hotel 18',14.59,14,3.6,6.9,'kamar'
+'kf719','Kamar Hotel 19',18.39,14,3.6,6.9,'kamar'
+'kf720','Kamar Hotel 20',22.19,14,3.6,6.9,'kamar'
+'kf721','Kamar Hotel 21',25.99,14,3.6,6.9,'kamar'
+'kf722','Kamar Hotel 22',29.79,14,3.6,6.9,'kamar'
+'kf723','Kamar Hotel 23',33.59,14,3.6,6.9,'kamar'
+'kf724','Kamar Hotel 24',37.39,14,3.6,6.9,'kamar'
+'ff70','Ruang Makan & Sarapan',5.2,2.4,5.14,7,'restoran'
+'ff71','Ruang Rapat',10.54,2.4,5.14,7,'rapat'
+'ff72','Ruang Audio Visual',15.88,2.4,5.14,7,'aula'
+'fl7-0','Ruang Kreatif',42.89,2.4,2.31,7,'rapat'
+'fl7-1','Ruang Keluarga',68.18,2.4,1.82,7,'lounge'
+'fl7-2','Meditasi',41.19,14,4.01,6.9,'lounge'
+'fl7-3','Ruang Game',7.6,24.9,6.6,8.4,'lounge'
+'fl7-4','Area Baca',16.6,24.9,7,8.4,'lounge'
+'fl7-5','Ruang Kreatif 2',23.8,24.9,7,8.4,'rapat'
+'fl7-6','Ruang Keluarga 2',31,24.9,7,8.4,'lounge'
+'fl7-7','Meditasi 2',38.2,24.9,7,8.4,'lounge'
+'fl7-8','Ruang Game 2',49.6,24.9,6.05,8.4,'lounge'
+'fl7-9','Area Baca 2',55.85,24.9,6.05,8.4,'lounge'
+'fl7-10','Ruang Kreatif 3',62.1,24.9,6.05,8.4,'rapat'
+'fl7-11','Ruang Keluarga 3',68.35,24.9,6.05,8.4,'lounge'
+`];
+(function(){
+"use strict";
+var LINE=/^'([^']*)','([^']*)',([0-9.]+),([0-9.]+),([0-9.]+),([0-9.]+),'([^']*)'$/;
+function parse(t){var out=[],ls=t.split(/\n+/);for(var i=0;i<ls.length;i++){var m=LINE.exec(ls[i].trim());if(m)out.push({id:m[1],name:m[2],x:+m[3],z:+m[4],w:+m[5],d:+m[6],tipe:m[7]});}return out;}
+var FLOORS=RAW.map(parse);
+var TOTAL=FLOORS.reduce(function(a,f){return a+f.length;},0);
+var COLORS={kerja:"#3b82f6",rapat:"#8b5cf6",gudang:"#d97706",toilet:"#0891b2",pantry:"#db2777",lounge:"#16a34a",parkir:"#64748b",lift:"#dc2626",tangga:"#ea580c",teknis:"#0d9488",gerai:"#ca8a04",aula:"#9333ea",staf:"#60a5fa",direksi:"#b91c1c",kamar:"#0284c7",restoran:"#e11d48"};
+function col(t){return COLORS[t]||"#94a3b8";}
+function shade(hex,f){var n=parseInt(hex.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;r=Math.min(255,Math.round(r*f));g=Math.min(255,Math.round(g*f));b=Math.min(255,Math.round(b*f));return "rgb("+r+","+g+","+b+")";}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+var CX=42,CZ=18,STACK=4.4,ROOMH=2.6;
+var cv=document.getElementById("cv"),info=document.getElementById("info");
+var ctx=null; try{ctx=cv.getContext("2d");}catch(e){ctx=null;}
+var az=-0.72,el=0.62,zoom=1,sel="all",selRoom=null,interacted=false,polys=[],selTop=null,selCen=null;
+function dims(){var w=cv.clientWidth||320,h=cv.clientHeight||340;return[w,h];}
+function fitCanvas(){var d=dims(),dpr=window.devicePixelRatio||1;var W=Math.round(d[0]*dpr),H=Math.round(d[1]*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}if(ctx)ctx.setTransform(dpr,0,0,dpr,0,0);return d;}
+var cA=Math.cos(az),sA=Math.sin(az),cE=Math.cos(el),sE=Math.sin(el);
+function proj(x,y,z){var dx=x-CX,dz=z-CZ;var rx=dx*cA-dz*sA,rz=dx*sA+dz*cA;return[rx,rz*sE-y*cE,rz];}
+function visibleFloors(){var o=[];for(var i=0;i<8;i++)if(sel==="all"||sel===i)o.push(i);return o;}
+function yOff(fi){return sel==="all"?fi*STACK:0;}
+function draw(){
+  if(!ctx)return;
+  var d=fitCanvas(),W=d[0],H=d[1];
+  cA=Math.cos(az);sA=Math.sin(az);cE=Math.cos(el);sE=Math.sin(el);
+  var fl=visibleFloors(),yTop=sel==="all"?7*STACK+ROOMH:ROOMH;
+  var corners=[[0,0,0],[84,0,0],[0,0,36],[84,0,36],[0,yTop,0],[84,yTop,36],[0,yTop,36],[84,yTop,0]];
+  var mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9,i,p;
+  for(i=0;i<corners.length;i++){p=proj(corners[i][0],corners[i][1],corners[i][2]);if(p[0]<mnx)mnx=p[0];if(p[0]>mxx)mxx=p[0];if(p[1]<mny)mny=p[1];if(p[1]>mxy)mxy=p[1];}
+  var bw=Math.max(1,mxx-mnx),bh=Math.max(1,mxy-mny);
+  var sc=Math.min((W-16)/bw,(H-16)/bh)*zoom;
+  var ox=W/2-(mnx+mxx)/2*sc, oy=H/2-(mny+mxy)/2*sc;
+  function P(x,y,z){var q=proj(x,y,z);return[q[0]*sc+ox,q[1]*sc+oy,q[2]];}
+  ctx.clearRect(0,0,W,H);
+  var faces=[];
+  function addBox(x,z,w,dd,y0,y1,base,fi,ri,isSlab){
+    var cs=[[x,y0,z],[x+w,y0,z],[x+w,y0,z+dd],[x,z+dd,z+dd]];
+    var ct=[[x,y1,z],[x+w,y1,z],[x+w,y1,z+dd],[x,y1,z+dd]];
+    var F=[
+      {pts:ct,k:1.3,top:true},
+      {pts:[cs[3],cs[2],ct[2],ct[3]],k:0.84,nz:cA},          // +z
+      {pts:[cs[1],cs[2],ct[2],ct[1]],k:0.66,nz:sA},          // +x
+      {pts:[cs[0],cs[1],ct[1],ct[0]],k:0.74,nz:-cA},         // -z
+      {pts:[cs[0],cs[3],ct[3],ct[0]],k:0.58,nz:-sA}          // -x
+    ];
+    for(var j=0;j<F.length;j++){var f=F[j];if(!f.top&&f.nz<=0.02&&!isSlab)continue;if(!f.top&&f.nz<=0.02&&isSlab)continue;
+      var sp=f.pts.map(function(c){return P(c[0],c[1],c[2]);});
+      var dep=0;for(var q=0;q<4;q++)dep+=sp[q][2];dep/=4;
+      faces.push({sp:sp,dep:dep,color:shade(base,f.k),top:!!f.top,fi:fi,ri:ri});}
+  }
+  for(var k=0;k<fl.length;k++){var fi=fl[k],yo=yOff(fi);
+    addBox(0,0,84,36,yo-0.35,yo,"#aebfd2",fi,-1,true);
+    var rooms=FLOORS[fi];
+    for(var r=0;r<rooms.length;r++){var rm=rooms[r];addBox(rm.x,rm.z,rm.w,rm.d,yo,yo+ROOMH,col(rm.tipe),fi,r,false);}
+  }
+  faces.sort(function(a,b){return a.dep-b.dep;});
+  polys=[];selTop=null;
+  for(i=0;i<faces.length;i++){var fc=faces[i];
+    ctx.beginPath();ctx.moveTo(fc.sp[0][0],fc.sp[0][1]);
+    for(var q2=1;q2<4;q2++)ctx.lineTo(fc.sp[q2][0],fc.sp[q2][1]);
+    ctx.closePath();ctx.fillStyle=fc.color;ctx.fill();
+    ctx.strokeStyle="rgba(15,23,42,0.28)";ctx.lineWidth=0.7;ctx.stroke();
+    polys.push({pts:fc.sp.map(function(p){return[p[0],p[1]];}),fi:fc.fi,ri:fc.ri});
+    if(selRoom&&fc.fi===selRoom.fi&&fc.ri===selRoom.ri&&fc.top){selTop=fc.sp;}
+  }
+  if(sel==="all")ctx.font="700 12px system-ui,sans-serif";
+  if(sel==="all"){ctx.fillStyle="#334155";ctx.textAlign="left";
+    for(var m=0;m<fl.length;m++){var fp=fl[m],pp=P(1.5,yOff(fp)+ROOMH+0.4,34.5);ctx.fillText(FLOOR_META[fp].kode,pp[0],pp[1]);}}
+  if(selRoom&&selTop){
+    ctx.beginPath();ctx.moveTo(selTop[0][0],selTop[0][1]);
+    for(var t2=1;t2<4;t2++)ctx.lineTo(selTop[t2][0],selTop[t2][1]);
+    ctx.closePath();ctx.fillStyle="rgba(220,38,38,0.35)";ctx.fill();
+    ctx.strokeStyle="#dc2626";ctx.lineWidth=3;ctx.stroke();
+    var cx2=(selTop[0][0]+selTop[1][0]+selTop[2][0]+selTop[3][0])/4,cy2=(selTop[0][1]+selTop[1][1]+selTop[2][1]+selTop[3][1])/4;
+    selCen=[cx2,cy2];
+    var rm2=FLOORS[selRoom.fi][selRoom.ri];
+    ctx.font="700 13px system-ui,sans-serif";ctx.textAlign="center";
+    ctx.lineWidth=4;ctx.strokeStyle="rgba(255,255,255,0.9)";ctx.strokeText(rm2.name,cx2,cy2-8);
+    ctx.fillStyle="#0f172a";ctx.fillText(rm2.name,cx2,cy2-8);
+  }
+}
+function inPoly(px,py,pts){var inside=false;for(var i=0,j=pts.length-1;i<pts.length;j=i++){var xi=pts[i][0],yi=pts[i][1],xj=pts[j][0],yj=pts[j][1];var hit=((yi>py)!==(yj>py))&&(px<(xj-xi)*(py-yi)/(yj-yi)+xi);if(hit)inside=!inside;}return inside;}
+function pick(mx,my){
+  for(var i=polys.length-1;i>=0;i--){var p=polys[i];if(p.ri<0)continue;if(inPoly(mx,my,p.pts)){return{fi:p.fi,ri:p.ri};}}
+  return null;
+}
+function showInfo(){
+  if(selRoom){var rm=FLOORS[selRoom.fi][selRoom.ri],fm=FLOOR_META[selRoom.fi];
+    info.innerHTML="<b>"+esc(rm.name)+"</b> ("+esc(rm.id)+")<br>Lantai <b>"+esc(fm.kode)+" — "+esc(fm.nama)+"</b> · Tipe <b>"+esc(rm.tipe)+"</b> · Ukuran "+String(rm.w).replace(".",",")+" × "+String(rm.d).replace(".",",")+" m · Posisi x "+String(rm.x).replace(".",",")+", z "+String(rm.z).replace(".",",")+" m";
+  }else{
+    info.innerHTML="<b>Model 3D:</b> "+(sel==="all"?"semua 8 lantai bertumpuk":esc(FLOOR_META[sel].kode)+" — "+esc(FLOOR_META[sel].nama))+" · total "+TOTAL+" ruang. Ketuk ruangan pada model untuk detailnya.";
+  }
+}
+/* pointer: drag orbit + pinch zoom + tap pick */
+var pointers=new Map(),lastX=0,lastY=0,downT=0,moved=0,pinchD=0,startZoom=1;
+cv.addEventListener("pointerdown",function(e){interacted=true;cv.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);lastX=e.clientX;lastY=e.clientY;downT=Date.now();moved=0;if(pointers.size===2){var a=[...pointers.values()];pinchD=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);startZoom=zoom;}});
+cv.addEventListener("pointermove",function(e){if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pointers.size===2){var a=[...pointers.values()];var nd=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pinchD>0)zoom=Math.max(0.5,Math.min(3.2,startZoom*nd/pinchD));moved=99;return;}
+  var dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);
+  az+=dx*0.008; el=Math.max(0.15,Math.min(1.3,el+dy*0.004));});
+function endPointer(e){var wasTap=pointers.size===1&&moved<7&&(Date.now()-downT)<600;pointers.delete(e.pointerId);
+  if(wasTap){var r=cv.getBoundingClientRect();var hit=pick(e.clientX-r.left,e.clientY-r.top);selRoom=hit;showInfo();}}
+cv.addEventListener("pointerup",endPointer);
+cv.addEventListener("pointercancel",function(e){pointers.delete(e.pointerId);});
+cv.addEventListener("wheel",function(e){e.preventDefault();zoom=Math.max(0.5,Math.min(3.2,zoom*(e.deltaY<0?1.1:0.9)));},{passive:false});
+window.addEventListener("resize",function(){fitCanvas();});
+/* chips */
+var chipsEl=document.getElementById("chips");
+function mkChip(label,val){var b=document.createElement("button");b.type="button";b.className="chip"+(sel===val?" on":"");b.textContent=label;b.addEventListener("click",function(){sel=val;selRoom=null;showInfo();var cs=chipsEl.children;for(var i=0;i<cs.length;i++)cs[i].classList.toggle("on",cs[i]===b);});chipsEl.appendChild(b);return b;}
+mkChip("Semua (±"+TOTAL+")","all");
+for(var fi2=0;fi2<8;fi2++)mkChip(FLOOR_META[fi2].kode+" ("+FLOORS[fi2].length+")",fi2);
+/* legend */
+var leg=document.getElementById("legend"),seen={};
+for(var a2=0;a2<8;a2++)for(var b2=0;b2<FLOORS[a2].length;b2++)seen[FLOORS[a2][b2].tipe]=1;
+Object.keys(seen).sort().forEach(function(t){var s=document.createElement("span");s.innerHTML='<span class="sw" style="background:'+col(t)+'"></span>'+esc(t);leg.appendChild(s);});
+/* room lists (paper fallback — always rendered) */
+var lists=document.getElementById("lists");
+for(var f3=0;f3<8;f3++){var det=document.createElement("details");if(f3===0)det.open=true;
+  var sum=document.createElement("summary");sum.textContent=FLOOR_META[f3].kode+" — "+FLOOR_META[f3].nama+" · "+FLOORS[f3].length+" ruang";det.appendChild(sum);
+  var tb=document.createElement("table");var th=document.createElement("tr");["Kode","Nama Ruang","Tipe","Ukuran (m)","Posisi x,z"].forEach(function(h){var c=document.createElement("th");c.textContent=h;th.appendChild(c);});tb.appendChild(th);
+  FLOORS[f3].forEach(function(rm){var tr=document.createElement("tr");
+    [rm.id,rm.name,rm.tipe,String(rm.w).replace(".",",")+" × "+String(rm.d).replace(".",",")+" m",String(rm.x).replace(".",",")+", "+String(rm.z).replace(".",",")].forEach(function(v,idx){var c=document.createElement("td");if(idx===2){var tg=document.createElement("span");tg.className="tag";tg.style.background=col(v);tg.style.color="#fff";tg.textContent=v;c.appendChild(tg);}else c.textContent=v;tr.appendChild(c);});
+    tb.appendChild(tr);});
+  det.appendChild(tb);lists.appendChild(det);}
+if(!ctx){info.innerHTML="<b>Canvas tidak tersedia di perangkat ini.</b> Daftar lengkap "+TOTAL+" ruang tetap tersedia di bawah (68 KB data tertanam, tanpa jaringan).";}
+showInfo();fitCanvas();
+(function loop(){if(!interacted)az+=0.0016;draw();requestAnimationFrame(loop);})();
+})();
+</script>
+</body>
+</html>
