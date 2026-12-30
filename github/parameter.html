@@ -1,6 +1,55 @@
 <!doctype html>
 <html lang="id">
 <head>
+<!--gio-speech-v1--><script>(function(){"use strict";
+if(window.__GIO_SPEECH__)return;window.__GIO_SPEECH__=1;
+var RULES=[
+[/Failed to fetch|NetworkError|Load failed|Request is not defined|fetch failed|ERR_NETWORK|net::ERR_[A-Z_]+/gi,"server data belum bisa dihubungi"],
+[/HTTP\s*402|Payment required|DEPLOYMENT_DISABLED/gi,"layanan data sedang nonaktif sementara (kuota/billing penyedia)"],
+[/HTTP\s*429/gi,"terlalu banyak permintaan, tunggu sebentar"],
+[/HTTP\s*401/gi,"perlu masuk/login dulu"],
+[/HTTP\s*403/gi,"akses ditolak server"],
+[/HTTP\s*404/gi,"data tidak ditemukan di server"],
+[/HTTP\s*5\d\d/gi,"server data sedang bermasalah, coba lagi sebentar"]
+];
+function fast(s){return s.indexOf("etch")>-1||s.indexOf("HTTP")>-1||s.indexOf("Payment")>-1||s.indexOf("DEPLOY")>-1||s.indexOf("etwork")>-1||s.indexOf("oad failed")>-1||s.indexOf("ERR_")>-1||s.indexOf("quest is not")>-1;}
+function clean(s){
+ if(typeof s!=="string"||s.length>400000||!fast(s))return s;
+ var t=s;for(var i=0;i<RULES.length;i++)t=t.replace(RULES[i][0],RULES[i][1]);
+ return t;
+}
+window.msgmanusia=window.msgmanusia||function(e){
+ var s=(e&&e.message!==undefined)?String(e.message):String(e==null?"":e);
+ var t=clean(s);
+ if(t===s&&/^(TypeError|Error)[:\s]/.test(s))t=s.replace(/^(TypeError|Error)[:\s]+/,"");
+ if(/^server data belum bisa dihubungi$/i.test(t))return "Server data belum bisa dihubungi dari perangkat ini. Periksa koneksi lalu coba lagi.";
+ if(/^layanan data sedang nonaktif sementara/i.test(t))return "Layanan data sedang nonaktif sementara karena kuota/billing penyedia. Data tersimpan tetap bisa dibuka.";
+ if(/^server data sedang bermasalah/i.test(t))return "Server data sedang bermasalah. Coba lagi sebentar.";
+ if(/^perlu masuk\/login dulu$/i.test(t))return "Perlu masuk (login) dulu untuk membuka data ini.";
+ if(/^akses ditolak server$/i.test(t))return "Akses ditolak server. Pastikan Anda sudah masuk dengan akun yang benar.";
+ if(/^data tidak ditemukan di server$/i.test(t))return "Data tidak ditemukan di server.";
+ if(/^terlalu banyak permintaan/i.test(t))return "Terlalu banyak permintaan ke server. Tunggu sebentar lalu coba lagi.";
+ return t||"Terjadi kesalahan. Coba lagi.";
+};
+try{
+ var d=Object.getOwnPropertyDescriptor(Node.prototype,"textContent");
+ if(d&&d.set)Object.defineProperty(Node.prototype,"textContent",{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){try{return d.set.call(this,clean(v));}catch(e){return d.set.call(this,v);}}});
+}catch(e){}
+try{
+ var dh=Object.getOwnPropertyDescriptor(Element.prototype,"innerHTML");
+ if(dh&&dh.set)Object.defineProperty(Element.prototype,"innerHTML",{configurable:true,enumerable:dh.enumerable,get:dh.get,set:function(v){try{return dh.set.call(this,typeof v==="string"?clean(v):v);}catch(e){return dh.set.call(this,v);}}});
+}catch(e){}
+try{var oa=window.alert;if(typeof oa==="function")window.alert=function(m){return oa.call(window,typeof m==="string"?clean(m):m);};}catch(e){}
+try{
+ var of=window.fetch;
+ if(typeof of==="function")window.fetch=function(){var p=of.apply(this,arguments);return p&&p.catch?p.catch(function(e){
+  try{if(e&&typeof e.message==="string"&&/Failed to fetch|NetworkError|Load failed|Request is not defined|fetch failed/i.test(e.message)){e.message="Server data belum bisa dihubungi dari perangkat ini. Periksa koneksi lalu coba lagi.";}}catch(_){}
+  throw e;
+ }):p;};
+}catch(e){}
+})();</script><!--/gio-speech-v1-->
+
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pusat Parameter &amp; Konfigurasi 1-Pintu — GIO910 RCOS v8.4</title>
