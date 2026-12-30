@@ -12177,13 +12177,13 @@ setInterval(function(){fill();},15000);
 </script>
 <script>/* appVoidGuard 30Des2026: bila aplikasi #root kosong (boot gagal di perangkat ini), sembunyikan section kosong agar tidak ada void besar; bila aplikasi pulih, tampilkan lagi. */
 (function(){
-var st=document.createElement('style');st.textContent='.gio-app-offline section[data-gio-empty="1"]{display:none!important}';document.head.appendChild(st);
+var st=document.createElement('style');st.textContent='.gio-app-offline [data-gio-empty="1"]{display:none!important}';document.head.appendChild(st);
 function visLen(el){var s=0,w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){var p=n.parentElement;if(p&&p.closest('script,style'))continue;s+=n.nodeValue.trim().length;}return s;}
 function check(){
   var r=document.getElementById('root');
   var off = !r || visLen(r) < 80;
   document.body.classList.toggle('gio-app-offline', off);
-  document.querySelectorAll('section').forEach(function(s){
+  document.querySelectorAll('section,div').forEach(function(s){
     if (off && visLen(s) === 0) s.setAttribute('data-gio-empty', '1');
     else s.removeAttribute('data-gio-empty');
   });

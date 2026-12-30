@@ -3949,5 +3949,22 @@ setTimeout(function(){sub();fill();},9000);
 setTimeout(blankGuard,7000);
 })();
 </script>
+<script>/* denahVoidGuard 30Des2026: bila WebGL/canvas tak muncul di perangkat ini, wadah kosong tinggi (area canvas gagal) disembunyikan; bila canvas muncul kemudian, wadah ditampilkan lagi. */
+(function(){
+var st=document.createElement('style');st.textContent='div[data-gio-empty="1"]{display:none!important}';document.head.appendChild(st);
+function check(){
+  var hasCanvas = !!document.querySelector('canvas');
+  document.querySelectorAll('div').forEach(function(el){
+    var cs = window.getComputedStyle(el);
+    if (cs.position === 'fixed' || cs.position === 'sticky') return;
+    var marked = el.getAttribute('data-gio-empty') === '1';
+    var empty = el.textContent.trim() === '' && !el.querySelector('canvas,svg,img,iframe');
+    if (!hasCanvas && empty && (marked || el.getBoundingClientRect().height > 60)) el.setAttribute('data-gio-empty', '1');
+    else if (hasCanvas) el.removeAttribute('data-gio-empty');
+  });
+}
+setTimeout(check, 8000); setTimeout(check, 15000); setTimeout(check, 25000);
+})();
+</script>
 </body>
 </html>
