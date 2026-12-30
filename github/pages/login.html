@@ -48,6 +48,15 @@
     <div id="status" role="status">Siap. Belum ada pencatatan pada sesi ini.</div>
   </div>
   <div class="card">
+  <h2 style="font-size:16px;margin:0 0 4px">Foto Wajah (opsional)</h2>
+  <p class="mut" style="margin:0">Ambil foto wajah sebagai bukti absen. Foto hanya dipakai di perangkat ini; absen tetap tercatat walau kamera tidak tersedia.</p>
+  <p style="margin:10px 0"><button class="ghost" type="button" id="camOn">Aktifkan Kamera</button> <button class="ghost" type="button" id="camSnap" disabled>Ambil Foto</button></p>
+  <video id="camVid" playsinline muted style="width:100%;max-width:340px;border-radius:10px;background:#0f172a;display:none"></video>
+  <canvas id="camCv" width="320" height="240" style="display:none"></canvas>
+  <p style="margin:8px 0 0"><img id="camImg" alt="Foto wajah hasil tangkapan" style="max-width:200px;border-radius:10px;display:none"></p>
+  <div id="camMsg" class="mut" role="status"></div>
+</div>
+<div class="card">
     <h2 style="font-size:16px;margin:0 0 4px">Riwayat Absensi di Perangkat Ini</h2>
     <p class="mut" style="margin:0">Tersimpan lokal (localStorage) — berguna saat API tidak terjangkau.</p>
     <ul id="hist"></ul>
@@ -60,7 +69,8 @@
       <a href="./ringkas.html">Ringkasan</a> ·
       <a href="./aset.html">Aset</a> ·
       <a href="./dokumen.html">Dokumen</a> ·
-      <a href="../denah3d-lite.html">Denah 3D Kantor</a>
+      <a href="../denah3d-lite.html">Denah 3D Kantor</a> ·
+      <a href="./absensi.html">Papan Absensi</a>
     </p>
   </div>
 </main>
@@ -82,7 +92,7 @@ document.getElementById("f").addEventListener("submit",function(ev){
   ev.preventDefault();
   var id=document.getElementById("lid").value.trim();
   var mode=document.getElementById("lmode").value;
-  var entry={waktu:new Date().toISOString(),id:id,mode:modeLabel(mode),server:false};
+  var entry={waktu:new Date().toISOString(),id:id,mode:modeLabel(mode),server:false,foto:(window.__gioFoto||null)};
   var a=load();a.push(entry);save(a);render();
   st.textContent="Mencatat "+entry.mode+" untuk "+id+" …";
   var rpc=mode==="absen_keluar"?"fn_clock_out":"gio_masuk";
@@ -93,6 +103,15 @@ document.getElementById("f").addEventListener("submit",function(ev){
     .catch(function(){if(to)clearTimeout(to);st.textContent="Server tidak terjangkau (offline/kuota API) — absen tersimpan aman di perangkat ini. Mode: "+entry.mode+" · "+id+" · "+fmt(new Date(entry.waktu))+".";});
 });
 document.getElementById("clear").addEventListener("click",function(){save([]);render();st.textContent="Riwayat perangkat dibersihkan.";});
+var camMsg=document.getElementById("camMsg"),vid=document.getElementById("camVid"),cv2=document.getElementById("camCv"),snapBtn=document.getElementById("camSnap"),imgEl=document.getElementById("camImg"),camStream=null;
+function camNote(t){if(camMsg)camMsg.textContent=t;}
+document.getElementById("camOn").addEventListener("click",function(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){camNote("Kamera tidak tersedia di browser/perangkat ini — absen tetap bisa dicatat tanpa foto.");return;}
+  navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false}).then(function(s){camStream=s;vid.srcObject=s;vid.style.display="block";snapBtn.disabled=false;camNote("Kamera aktif. Hadapkan wajah lalu tekan Ambil Foto.");return vid.play();}).catch(function(){camNote("Izin kamera ditolak/tidak tersedia — absen tetap bisa dicatat tanpa foto.");});
+});
+snapBtn.addEventListener("click",function(){
+  try{var cx=cv2.getContext("2d");cx.drawImage(vid,0,0,320,240);imgEl.src=cv2.toDataURL("image/jpeg",0.7);imgEl.style.display="block";window.__gioFoto="wajah-"+new Date().toISOString();camNote("Foto tersimpan untuk pencatatan berikutnya.");if(camStream){camStream.getTracks().forEach(function(t){t.stop();});camStream=null;vid.style.display="none";snapBtn.disabled=true;}}catch(e){camNote("Gagal mengambil foto — absen tetap bisa dicatat tanpa foto.");}
+});
 render();
 })();
 </script>
